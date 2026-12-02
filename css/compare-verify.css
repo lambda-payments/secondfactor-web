@@ -17,13 +17,19 @@ html[data-theme="dark"] .cv-page{--cv-surface:#111833;--cv-soft:#131f39;--cv-blu
 .cv-crumb{font-size:12px;color:var(--mut2);margin-bottom:36px}
 /* Logo frames remove asset whitespace without changing either brand mark.
    SecondFactor artwork: 2716 × 512 inside a 2924 × 772 PNG at (104, 130).
-   Twilio artwork: y=4..44 inside its 133 × 48 SVG. */
+   Twilio artwork: y=4..44 inside its 133 × 48 SVG.
+   Sent artwork: official wordmark from sent.dm, inline SVG (viewBox 93 × 25) in currentColor.
+   Vonage artwork: official wordmark from developer.vonage.com, inline SVG (viewBox 120.252 × 26) in currentColor. */
 .cv-brand{--cv-mark-height:26px;display:inline-flex;position:relative;flex:none;align-items:center;vertical-align:middle}
 .cv-brand-sf{width:calc(var(--cv-mark-height)*5.3046875);height:var(--cv-mark-height);overflow:hidden}
 .cv-page .cv-brand-sf img{position:absolute;max-width:none;width:calc(var(--cv-mark-height)*5.7109375);height:calc(var(--cv-mark-height)*1.5078125);left:calc(var(--cv-mark-height)*-.203125);top:calc(var(--cv-mark-height)*-.25390625);margin:0}
 .cv-brand-tw{gap:8px;white-space:nowrap}
 .cv-tw-mark{display:block;position:relative;width:calc(var(--cv-mark-height)*3.325);height:var(--cv-mark-height);overflow:hidden}
 .cv-page .cv-tw-mark img{position:absolute;max-width:none;width:100%;height:calc(var(--cv-mark-height)*1.2);left:0;top:calc(var(--cv-mark-height)*-.1);margin:0}
+.cv-sent-mark{display:block;width:calc(var(--cv-mark-height)*2.306);height:calc(var(--cv-mark-height)*.62);color:var(--fg)}
+.cv-page .cv-sent-svg{display:block;width:100%;height:100%;margin:0}
+.cv-vn-mark{display:block;width:calc(var(--cv-mark-height)*3.7);height:calc(var(--cv-mark-height)*.8);color:var(--fg)}
+.cv-page .cv-vn-svg{display:block;width:100%;height:100%;margin:0}
 .cv-verify{font:400 calc(var(--cv-mark-height)*.65)/1 Sora,system-ui,sans-serif;letter-spacing:-.03em;color:var(--fg)}
 .cv-brand-pair{display:flex;align-items:center;gap:24px;margin-bottom:32px}
 .cv-brand-pair .cv-brand{--cv-mark-height:28px}
