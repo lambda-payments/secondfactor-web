@@ -1,5 +1,7 @@
 /* Embedded savings calculator and country table. Both use the site's maintained
-   SecondFactor and Twilio rate files. Assumes one send per completed verification. */
+   SecondFactor and competitor rate files. Assumes one send per completed verification.
+   The competitor comes from data attributes on <main class="cv-page">: data-competitor-file,
+   data-competitor-name and data-competitor-product (defaults: Twilio, /data/competitors/twilio.json). */
 (function () {
   'use strict';
   // The header wraps at tablet widths. Keep the section nav and anchor offsets
@@ -21,6 +23,10 @@
       window.addEventListener('resize', sizeNavigation);
     }
   }
+  var cfg = (page && page.dataset) || {};
+  var compFile = cfg.competitorFile || '/data/competitors/twilio.json';
+  var compName = cfg.competitorName || 'Twilio';
+  var compProduct = cfg.competitorProduct || 'Twilio Verify';
   var P = window.SFPricing;
   var country = document.getElementById('cv-country');
   if (!P || !country) return;
@@ -58,7 +64,7 @@
     if (!validRate(sfRate) || !validRate(twRate)) {
       ['cv-saving-value', 'cv-sf-total', 'cv-tw-total', 'cv-year-total'].forEach(function (id) { set(id, '—'); });
       set('cv-saving-label', 'Estimate unavailable');
-      set('cv-saving-pct', row.tw == null && twRate.value === '' ? 'No published Twilio rate for this country. Enter your quote to compare.' : 'Enter a rate from $0 to $100 in both fields.');
+      set('cv-saving-pct', row.tw == null && twRate.value === '' ? 'No published ' + compName + ' rate for this country. Enter your quote to compare.' : 'Enter a rate from $0 to $100 in both fields.');
       sfRate.setAttribute('aria-invalid', String(!validRate(sfRate)));
       twRate.setAttribute('aria-invalid', String(!validRate(twRate)));
       return;
@@ -69,7 +75,7 @@
     var higher = delta < 0;
     set('cv-saving-value', money.format(Math.abs(delta)));
     set('cv-saving-label', higher ? 'Additional monthly cost with SecondFactor' : 'Estimated monthly savings');
-    set('cv-saving-pct', delta === 0 ? 'Same estimated cost at these rates.' : tw > 0 ? (Math.abs(tw - sf) / tw * 100).toFixed(1) + '% ' + (higher ? 'higher' : 'lower') + ' than Twilio Verify at these rates.' : 'SecondFactor costs more at these rates.');
+    set('cv-saving-pct', delta === 0 ? 'Same estimated cost at these rates.' : tw > 0 ? (Math.abs(tw - sf) / tw * 100).toFixed(1) + '% ' + (higher ? 'higher' : 'lower') + ' than ' + compProduct + ' at these rates.' : 'SecondFactor costs more at these rates.');
     set('cv-sf-total', money.format(sf * count));
     set('cv-tw-total', money.format(tw * count));
     set('cv-year-total', money.format(Math.abs(delta) * 12) + (delta === 0 ? '' : higher ? ' more' : ' less'));
@@ -119,7 +125,7 @@
   }
   Promise.all([
     P.getPrices(),
-    fetch('/data/competitors/twilio.json', {cache: 'no-cache'}).then(function (r) { if (!r.ok) throw new Error('Twilio prices unavailable'); return r.json(); })
+    fetch(compFile, {cache: 'no-cache'}).then(function (r) { if (!r.ok) throw new Error(compName + ' prices unavailable'); return r.json(); })
   ]).then(function (data) {
     var sf = data[0], twilio = data[1], twByCode = {};
     if (!sf.length || !Array.isArray(twilio.prices) || !twilio.prices.length || !Number.isFinite(twilio.verify_fee) || twilio.verify_fee < 0) throw new Error('Invalid price list');
@@ -143,9 +149,9 @@
     var requestedVolume = Number(params.get('volume'));
     if (Number.isFinite(requestedVolume) && requestedVolume >= 1000 && requestedVolume <= 1000000) volume.value = Math.round(requestedVolume / 1000) * 1000;
     document.getElementById('cv-calc-controls').disabled = false; search.disabled = false;
-    status.textContent = 'List prices: SecondFactor ' + date(P.fetchedAt()) + ' · Twilio ' + date(twilio.fetched_at) + '. USD.';
+    status.textContent = 'List prices: SecondFactor ' + date(P.fetchedAt()) + ' · ' + compName + ' ' + date(twilio.fetched_at) + '. USD.';
     var sources = document.getElementById('cv-price-sources');
-    sources.appendChild(document.createTextNode('Source data: SecondFactor (' + date(P.fetchedAt()) + '); Twilio (' + date(twilio.fetched_at) + '). '));
+    sources.appendChild(document.createTextNode('Source data: SecondFactor (' + date(P.fetchedAt()) + '); ' + compName + ' (' + date(twilio.fetched_at) + '). '));
     country.addEventListener('change', resetRates);
     [volume, sfRate, twRate].forEach(function (input) { input.addEventListener('input', renderCalculator); });
     document.getElementById('cv-reset-rates').addEventListener('click', resetRates);
