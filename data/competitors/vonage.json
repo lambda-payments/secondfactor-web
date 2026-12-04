@@ -3,7 +3,7 @@
  "slug": "vonage",
  "source": "https://www.vonage.co.uk/bin/vonage/communications-api/messaging/<ISO2>.messaging.USD.json",
  "source_page": "https://www.vonage.com/communications-apis/sms/pricing/",
- "fetched_at": "2026-10-13T11:13:24Z",
+ "fetched_at": "2026-11-23T12:32:47Z",
  "basis": "Published Vonage SMS API outbound price per message in USD to that destination country, lowest across the published send routes (headline rate; US/CA long code, toll-free, short code), excluding US/CA carrier pass-through, number rental and registration fees; Vonage Verify adds verify_fee per successful verification on top of this.",
  "verify_fee": 0.06084,
  "verify_fee_note": "Vonage Verify \"Verify Conversion\" model: $0.06084 per successful verification, plus Messaging/Voice rates for every attempt (https://www.vonage.com/communications-apis/verify/pricing/).",
@@ -21,7 +21,7 @@
   {
    "country": "AF",
    "name": "Afghanistan",
-   "price": "0.40577"
+   "price": "0.45190"
   },
   {
    "country": "AG",
@@ -51,7 +51,7 @@
   {
    "country": "AR",
    "name": "Argentina",
-   "price": "0.09875"
+   "price": "0.10476"
   },
   {
    "country": "AS",
@@ -91,7 +91,7 @@
   {
    "country": "BD",
    "name": "Bangladesh",
-   "price": "0.43034"
+   "price": "0.60408"
   },
   {
    "country": "BE",
@@ -201,7 +201,7 @@
   {
    "country": "CI",
    "name": "Ivory Coast",
-   "price": "0.45495"
+   "price": "0.49901"
   },
   {
    "country": "CK",
@@ -221,7 +221,7 @@
   {
    "country": "CN",
    "name": "China",
-   "price": "0.05490"
+   "price": "0.06588"
   },
   {
    "country": "CO",
@@ -281,7 +281,7 @@
   {
    "country": "DO",
    "name": "Dominican Republic",
-   "price": "0.10959"
+   "price": "0.13253"
   },
   {
    "country": "DZ",
@@ -391,7 +391,7 @@
   {
    "country": "GN",
    "name": "Guinea",
-   "price": "0.25842"
+   "price": "0.28248"
   },
   {
    "country": "GP",
@@ -511,12 +511,12 @@
   {
    "country": "KE",
    "name": "Kenya",
-   "price": "0.24170"
+   "price": "0.31754"
   },
   {
    "country": "KG",
    "name": "Kyrgyzstan",
-   "price": "0.42846"
+   "price": "0.46486"
   },
   {
    "country": "KH",
@@ -586,7 +586,7 @@
   {
    "country": "LR",
    "name": "Liberia",
-   "price": "0.24895"
+   "price": "0.27496"
   },
   {
    "country": "LS",
@@ -656,7 +656,7 @@
   {
    "country": "MM",
    "name": "Myanmar",
-   "price": "0.38131"
+   "price": "0.41977"
   },
   {
    "country": "MN",
@@ -716,7 +716,7 @@
   {
    "country": "MY",
    "name": "Malaysia",
-   "price": "0.29226"
+   "price": "0.34338"
   },
   {
    "country": "MZ",
@@ -801,7 +801,7 @@
   {
    "country": "PH",
    "name": "Philippines",
-   "price": "0.21981"
+   "price": "0.24419"
   },
   {
    "country": "PK",
@@ -861,7 +861,7 @@
   {
    "country": "RS",
    "name": "Serbia",
-   "price": "0.39104"
+   "price": "0.41522"
   },
   {
    "country": "RU",
@@ -1001,7 +1001,7 @@
   {
    "country": "TN",
    "name": "Tunisia",
-   "price": "0.46379"
+   "price": "0.54501"
   },
   {
    "country": "TO",
@@ -1076,7 +1076,7 @@
   {
    "country": "VN",
    "name": "Vietnam",
-   "price": "0.21629"
+   "price": "0.28897"
   },
   {
    "country": "VU",
