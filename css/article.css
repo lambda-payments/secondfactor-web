@@ -215,10 +215,9 @@ html body main > section.blog-list:not(#sf){padding-top:clamp(32px,3.4vw,48px)!i
 .blog-card-by{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:16px;border-top:1px solid var(--post-line)}
 .blog-card-d{margin-bottom:6px!important}
 .blog-card-by img{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none}
-.blog-card-by > span{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;font:400 13px/1.4 Sora,system-ui,sans-serif}
+.blog-card-by > span{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 12px;font:400 13px/1.4 Sora,system-ui,sans-serif}
 .blog-card-au{color:var(--fg)}
 .blog-card-dt{color:var(--mut2)}
-.blog-card-dt::before{content:"\00b7";margin-right:8px;color:var(--mut2)}
 html body main > section.blog-cta:not(#sf){padding-top:0!important;background:#fff!important}
 html body main > section.blog-cta:not(#sf)::before{display:none!important}
 .blog-cta-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px;align-items:center;padding:clamp(28px,3.4vw,44px);
