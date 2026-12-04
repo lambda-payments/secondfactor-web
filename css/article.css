@@ -162,7 +162,8 @@ html[data-theme="dark"] .post-side .post-toc-box{padding:20px 20px 18px}
 /* ---- related articles ---- */
 .post-related{border-top:1px solid var(--post-line);padding:clamp(44px,5vw,72px) 0 clamp(60px,7vw,96px)}
 .post-related-t{font:300 clamp(24px,2.4vw,32px)/1.2 Sora,system-ui,sans-serif;letter-spacing:-.02em;color:var(--fg);margin:0 0 28px}
-.post-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px}
+.post-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:760px){.post-cards{grid-template-columns:minmax(0,1fr)}}
 .post-card{display:flex;flex-direction:column;gap:10px;border:1px solid var(--post-line);background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.04);padding:24px;color:inherit;overflow:hidden;transition:transform .25s,border-color .25s}
 .post-card-media{display:block;margin:-24px -24px 8px;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--post-line);background:var(--post-tint)}
 .post-card-media img,.blog-card-media img{display:block;width:100%;height:100%;object-fit:cover}
