@@ -215,3 +215,6 @@ html[data-theme="dark"] .sf-ferr{color:#ff9b94}
 html[data-theme="dark"] .input[aria-invalid="true"]:not(#sf){border-color:#ff9b94!important}
 html[data-theme="dark"] .sf-fnote-ok{background:rgba(37,211,102,.12);border-color:rgba(37,211,102,.35);color:#b9f3cf}
 html[data-theme="dark"] .sf-fnote-err{background:rgba(255,120,110,.12);border-color:rgba(255,120,110,.35);color:#ffd2ce}
+html[data-theme="dark"] main .blog-card-by:not(#sf):not(#sf){border-color:var(--d-line)!important}
+html[data-theme="dark"] main .blog-card-au:not(#sf):not(#sf){color:var(--d-text)!important}
+html[data-theme="dark"] main .blog-card-dt:not(#sf):not(#sf){color:var(--d-mut)!important}

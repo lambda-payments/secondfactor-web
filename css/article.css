@@ -211,6 +211,14 @@ html body main > section.blog-list:not(#sf){padding-top:clamp(32px,3.4vw,48px)!i
   background:#f2f6fe;border:1px solid #d9e6fb;border-radius:999px;padding:4px 11px}
 .blog-card-t{font:400 clamp(19px,1.6vw,22px)/1.3 Sora,system-ui,sans-serif!important;letter-spacing:-.015em;color:var(--fg);margin:4px 0 0}
 .blog-card-d{font:300 15px/1.65 Sora,system-ui,sans-serif;color:var(--post-ink);margin:0}
+/* author line pinned to the card bottom so it lines up across a row */
+.blog-card-by{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:16px;border-top:1px solid var(--post-line)}
+.blog-card-d{margin-bottom:6px!important}
+.blog-card-by img{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none}
+.blog-card-by > span{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;font:400 13px/1.4 Sora,system-ui,sans-serif}
+.blog-card-au{color:var(--fg)}
+.blog-card-dt{color:var(--mut2)}
+.blog-card-dt::before{content:"\00b7";margin-right:8px;color:var(--mut2)}
 html body main > section.blog-cta:not(#sf){padding-top:0!important;background:#fff!important}
 html body main > section.blog-cta:not(#sf)::before{display:none!important}
 .blog-cta-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px;align-items:center;padding:clamp(28px,3.4vw,44px);
