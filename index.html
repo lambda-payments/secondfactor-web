@@ -580,6 +580,19 @@ main section .crd p{font-size:13.5px!important;line-height:1.6!important}
 
 /* hero lead paragraph: heavier + darker so it holds up over the ring artwork */
 .hero .copy .p-d{font-weight:400!important;font-size:clamp(16.5px,1.25vw,19.5px)!important;line-height:1.65!important;color:rgba(31,36,80,.92)!important}
+/* guides and resources: three blog cards styled as .grid.g4 cards (like the channel cards); the image bleeds to the card edges */
+.home-guides-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 40px;flex-wrap:wrap}
+.home-guides .grid.g4{grid-template-columns:repeat(3,minmax(0,1fr))!important;margin-top:clamp(30px,3.4vw,48px)}
+.home-guide{color:var(--fg)!important}
+.home-guide-media{display:block;margin:calc(-1*clamp(20px,1.8vw,28px)) calc(-1*clamp(20px,1.8vw,28px)) 20px;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid rgba(31,36,80,.14)}
+.home-guide-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.home-guide:hover .home-guide-media img{transform:scale(1.03)}
+.home-guide .lbl{margin-bottom:12px}
+.home-guide .h3{font-size:20px;line-height:1.35}
+.home-guide .s{margin-bottom:22px}
+.home-guide .home-guide-more{margin:auto 0 0;color:var(--ac)}
+@media (max-width:720px){.home-guides .grid.g4{grid-template-columns:minmax(0,1fr)!important}}
+html[data-theme="dark"] main .home-guide .home-guide-more:not(#sf):not(#sf){color:var(--d-blue)!important}
 </style>
 <link rel="stylesheet" href="/css/logos.css">
 <link rel="stylesheet" href="/css/chrome.css">
@@ -923,6 +936,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <button type="button" class="tdot" data-i="1" aria-label="Testimonial 2"></button>
       <button type="button" class="tdot" data-i="2" aria-label="Testimonial 3"></button>
       <button type="button" class="tdot" data-i="3" aria-label="Testimonial 4"></button>
+    </div>
+  </section>
+
+  <!-- GUIDES AND RESOURCES -->
+  <section class="sec home-guides" id="guides" style="padding-top:0">
+    <div class="rv home-guides-head">
+      <div><span class="secpill">Resources</span>
+        <h2 class="h2" style="margin:18px 0 12px">Guides and resources</h2>
+        <p class="s" style="max-width:56ch">Practical guides on OTP security, delivery costs and adding phone verification to your app.</p>
+      </div>
+      <a href="/blog/" class="btn btn-g">View all articles</a>
+    </div>
+    <div class="grid g4 rv rv2">
+      <a href="/blog/otp-best-practices/" class="cell home-guide"><span class="home-guide-media"><img src="/assets/blog/otp-best-practices/featured-800.webp" srcset="/assets/blog/otp-best-practices/featured-800.webp 800w, /assets/blog/otp-best-practices/featured.webp 1600w" sizes="(max-width:720px) 100vw, 380px" alt="" width="800" height="450" loading="lazy" decoding="async"></span><span class="lbl">Guide</span><h3 class="h3">9 OTP Best Practices for Code Length, Expiry &amp; Resend Limits</h3><p class="s">Recommended OTP length, expiry, attempt and resend limits, message templates, and the metrics to track.</p><span class="lbl home-guide-more">Read article &rarr;</span></a>
+      <a href="/blog/reduce-otp-verification-costs/" class="cell home-guide"><span class="home-guide-media"><img src="/assets/blog/reduce-otp-verification-costs/featured-800.webp" srcset="/assets/blog/reduce-otp-verification-costs/featured-800.webp 800w, /assets/blog/reduce-otp-verification-costs/featured.webp 1600w" sizes="(max-width:720px) 100vw, 380px" alt="" width="800" height="450" loading="lazy" decoding="async"></span><span class="lbl">Guide</span><h3 class="h3">8 Ways to Reduce OTP Verification Costs</h3><p class="s">Practical ways to lower your cost per verified user, from channel routing to fraud controls.</p><span class="lbl home-guide-more">Read article &rarr;</span></a>
+      <a href="/blog/nodejs-phone-verification/" class="cell home-guide"><span class="home-guide-media"><img src="/assets/blog/nodejs-phone-verification/featured-800.webp" srcset="/assets/blog/nodejs-phone-verification/featured-800.webp 800w, /assets/blog/nodejs-phone-verification/featured.webp 1600w" sizes="(max-width:720px) 100vw, 380px" alt="" width="800" height="450" loading="lazy" decoding="async"></span><span class="lbl">Tutorial</span><h3 class="h3">How to Add Phone Verification to a Node.js App</h3><p class="s">Send and verify one-time passwords from an Express backend, step by step.</p><span class="lbl home-guide-more">Read article &rarr;</span></a>
     </div>
   </section>
 
