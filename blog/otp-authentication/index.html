@@ -337,6 +337,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2 id="how-to-implement-otp-authentication-in-your-application">How to Implement OTP Authentication in Your Application</h2>
       <p>To implement OTP authentication, you should manage code generation, delivery, expiration, verification attempts, and resends. If you’re supporting multiple messaging channels, you’ll also need to manage channel selection, message templates, and fallback logic.</p>
       <p>With SecondFactor.ai, you can send and verify OTPs across SMS, WhatsApp, Viber, and RCS through two API requests.</p>
+      <figure>
+        <img src="/assets/blog/otp-authentication/verification-sequence.svg" alt="In this sign-in flow, the app requests an OTP and stores the verification SID. SecondFactor delivers the code to the user. The app submits the entered code with the SID and starts the session once SecondFactor returns VERIFIED." width="860" height="652" loading="lazy" decoding="async" style="display:block;width:100%;height:auto">
+      </figure>
       <p>For example, here’s how you can implement <a href="/blog/nodejs-phone-verification/">phone verification in a Node.js application</a> using SecondFactor.ai.</p>
       <h3 id="send-an-otp">1. Send an OTP</h3>
       <p>When a user enters their phone number during registration, your application sends a request to our <a href="https://docs.secondfactor.ai" target="_blank" rel="noopener"><code>/Verifications</code></a> endpoint.</p>
