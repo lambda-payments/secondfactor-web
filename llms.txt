@@ -66,6 +66,7 @@ Key facts:
 
 ## Company and legal
 
+- [Lambda Payments case study](https://secondfactor.ai/customers/lambda-payments/): how a wallet and banking software provider raised OTP delivery from 91% to 99.2% with fallback across SMS, WhatsApp and Viber.
 - [Support and contact](https://secondfactor.ai/support/): integration help, channel onboarding, pricing questions.
 - [Privacy Policy](https://secondfactor.ai/privacy/)
 - [Terms & Conditions](https://secondfactor.ai/terms/)

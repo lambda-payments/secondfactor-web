@@ -1,0 +1,122 @@
+/* Customer case study. Built on the same tokens as compare-verify.css so light and dark follow the site theme. */
+.cs-page{flex:1;color:var(--fg);font:300 15px/1.75 Sora,system-ui,sans-serif;--cs-surface:#fff;--cs-soft:#f3f7ff;--cs-blue:#2461c9;--cs-head:72px}
+html[data-theme="dark"] .cs-page{--cs-surface:#111833;--cs-soft:#131f39;--cs-blue:#8cb6ff}
+.cs-page *{box-sizing:border-box}
+.cs-page section{padding-top:72px;padding-bottom:72px}
+.cs-wrap{max-width:1360px;margin:0 auto}
+.cs-page h1{font-size:clamp(34px,3.6vw,52px);line-height:1.12;margin:0 0 24px;letter-spacing:-.04em;max-width:20ch}
+.cs-page h2{font-size:clamp(26px,2.6vw,34px);line-height:1.2;margin:0 0 18px;letter-spacing:-.03em}
+.cs-page p{margin:0 0 18px;color:var(--mut)}
+.cs-page p:last-child{margin-bottom:0}
+.cs-page .rv{opacity:1;transform:none;transition:none}
+.cs-page a:not(.pill){text-underline-offset:4px}
+.cs-page a:not(.pill):hover{text-decoration:underline}
+.cs-page a:focus-visible,.cs-page [tabindex]:focus-visible{outline:2px solid var(--ac);outline-offset:5px}
+
+
+.cs-skip{position:absolute;top:-100px;left:20px;padding:12px;background:var(--pap);z-index:100}
+.cs-skip:focus{top:12px}
+
+/* ---- hero ---- */
+.cs-crumb{font-size:12px;color:var(--mut2);margin-bottom:36px}
+.cs-page .cs-crumb a.cs-crumb-a{color:var(--mut2)}
+.cs-page .cs-crumb a.cs-crumb-a:hover{color:var(--cs-blue)}
+.cs-hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center;padding:8px 0 20px}
+.cs-logo{display:inline-flex;align-items:center;padding:14px 22px;margin-bottom:28px;background:#fff;border:1px solid var(--sf-line-2);border-radius:10px}
+.cs-logo img{display:block;height:38px;width:auto}
+.cs-co{display:flex;align-items:center;gap:10px}
+.cs-mark,.cs-avatar{flex:none;display:grid;place-items:center;background:#fff;border:1px solid var(--sf-line-2)}
+.cs-mark{width:30px;height:30px;border-radius:8px}
+.cs-mark img{display:block;width:18px;height:auto}
+.cs-page .cs-dek{font-size:18px;line-height:1.8;max-width:60ch}
+
+.cs-stats{border:1px solid var(--sf-line-2);border-radius:12px;background:var(--cs-soft);padding:8px 32px}
+.cs-stat{display:flex;flex-direction:column;gap:6px;padding:22px 0}
+.cs-stat + .cs-stat{border-top:1px solid var(--sf-line-2)}
+.cs-num{font:300 clamp(38px,3.8vw,54px)/1.1 Sora,system-ui,sans-serif;letter-spacing:-.04em;color:var(--cs-blue)}
+.cs-stat-l{font-size:14px;line-height:1.5;color:var(--fg)}
+
+/* ---- story ---- */
+.cs-layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:start}
+.cs-facts{position:sticky;top:var(--cs-head);border:1px solid var(--sf-line-2);border-radius:12px;background:var(--cs-surface);padding:28px}
+.cs-facts dl{margin:0}
+.cs-facts dl > div + div{margin-top:20px}
+.cs-facts dt{font:400 11px/1.5 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut2)}
+.cs-facts dd{margin:5px 0 0;font-size:14px;line-height:1.6;color:var(--fg)}
+.cs-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.cs-tag{display:inline-block;padding:3px 11px;border:1px solid rgba(48,120,232,.28);border-radius:999px;background:rgba(48,120,232,.07);color:var(--cs-blue);font:400 12px/1.6 Sora,system-ui,sans-serif}
+html[data-theme="dark"] .cs-tag{border-color:rgba(91,155,255,.3);background:rgba(91,155,255,.14)}
+.cs-side-cta{display:grid;gap:10px;margin-top:26px;padding-top:24px;border-top:1px solid var(--sf-line-2)}
+.cs-side-cta .pill{width:100%;justify-content:center;font-size:13.5px!important;padding:13px 18px}
+
+.cs-article{max-width:760px}
+.cs-block + .cs-block{margin-top:56px;padding-top:52px;border-top:1px solid var(--sf-line-2)}
+.cs-kicker{font:400 11px/1.5 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--cs-blue);margin-bottom:12px}
+.cs-article p{font-size:16px;line-height:1.85;max-width:68ch}
+
+/* fallback example: the site's route-inspector timeline */
+.cs-flow{margin:30px 0 32px;border:1px solid var(--sf-line-2);border-radius:12px;background:var(--cs-surface);padding:26px 28px 24px}
+.cs-flow .tline{margin:0}
+.cs-flow .tline li{padding-bottom:18px}
+.cs-flow .tline li:last-child{padding-bottom:0}
+.cs-flow .tl-k{text-transform:none;letter-spacing:.04em;font-size:12px;color:var(--mut2)}
+.cs-flow .tl-v{font:400 14px/1.6 'JetBrains Mono',ui-monospace,monospace;color:var(--fg)}
+.cs-tagx{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:999px;font:400 10.5px/1.7 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;vertical-align:1px}
+.cs-tagx.wait{background:#fff1e0;color:#9a5b00;border:1px solid #f3d6ae}
+.cs-tagx.ok{background:#e3f6ea;color:#17784a;border:1px solid #bfe9cf}
+html[data-theme="dark"] .cs-tagx.wait{background:rgba(240,180,90,.14);color:#f0b45a;border-color:rgba(240,180,90,.35)}
+html[data-theme="dark"] .cs-tagx.ok{background:rgba(76,208,138,.12);color:#4cd08a;border-color:rgba(76,208,138,.35)}
+html[data-theme="dark"] main .cs-flow .tl-v:not(#sf):not(#sf){color:var(--d-text)!important}
+html[data-theme="dark"] main .cs-flow .tline li:before{background:var(--d-surface)!important;border-color:rgba(91,155,255,.6)!important}
+html[data-theme="dark"] main .cs-flow .tline li.done:before{background:var(--d-blue)!important;border-color:var(--d-blue)!important}
+html[data-theme="dark"] main .cs-flow .tl-k:not(#sf):not(#sf){color:var(--d-mut)!important}
+
+/* quote: same card as the site's testimonials */
+.cs-quote{position:relative;margin:44px 0 0;padding:36px 36px 30px;border:1px solid var(--sf-line-2);border-radius:12px;background:var(--cs-surface);display:flex;flex-direction:column;gap:24px}
+.cs-quote blockquote{margin:0;font:300 clamp(19px,1.7vw,23px)/1.55 Sora,system-ui,sans-serif;letter-spacing:-.01em;color:var(--fg)}
+.cs-quote figcaption{display:flex;align-items:center;gap:14px;border-top:1px solid var(--sf-line);padding-top:20px}
+.cs-avatar{width:56px;height:56px;border-radius:50%;overflow:hidden}
+.cs-avatar img{display:block;width:28px;height:auto}
+.cs-avatar.photo{background:var(--cs-soft)}
+.cs-avatar.photo img{width:100%;height:100%;object-fit:cover}
+.cs-who{display:flex;flex-direction:column;gap:3px}
+.cs-quote .tname{font:400 14px Sora,system-ui,sans-serif;color:var(--cs-blue)}
+.cs-quote .trole{font:300 13px/1.6 Sora,system-ui,sans-serif;color:var(--mut2)}
+html[data-theme="dark"] main .cs-quote .tname:not(#sf):not(#sf){color:var(--cs-blue)!important}
+
+/* ---- closing ---- */
+.cs-closing{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.cs-closing h2{margin-bottom:12px}
+.cs-closing p{max-width:58ch}
+.cs-actions{display:flex;flex-wrap:wrap;gap:12px}
+
+@media(max-width:1000px){
+  .cs-hero{grid-template-columns:1fr;gap:36px}
+  .cs-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0}
+  .cs-stat{padding:24px}
+  .cs-stat + .cs-stat{border-top:0;border-left:1px solid var(--sf-line-2)}
+  .cs-layout{grid-template-columns:1fr;gap:40px}
+  .cs-facts{position:static}
+  .cs-facts dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px}
+  .cs-facts dl > div + div{margin-top:0}
+  .cs-side-cta{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .cs-stats{grid-template-columns:1fr;padding:4px 22px}
+  .cs-stat{padding:18px 0}
+  .cs-stat + .cs-stat{border-left:0;border-top:1px solid var(--sf-line-2)}
+  .cs-facts{padding:22px}
+  .cs-facts dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+  .cs-side-cta{grid-template-columns:1fr}
+  .cs-logo{display:inline-flex;align-items:center;padding:14px 22px;margin-bottom:28px;background:#fff;border:1px solid var(--sf-line-2);border-radius:10px}
+.cs-logo img{display:block;height:38px;width:auto}
+.cs-co{display:flex;align-items:center;gap:10px}
+.cs-mark,.cs-avatar{flex:none;display:grid;place-items:center;background:#fff;border:1px solid var(--sf-line-2)}
+.cs-mark{width:30px;height:30px;border-radius:8px}
+.cs-mark img{display:block;width:18px;height:auto}
+.cs-page .cs-dek{font-size:16px}
+  .cs-flow{padding:20px 18px}
+  .cs-flow .tl-v{font-size:13px}
+  .cs-quote{padding:30px 22px 24px}
+  .cs-block + .cs-block{margin-top:44px;padding-top:40px}
+}
