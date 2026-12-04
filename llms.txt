@@ -60,6 +60,7 @@ Key facts:
 - [Best SMS OTP service providers](https://secondfactor.ai/blog/best-sms-otp-providers/)
 - [Best WhatsApp OTP providers](https://secondfactor.ai/blog/best-whatsapp-otp-providers/)
 - [8 ways to reduce OTP verification costs](https://secondfactor.ai/blog/reduce-otp-verification-costs/)
+- [9 OTP best practices for code length, expiry and resend limits](https://secondfactor.ai/blog/otp-best-practices/)
 
 ## Company and legal
 
