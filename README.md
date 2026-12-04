@@ -25,7 +25,7 @@ Clean URLs, one directory per page (each holds an `index.html`):
     /features/            features/index.html           Features overview (the "Features" nav dropdown links here and to each page)
     /features/<slug>/     features/<slug>/index.html    Feature pages: otp-routing-fallback, otp-delivery-logs,
                                                         otp-template-management, pie-playground
-    /tools/               tools/index.html              Free tools directory
+    /tools/               tools/index.html              Redirect stub to / (tool pages keep their paths)
     /tools/carrier-check/ tools/carrier-check/index.html Carrier checker (live Lookup API)
     /tools/phone-type-check/ tools/phone-type-check/index.html Mobile, landline, and VoIP checker
     /tools/phone-number-validation/ tools/phone-number-validation/index.html Number format validation

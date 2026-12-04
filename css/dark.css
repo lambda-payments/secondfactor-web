@@ -90,7 +90,9 @@ html[data-theme="dark"] main .ico-whatsapp:not(#sf):not(#sf){color:#3ddc7a!impor
 html[data-theme="dark"] main .ico-viber:not(#sf):not(#sf){color:#a394ff!important;background:rgba(115,96,242,.18)!important;border-color:rgba(115,96,242,.4)!important}
 html[data-theme="dark"] main :is(.post-tldr,.post-cta,.blog-cta-box,.post-note):not(#sf):not(#sf){background:var(--post-tint)!important}
 html[data-theme="dark"] main .post-cta:not(#sf):not(#sf),html[data-theme="dark"] main .blog-cta-box:not(#sf):not(#sf){background:radial-gradient(rgba(232,235,244,.12) 1px,transparent 1.3px) 0 0/20px 20px,var(--post-tint)!important}
-html[data-theme="dark"] main :is(.post-table th,.post-table tr.is-us td):not(#sf):not(#sf){background:var(--d-raise)!important}
+html[data-theme="dark"] main .post-table tr.is-us td:not(#sf):not(#sf){background:var(--d-raise)!important}
+html[data-theme="dark"] main .post-table thead tr:not(#sf):not(#sf){background:linear-gradient(90deg,#1d4fa8 0%,#3078e8 55%,#5b9bff 100%)!important}
+html[data-theme="dark"] main .post-table th:not(#sf):not(#sf){background:transparent!important;color:#fff!important}
 html[data-theme="dark"] main .post-table td:not(#sf):not(#sf){border-color:var(--d-line)!important}
 html[data-theme="dark"] main :is(.post-cat,.blog-card-cat,.pr-unit,.pr-tag-on):not(#sf):not(#sf){color:var(--d-blue)!important;background:var(--d-blue-soft)!important;border-color:rgba(91,155,255,.3)!important}
 html[data-theme="dark"] main .pr-tag:not(.pr-tag-on):not(#sf):not(#sf){color:var(--d-mut)!important;background:var(--d-raise)!important;border-color:var(--d-line)!important}
@@ -213,3 +215,6 @@ html[data-theme="dark"] .sf-ferr{color:#ff9b94}
 html[data-theme="dark"] .input[aria-invalid="true"]:not(#sf){border-color:#ff9b94!important}
 html[data-theme="dark"] .sf-fnote-ok{background:rgba(37,211,102,.12);border-color:rgba(37,211,102,.35);color:#b9f3cf}
 html[data-theme="dark"] .sf-fnote-err{background:rgba(255,120,110,.12);border-color:rgba(255,120,110,.35);color:#ffd2ce}
+html[data-theme="dark"] main .blog-card-by:not(#sf):not(#sf){border-color:var(--d-line)!important}
+html[data-theme="dark"] main .blog-card-au:not(#sf):not(#sf){color:var(--d-text)!important}
+html[data-theme="dark"] main .blog-card-dt:not(#sf):not(#sf){color:var(--d-mut)!important}

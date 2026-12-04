@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5KHCJLB6');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lambda Payments Case Study: OTP Delivery From 91% to 99.2% | SecondFactor.ai</title>
+<meta name="description" content="How Lambda Payments uses SecondFactor to send and verify OTPs inside the white-label wallets and banking apps it builds, with fallback across SMS, WhatsApp and Viber.">
+<link rel="canonical" href="https://secondfactor.ai/customers/lambda-payments/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#3078e8">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SecondFactor.ai">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://secondfactor.ai/customers/lambda-payments/">
+<meta property="og:title" content="How Lambda Payments raised its OTP delivery rate from 91% to 99.2%">
+<meta property="og:description" content="How Lambda Payments uses SecondFactor to send and verify OTPs inside the white-label wallets and banking apps it builds, with fallback across SMS, WhatsApp and Viber.">
+<meta property="og:image" content="https://secondfactor.ai/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SecondFactor.ai — OTP delivery and verification API across SMS, WhatsApp, Viber and RCS">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How Lambda Payments raised its OTP delivery rate from 91% to 99.2%">
+<meta name="twitter:description" content="How Lambda Payments uses SecondFactor to send and verify OTPs inside the white-label wallets and banking apps it builds, with fallback across SMS, WhatsApp and Viber.">
+<meta name="twitter:image" content="https://secondfactor.ai/assets/og-default.png">
+<link rel="icon" type="image/png" href="/assets/logo/secondfactor-icon.png">
+<link rel="apple-touch-icon" href="/assets/logo/secondfactor-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/motion.css">
+<link rel="stylesheet" href="/css/chrome.css">
+<link rel="stylesheet" href="/css/surface.css">
+<link rel="stylesheet" href="/css/dark.css">
+<link rel="stylesheet" href="/css/case-study.css">
+<script src="/js/theme.js"></script>
+<script src="/js/analytics.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://secondfactor.ai/customers/lambda-payments/#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://secondfactor.ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Lambda Payments case study",
+     "item": "https://secondfactor.ai/customers/lambda-payments/"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://secondfactor.ai/customers/lambda-payments/#webpage",
+   "url": "https://secondfactor.ai/customers/lambda-payments/",
+   "name": "Lambda Payments Case Study: OTP Delivery From 91% to 99.2% | SecondFactor.ai",
+   "description": "How Lambda Payments uses SecondFactor to send and verify OTPs inside the white-label wallets and banking apps it builds, with fallback across SMS, WhatsApp and Viber.",
+   "isPartOf": {
+    "@id": "https://secondfactor.ai/#website"
+   },
+   "about": {
+    "@type": "Organization",
+    "name": "Lambda Payments",
+    "url": "https://lambdapayments.com"
+   },
+   "inLanguage": "en",
+   "breadcrumb": {
+    "@id": "https://secondfactor.ai/customers/lambda-payments/#breadcrumb"
+   },
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://secondfactor.ai/assets/og-default.png",
+    "width": 1200,
+    "height": 630
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5KHCJLB6"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div style="min-height:100vh;display:flex;flex-direction:column">
+
+<header class="band" style="position:sticky;top:0;z-index:30;backdrop-filter:blur(8px)">
+  <div class="hd" style="max-width:1200px;margin:0 auto;padding:16px 40px;display:flex;align-items:center;gap:26px;flex-wrap:wrap">
+    <a href="/" class="brand" style="display:flex;align-items:center;margin-right:auto">
+      <img class="brand-logo" src="/assets/logo/secondFactor-full.png" alt="SecondFactor" width="2924" height="772">
+    </a>
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav aria-label="Main navigation" class="navlinks" style="display:flex;gap:26px;font:300 14.5px Sora,system-ui,sans-serif">
+      <a href="/" class="nav-a">Home</a>
+      <span class="chdd">
+        <a href="/channels/" class="nav-a chdd-a">Channels<span class="caret">&#9662;</span></a>
+        <span class="chmenu">
+          <a href="/channels/sms/" class="chitem">SMS</a>
+          <a href="/channels/whatsapp/" class="chitem">WhatsApp</a>
+          <a href="/channels/viber/" class="chitem">Viber</a>
+          <a href="/channels/rcs/" class="chitem">RCS</a>
+        </span>
+      </span>
+      <span class="chdd">
+        <a href="/features/" class="nav-a chdd-a">Features<span class="caret">&#9662;</span></a>
+        <span class="chmenu">
+          <a href="/features/otp-routing-fallback/" class="chitem">OTP Routing and Fallback</a>
+          <a href="/features/otp-delivery-logs/" class="chitem">Delivery Logs and Costs</a>
+          <a href="/features/otp-template-management/" class="chitem">Template Management</a>
+          <a href="/features/pie-playground/" class="chitem">PIE Playground</a>
+        </span>
+      </span>
+      <a href="/pricing/" class="nav-a">Pricing</a>
+      <a href="https://docs.secondfactor.ai" target="_blank" rel="noopener" class="nav-a">Docs</a>
+      <a href="/support/" class="nav-a">Support</a>
+      <a href="/blog/" class="nav-a">Blog</a>
+    </nav>
+    <a href="https://app.secondfactor.ai/login" target="_blank" rel="noopener" class="nav-a signin">Sign in</a>
+    <a href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener" class="hdcta">Get started</a>
+  </div>
+</header>
+<main id="main" class="cs-page">
+  <section class="hero-in" aria-labelledby="page-title">
+    <div class="cs-wrap">
+      <nav class="cs-crumb" aria-label="Breadcrumb"><a class="cs-crumb-a" href="/">Home</a> / Customers / Lambda Payments</nav>
+      <div class="cs-hero">
+        <div>
+          <div class="cs-logo"><img src="/assets/customers/lambda-payments/lambda-payments-logo.webp" alt="Lambda Payments" width="534" height="132"></div>
+          <h1 id="page-title">How Lambda Payments raised its OTP delivery rate from 91% to 99.2%</h1>
+        </div>
+        <div class="cs-stats">
+          <div class="cs-stat"><span class="cs-num">99.2%</span><span class="cs-stat-l">OTP delivery rate in the first 30 days</span></div>
+          <div class="cs-stat"><span class="cs-num">2.4 s</span><span class="cs-stat-l">median delivery time</span></div>
+          <div class="cs-stat"><span class="cs-num">11 days</span><span class="cs-stat-l">from first test call to the first client app going live</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Case study">
+    <div class="cs-wrap cs-layout">
+      <aside class="cs-facts" aria-label="Customer facts">
+        <dl>
+          <div><dt>Company</dt><dd class="cs-co"><span class="cs-mark"><img src="/assets/customers/lambda-payments/lambda-payments-mark.webp" alt="" width="97" height="96" loading="lazy" decoding="async"></span>Lambda Payments</dd></div>
+          <div><dt>Website</dt><dd><a href="https://lambdapayments.com" target="_blank" rel="noopener">lambdapayments.com</a></dd></div>
+          <div><dt>Industry</dt><dd>Digital wallet and banking software</dd></div>
+          <div><dt>Offices</dt><dd>New York, Singapore, Bangalore, Lalitpur</dd></div>
+          <div><dt>Use case</dt><dd>Sign-in and payment codes</dd></div>
+          <div><dt>Channels</dt><dd><div class="cs-tags"><span class="cs-tag">SMS</span><span class="cs-tag">WhatsApp</span><span class="cs-tag">Viber</span></div></dd></div>
+          <div><dt>Features</dt><dd><a href="/features/otp-routing-fallback/">OTP Routing and Fallback</a><br><a href="/features/otp-delivery-logs/">Delivery Logs and Costs</a></dd></div>
+        </dl>
+        <div class="cs-side-cta">
+          <a class="pill pill-p" href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener">Start for free</a>
+          <a class="pill pill-s" href="https://docs.secondfactor.ai" target="_blank" rel="noopener">Read the docs</a>
+        </div>
+      </aside>
+
+      <article class="cs-article">
+        <div class="cs-block">
+          <h2>About Lambda Payments</h2>
+          <p>Lambda Payments builds digital wallet and banking software for banks, telecom operators, and remittance companies. These companies offer the apps under their own brands and also use a merchant platform for QR payments and settlement.</p>
+          <p>Customers use a one-time password (OTP) to sign in on a new phone, transfer money, top up a wallet, or approve a merchant payment above a set limit.</p>
+        </div>
+
+        <div class="cs-block">
+          <h2>About 9% of codes failed to arrive in time</h2>
+          <p>Before Lambda integrated SecondFactor.ai, every code a client app sent had to go through a single SMS route. When that route slowed down during peak hours, the app had no other way to deliver the code. About 9 in 100 codes failed to arrive in time for customers to sign in or complete a payment.</p>
+          <p>Customers reported missing codes to their bank. Lambda usually learned about the problem the next day, when the bank opened a support ticket. Lambda needed a backup that would work across its client apps. Several apps were already in production, and each bank used its own sender name and message templates. Building and maintaining a separate retry process for each client wasn’t practical.</p>
+        </div>
+
+        <div class="cs-block">
+          <h2>Two API calls gave Lambda a backup delivery channel</h2>
+          <p>Lambda integrated SecondFactor.ai into its platform so its client apps could use the same two API calls. The first asks SecondFactor.ai to generate and send a code. The second verifies the code the customer enters. The apps don’t need to store OTPs. Lambda’s first client app went live 11 days after its first test call.</p>
+          <p>For each request, SecondFactor.ai checks which channels the client has enabled, which ones can reach the customer’s phone, and what each costs in that country. Most of Lambda’s codes go through Viber or SMS in Nepal and through WhatsApp in India.</p>
+          <p>If the first channel doesn’t confirm delivery within 12 seconds, SecondFactor.ai automatically tries the next eligible channel. For example, if Viber doesn’t confirm delivery, SecondFactor.ai can send the code by SMS. Lambda pays for one send even when the request uses both channels.</p>
+
+          <div class="cs-flow" role="group" aria-label="Example of one OTP request that falls back from Viber to SMS">
+            <ol class="tline">
+              <li class="done"><span class="tl-k">0 s</span><span class="tl-v">Code sent by Viber</span></li>
+              <li><span class="tl-k">12 s</span><span class="tl-v">No delivery confirmation <span class="cs-tagx wait">fallback</span></span></li>
+              <li class="done"><span class="tl-k">12 s</span><span class="tl-v">Same request sends the code by SMS</span></li>
+              <li class="done"><span class="tl-k">Billing</span><span class="tl-v">Lambda pays for <span class="cs-tagx ok">1 send</span></span></li>
+            </ol>
+          </div>
+
+          <p>Webhooks notify Lambda when a code reaches the customer, the customer verifies it, delivery fails, or the code expires. When a bank reports a missing code, Lambda’s support team can check the delivery record for that request, including the channel and cost.</p>
+        </div>
+
+        <div class="cs-block">
+          <h2>OTP delivery reached 99.2% in the first 30 days</h2>
+          <p>Lambda sent about 180,000 codes through SecondFactor.ai in the first 30 days. The delivery rate rose from roughly 91% to 99.2%, with a median delivery time of 2.4 seconds.</p>
+
+          <figure class="cs-quote">
+            <blockquote>“In our first month with SecondFactor.ai, about 11,000 codes reached customers through a backup channel. Our client banks reported about 70% fewer OTP complaints.”</blockquote>
+            <figcaption>
+              <span class="cs-avatar photo"><img src="/assets/customers/lambda-payments/manish-modi.webp" alt="Manish Modi" width="192" height="192" loading="lazy" decoding="async"></span>
+              <span class="cs-who"><span class="tname">Manish Modi</span><span class="trole">Co-founder, Lambda Payments</span></span>
+            </figcaption>
+          </figure>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="try-title">
+    <div class="cs-wrap cs-closing">
+      <div>
+        <h2 id="try-title">Test OTP delivery to your own number</h2>
+        <p>New accounts get $5 in free credits. Send real codes from the PIE Playground before you write any code.</p>
+      </div>
+      <div class="cs-actions">
+        <a class="pill pill-p" href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener">Get started</a>
+        <a class="pill pill-s" href="/pricing/">View pricing</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="band">
+  <div class="ft">
+    <div class="ft-brand">
+      <a href="/" class="brand" aria-label="SecondFactor home"><img class="brand-logo brand-logo-ft" src="/assets/logo/secondFactor-full.png" alt="SecondFactor" width="2924" height="772"></a>
+      <p>Send and verify OTPs across SMS, WhatsApp, Viber and RCS through one API.</p>
+      <a href="mailto:support@secondfactor.ai" class="ft-contact">support@secondfactor.ai</a>
+      <a href="https://wa.me/15799985605" class="ft-contact" target="_blank" rel="noopener" aria-label="WhatsApp +1 (579) 998-5605">WhatsApp +1 (579) 998-5605</a>
+    </div>
+    <nav class="ft-nav" aria-label="Footer">
+      <div class="ft-col">
+        <h2>Product</h2>
+        <ul>
+          <li><a href="/features/" class="nav-a">Features</a></li>
+          <li><a href="/pricing/" class="nav-a">Pricing</a></li>
+          <li><a href="https://docs.secondfactor.ai" target="_blank" rel="noopener" class="nav-a">API documentation</a></li>
+          <li><a href="/features/pie-playground/" class="nav-a">PIE Playground</a></li>
+          <li><a href="/llms.txt" class="nav-a">llms.txt</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h2>Channels</h2>
+        <ul>
+          <li><a href="/channels/sms/" class="nav-a">SMS</a></li>
+          <li><a href="/channels/whatsapp/" class="nav-a">WhatsApp</a></li>
+          <li><a href="/channels/viber/" class="nav-a">Viber</a></li>
+          <li><a href="/channels/rcs/" class="nav-a">RCS</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="/tools/carrier-check/" class="nav-a">Carrier checker</a></li>
+          <li><a href="/tools/phone-type-check/" class="nav-a">Phone type checker</a></li>
+          <li><a href="/tools/phone-number-validation/" class="nav-a">Number validation</a></li>
+          <li><a href="/tools/savings-calculator/" class="nav-a">Savings calculator</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about/" class="nav-a">About us</a></li>
+          <li><a href="/blog/" class="nav-a">Blog</a></li>
+          <li><a href="/support/" class="nav-a">Contact us</a></li>
+          <li><a href="https://www.linkedin.com/company/secondfactorai/home" target="_blank" rel="noopener" class="nav-a">LinkedIn <span aria-hidden="true">&nearr;</span></a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="ftb">
+    <span>&copy; 2026 SecondFactor.ai. All rights reserved.</span>
+    <nav class="ft-legal" aria-label="Legal"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms and Conditions</a></nav>
+  </div>
+</footer>
+</div>
+<script src="/js/data.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

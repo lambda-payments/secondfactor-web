@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5KHCJLB6');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9 OTP Best Practices for Code Length, Expiry &amp; Resend Limits</title>
+<meta name="description" content="Learn how to choose the right OTP length, expiration time, resend limits, and message templates to improve security, delivery, and verification rates.">
+<link rel="canonical" href="https://secondfactor.ai/blog/otp-best-practices/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#3078e8">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SecondFactor.ai">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://secondfactor.ai/blog/otp-best-practices/">
+<meta property="og:title" content="9 OTP Best Practices for Code Length, Expiry &amp; Resend Limits">
+<meta property="og:description" content="Learn how to choose the right OTP length, expiration time, resend limits, and message templates to improve security, delivery, and verification rates.">
+<meta property="og:image" content="https://secondfactor.ai/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SecondFactor.ai — OTP delivery and verification API across SMS, WhatsApp, Viber and RCS">
+<meta property="article:published_time" content="2026-11-15T09:00:00+00:00">
+<meta property="article:modified_time" content="2026-11-15T09:00:00+00:00">
+<meta property="article:section" content="Guide">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="9 OTP Best Practices for Code Length, Expiry &amp; Resend Limits">
+<meta name="twitter:description" content="Learn how to choose the right OTP length, expiration time, resend limits, and message templates to improve security, delivery, and verification rates.">
+<meta name="twitter:image" content="https://secondfactor.ai/assets/og-default.png">
+<link rel="apple-touch-icon" href="/assets/logo/secondfactor-icon.png">
+<link rel="icon" type="image/png" href="/assets/logo/secondfactor-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/motion.css">
+<link rel="stylesheet" href="/css/article.css">
+<link rel="stylesheet" href="/css/chrome.css">
+<link rel="stylesheet" href="/css/surface.css">
+<link rel="stylesheet" href="/css/dark.css">
+<script src="/js/theme.js"></script>
+<script src="/js/analytics.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://secondfactor.ai/blog/otp-best-practices/#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://secondfactor.ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://secondfactor.ai/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "9 OTP Best Practices for Code Length, Expiry & Resend Limits",
+     "item": "https://secondfactor.ai/blog/otp-best-practices/"
+    }
+   ]
+  },
+  {
+   "@type": "BlogPosting",
+   "@id": "https://secondfactor.ai/blog/otp-best-practices/#article",
+   "mainEntityOfPage": {
+    "@id": "https://secondfactor.ai/blog/otp-best-practices/#webpage"
+   },
+   "headline": "9 OTP Best Practices for Code Length, Expiry & Resend Limits",
+   "description": "Learn how to choose the right OTP length, expiration time, resend limits, and message templates to improve security, delivery, and verification rates.",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://secondfactor.ai/assets/og-default.png",
+    "width": 1200,
+    "height": 630
+   },
+   "datePublished": "2026-11-15T09:00:00+00:00",
+   "dateModified": "2026-11-15T09:00:00+00:00",
+   "author": {
+    "@type": "Person",
+    "name": "Diwash Agrawal",
+    "url": "https://secondfactor.ai/author/diwash-agrawal/",
+    "image": "https://secondfactor.ai/assets/authors/diwash-agrawal.webp",
+    "jobTitle": "Marketing Intern"
+   },
+   "publisher": {
+    "@id": "https://secondfactor.ai/#organization"
+   },
+   "articleSection": "Guide",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://secondfactor.ai/blog/otp-best-practices/#webpage",
+   "url": "https://secondfactor.ai/blog/otp-best-practices/",
+   "name": "9 OTP Best Practices for Code Length, Expiry & Resend Limits",
+   "description": "Learn how to choose the right OTP length, expiration time, resend limits, and message templates to improve security, delivery, and verification rates.",
+   "isPartOf": {
+    "@id": "https://secondfactor.ai/#website"
+   },
+   "breadcrumb": {
+    "@id": "https://secondfactor.ai/blog/otp-best-practices/#breadcrumb"
+   },
+   "inLanguage": "en",
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://secondfactor.ai/assets/og-default.png",
+    "width": 1200,
+    "height": 630
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5KHCJLB6"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div style="min-height:100vh;display:flex;flex-direction:column">
+
+<header class="band">
+  <div class="hd">
+    <a href="/" class="brand"><img class="brand-logo" src="/assets/logo/secondFactor-full.png" alt="SecondFactor" width="2924" height="772"></a>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="navlinks" aria-label="Main">
+      <a href="/" class="nav-a">Home</a>
+      <span class="chdd">
+        <a href="/channels/" class="nav-a chdd-a">Channels<span class="caret">&#9662;</span></a>
+        <span class="chmenu">
+          <a href="/channels/sms/" class="chitem">SMS</a>
+          <a href="/channels/whatsapp/" class="chitem">WhatsApp</a>
+          <a href="/channels/viber/" class="chitem">Viber</a>
+          <a href="/channels/rcs/" class="chitem">RCS</a>
+        </span>
+      </span>
+      <span class="chdd">
+        <a href="/features/" class="nav-a chdd-a">Features<span class="caret">&#9662;</span></a>
+        <span class="chmenu">
+          <a href="/features/otp-routing-fallback/" class="chitem">OTP Routing and Fallback</a>
+          <a href="/features/otp-delivery-logs/" class="chitem">Delivery Logs and Costs</a>
+          <a href="/features/otp-template-management/" class="chitem">Template Management</a>
+          <a href="/features/pie-playground/" class="chitem">PIE Playground</a>
+        </span>
+      </span>
+      <a href="/pricing/" class="nav-a">Pricing</a>
+      <a href="https://docs.secondfactor.ai" target="_blank" rel="noopener" class="nav-a">Docs</a>
+      <a href="/support/" class="nav-a">Support</a>
+      <a href="/blog/" class="nav-a on">Blog</a>
+    </nav>
+    <a href="https://app.secondfactor.ai/login" target="_blank" rel="noopener" class="nav-a signin">Sign in</a>
+    <a href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener" class="hdcta">Get started</a>
+  </div>
+</header>
+<main style="flex:1">
+<div class="post-wrap">
+
+  <header class="post-head">
+    <div class="post-head-copy">
+      <nav aria-label="Breadcrumb">
+        <ol class="post-crumbs">
+          <li><a href="/">Home</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><span aria-current="page">9 OTP Best Practices for Code Length, Expiry &amp; Resend Limits</span></li>
+        </ol>
+      </nav>
+      <h1>9 OTP Best Practices for Code Length, Expiry &amp; Resend Limits</h1>
+      <div class="post-meta">
+        <span class="post-avatar" aria-hidden="true"><img src="/assets/authors/diwash-agrawal.webp" alt="" width="36" height="36" loading="lazy" decoding="async"></span>
+        <span>By <a href="/author/diwash-agrawal/" rel="author"><b>Diwash Agrawal</b></a></span>
+        <span class="dotsep" aria-hidden="true"></span>
+        <span>Last updated <time datetime="2026-11-15">15 November 2026</time></span>
+      </div>
+    </div>
+    <figure class="post-hero">
+      <img src="/assets/blog/otp-best-practices/featured.webp" srcset="/assets/blog/otp-best-practices/featured-800.webp 800w, /assets/blog/otp-best-practices/featured.webp 1600w" sizes="(max-width:960px) 100vw, 50vw" alt="Illustration of a smartphone with a six-digit OTP and a green check, beside a stopwatch, a resend arrow and a message bubble" width="1600" height="900" fetchpriority="high" decoding="async">
+    </figure>
+  </header>
+
+  <div class="post-grid">
+
+    <aside class="post-side">
+      <nav class="post-toc-box" aria-label="On this page">
+        <p class="post-side-lbl">On this page</p>
+        <div class="post-toc">
+          <a href="#choose-the-right-otp-length">Choose the right OTP length</a>
+          <a href="#set-an-appropriate-otp-expiration-time">Set the expiration time</a>
+          <a href="#limit-failed-otp-verification-attempts">Limit failed attempts</a>
+          <a href="#set-otp-resend-limits-and-cooldown-periods">Set resend limits and cooldowns</a>
+          <a href="#write-clear-and-concise-otp-messages">Write clear OTP messages</a>
+          <a href="#make-it-easy-for-users-to-enter-their-otps">Make OTPs easy to enter</a>
+          <a href="#set-up-automatic-fallback-across-delivery-channels">Set up automatic fallback</a>
+          <a href="#generate-store-and-validate-otps-securely">Generate and store OTPs securely</a>
+          <a href="#monitor-otp-delivery-and-verification-performance">Monitor delivery and verification</a>
+          <a href="#simplify-otp-verification-with-secondfactor">Simplify OTP verification</a>
+        </div>
+      </nav>
+      <div class="post-sidecta">
+        <p class="post-side-lbl">Try SecondFactor</p>
+        <p>Send and verify OTPs across SMS, WhatsApp, Viber and RCS through one API.</p>
+        <a href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener">Start with free credits &rarr;</a>
+      </div>
+    </aside>
+
+    <article class="post-body">
+
+      <p>If you’re implementing OTP verification in your application, you’ll need to decide the code length, expiration time, how often users can request a new code, and how many incorrect attempts to allow.</p>
+      <p>These decisions affect both your application’s security and how easily users can complete verification.</p>
+      <p>For example, if your OTPs expire too quickly, users on slower networks may receive their codes with little time left to enter them. Similarly, letting users request new codes too often can lead to unnecessary messaging costs and confusion about which code to use.</p>
+      <p>In this guide, we’ll cover nine OTP best practices, including our recommendations for code length, expiration times, resend limits, and message templates, along with ways to improve delivery reliability and <a href="/blog/reduce-otp-verification-costs/">reduce verification costs</a>.</p>
+      <h2 id="choose-the-right-otp-length">1. Choose the Right OTP Length</h2>
+      <p>For most applications, we recommend using a six-digit numeric OTP for account registration, login, and phone number verification.</p>
+      <p>Shorter codes are easier to remember and type, but they also have fewer possible combinations, making them easier to guess.</p>
+      <p>Longer codes provide more combinations but can increase the likelihood of users making mistakes when entering them manually.</p>
+      <div class="post-table">
+        <table>
+          <thead><tr><th>OTP length</th><th>Possible combinations</th></tr></thead>
+          <tbody>
+            <tr><td>4 digits</td><td>10,000</td></tr>
+            <tr><td>5 digits</td><td>100,000</td></tr>
+            <tr><td>6 digits</td><td>1,000,000</td></tr>
+            <tr><td>7 digits</td><td>10,000,000</td></tr>
+            <tr><td>8 digits</td><td>100,000,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" target="_blank" rel="noopener">National Institute of Standards and Technology (NIST)</a> also recommends at least six decimal digits, or an equivalent level of complexity, for out-of-band authentication codes.</p>
+      <p>You can also use alphanumeric OTPs, which offer more possible combinations for the same code length.</p>
+      <p>However, users can easily confuse similar-looking characters, such as the letter O and the number 0, especially when switching between messaging and authentication screens.</p>
+      <p>For applications where most users complete verification on mobile devices, numeric OTPs also allow you to display a numeric keypad, making it easier for users to enter their codes manually.</p>
+      <h2 id="set-an-appropriate-otp-expiration-time">2. Set an Appropriate OTP Expiration Time</h2>
+      <p>For most applications, we recommend setting an OTP expiration time of 3 to 5 minutes. This gives users enough time to receive and enter their codes while limiting how long an unused code remains valid.</p>
+      <p>However, the appropriate expiration time also depends on what users are verifying and how quickly you can deliver their codes.</p>
+      <p>For example, you may want a shorter validity period for sensitive actions such as authorizing a financial transaction than for verifying a phone number during account registration.</p>
+      <p>You should also consider delivery times across the countries and messaging channels you support. If your OTPs expire after 60 seconds and an SMS takes 40 seconds to arrive, users have only 20 seconds left to enter their codes before requesting another one.</p>
+      <p>If you notice a high percentage of OTPs expiring in a particular market, review your delivery times for that market before increasing the expiration period. Switching to a more reliable delivery channel or setting up <a href="/features/otp-routing-fallback/">automatic fallback</a> may help resolve the underlying issue.</p>
+      <p>Regardless of the expiration time you choose, each OTP should become invalid immediately after successful verification.</p>
+      <h2 id="limit-failed-otp-verification-attempts">3. Limit Failed OTP Verification Attempts</h2>
+      <p>We recommend allowing users three to five incorrect attempts before invalidating an OTP and requiring them to request a new one.</p>
+      <p>This gives users a reasonable chance to correct typing mistakes while reducing the risk of repeated guessing of verification codes.</p>
+      <p>However, limiting incorrect attempts for each individual OTP is only part of the process. If users can request a new code every time they reach the attempt limit, they can keep guessing.</p>
+      <p>To prevent this, you should also limit the total number of failed verification attempts associated with an account or phone number within a given period. Requesting a new OTP shouldn’t reset this limit.</p>
+      <p>Once users reach the limit, temporarily restrict further verification attempts and let them know when they can try again.</p>
+      <h2 id="set-otp-resend-limits-and-cooldown-periods">4. Set OTP Resend Limits and Cooldown Periods</h2>
+      <p>If users don’t receive their OTP within a few seconds, they may request another one while the original message is still on its way. This can increase your messaging costs and cause confusion if multiple codes arrive at different times.</p>
+      <p>We recommend waiting at least 30 seconds before allowing users to request another OTP and gradually increasing the waiting period with each subsequent request.</p>
+      <p>For example, you could configure your resend intervals as follows.</p>
+      <div class="post-table">
+        <table>
+          <thead><tr><th>Resend request</th><th>Waiting period</th></tr></thead>
+          <tbody>
+            <tr><td>First resend</td><td>30 seconds</td></tr>
+            <tr><td>Second resend</td><td>60 seconds</td></tr>
+            <tr><td>Third resend</td><td>120 seconds</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>You should also display a countdown next to the resend button so users know when they can request another code.</p>
+      <p>Another consideration is whether to resend the same OTP or generate a new one. Resending the same code within its original validity period can help prevent confusion when messages arrive out of order.</p>
+      <p>If you generate a new OTP with each request, invalidate the previous code immediately and let users know they should enter the most recently requested code.</p>
+      <p>Regardless of which approach you choose, limit the total number of OTP requests a user can make within a given period to prevent abuse and control messaging costs.</p>
+      <h2 id="write-clear-and-concise-otp-messages">5. Write Clear and Concise OTP Messages</h2>
+      <p>Your OTP message should make it easy for users to identify who sent the code, what it’s for, and how long they have to use it.</p>
+      <p>We recommend placing the verification code near the beginning of the message so users can easily find it in their notification preview without opening the messaging app.</p>
+      <p>Here are a few OTP message templates you can adapt for different verification purposes.</p>
+      <div class="post-table">
+        <table>
+          <thead><tr><th>Purpose</th><th>Message template</th></tr></thead>
+          <tbody>
+            <tr><td>Account registration</td><td>482913 is your [Brand] verification code to complete your registration. It expires in 5 minutes. Do not share this code with anyone.</td></tr>
+            <tr><td>Account login</td><td>482913 is your [Brand] login code. It expires in 5 minutes. Never share this code with anyone.</td></tr>
+            <tr><td>Password reset</td><td>482913 is your [Brand] password reset code. It expires in 5 minutes. If you didn’t request this, ignore this message.</td></tr>
+            <tr><td>Payment verification</td><td>482913 is your [Brand] verification code for a payment of [Amount] to [Merchant]. It expires in 3 minutes. Do not share this code.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>If you’re sending OTPs via <a href="/channels/sms/">SMS</a>, keep your messages short enough to fit within a single SMS segment whenever possible. Longer messages may be split into multiple segments, each of which your provider may charge you for separately.</p>
+      <p>You should also consider the template requirements of each messaging channel. For example, <a href="/channels/whatsapp/">WhatsApp</a> requires businesses to use approved authentication templates with predefined wording and options to include an expiration notice and security warning.</p>
+      <p>If your application serves users across multiple countries, localize your OTP messages so users can understand the purpose of the verification request in their preferred language.</p>
+      <h2 id="make-it-easy-for-users-to-enter-their-otps">6. Make It Easy for Users to Enter Their OTPs</h2>
+      <p>Users should be able to complete verification without having to switch back and forth between your application and their messaging app to remember or enter their codes.</p>
+      <p>One of the easiest ways to simplify this process is to support OTP autofill, which lets users enter verification codes directly from incoming messages on supported devices.</p>
+      <p>Also allow users to copy and paste the entire code, even if your verification screen has separate input fields for each digit.</p>
+      <p>A few other ways can improve the verification experience:</p>
+      <ul>
+        <li>Display a partially masked phone number so users can confirm where you sent the code.</li>
+        <li>Allow users to correct an incorrectly entered phone number without restarting the registration process.</li>
+        <li>Display a numeric keypad for numeric OTPs.</li>
+        <li>Let users know whether the code they entered is incorrect or has expired.</li>
+        <li>Provide an alternative delivery channel if users don’t receive their code.</li>
+      </ul>
+      <p>For example, if a user enters an expired OTP, display a message such as “Your verification code has expired. Request a new code to continue” to give them a clear next step without having to figure out why verification failed.</p>
+      <h2 id="set-up-automatic-fallback-across-delivery-channels">7. Set Up Automatic Fallback Across Delivery Channels</h2>
+      <p>If your application relies on a single messaging channel to deliver OTPs, any delays or service interruptions affecting that channel can prevent users from completing verification, even if they request another code.</p>
+      <p>With automatic fallback, you can deliver the OTP through another available channel when the initial delivery fails or remains unconfirmed within a specified period.</p>
+      <p>For example, if you send an OTP through WhatsApp and don’t receive delivery confirmation within your configured waiting period, you can automatically send the code via SMS without requiring the user to request it again.</p>
+      <p>When setting up fallback, consider the delivery rates, costs, and availability of each messaging channel in the countries you serve. A channel that offers reliable, low-cost delivery in one market may be more expensive or less widely used in another.</p>
+      <p>At SecondFactor.ai, we <a href="/features/otp-routing-fallback/">automatically select the lowest-cost eligible channel</a> for each verification request across <a href="/channels/whatsapp/">WhatsApp</a>, <a href="/channels/sms/">SMS</a>, <a href="/channels/viber/">Viber</a>, and <a href="/channels/rcs/">RCS</a>.</p>
+      <p>If delivery isn’t confirmed, we automatically fall back to another eligible channel, so your team doesn’t have to build and maintain separate routing and fallback logic for each market.</p>
+      <h2 id="generate-store-and-validate-otps-securely">8. Generate, Store, and Validate OTPs Securely</h2>
+      <p>If you’re managing OTP generation and verification in your own application, use a cryptographically secure random number generator to ensure that each code is unpredictable.</p>
+      <p>Also avoid storing OTPs in plain text or including them in application logs, analytics platforms, and error reports where employees or third-party services may access them.</p>
+      <p>When validating an OTP, make sure the code is associated with the correct user and the specific action they requested. For example, a code issued to verify a phone number during registration shouldn’t be accepted to authorize a payment or reset a password.</p>
+      <p>All verification checks should happen on your server, including code validity, expiration, and failed attempts.</p>
+      <p>If you’re using a managed OTP verification service, check which of these responsibilities your provider handles and which security controls your team still needs to implement within your application.</p>
+      <h2 id="monitor-otp-delivery-and-verification-performance">9. Monitor OTP Delivery and Verification Performance</h2>
+      <p>A high OTP delivery rate doesn’t necessarily mean users are successfully completing verification. Your provider may report a message as delivered even if the code arrives too late for the user to enter it.</p>
+      <p>We recommend tracking the following metrics to identify where users experience difficulties and where you may be incurring unnecessary messaging costs.</p>
+      <div class="post-table">
+        <table>
+          <thead><tr><th>Metric</th><th>What it tells you</th></tr></thead>
+          <tbody>
+            <tr><td>OTP delivery rate</td><td>The percentage of OTP messages successfully delivered.</td></tr>
+            <tr><td>Verification completion rate</td><td>The percentage of verification requests that users successfully complete.</td></tr>
+            <tr><td>Time to verification</td><td>How long users take to complete verification after requesting a code.</td></tr>
+            <tr><td>Resend rate</td><td>How often users request additional codes.</td></tr>
+            <tr><td>OTP expiration rate</td><td>How often codes expire before successful verification.</td></tr>
+            <tr><td>Fallback rate</td><td>How often you need another channel to deliver an OTP.</td></tr>
+            <tr><td>Cost per successful verification</td><td>How much you spend on delivery and verification fees for each successfully verified request.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>If your application serves users across multiple countries, break down these metrics by destination, delivery channel, and provider.</p>
+      <p>For example, if you notice a higher resend rate and longer verification times for SMS in a particular country, compare those results with WhatsApp or other available channels in the same market.</p>
+      <p>You can then adjust your routing preferences, fallback intervals, or expiration settings based on where users are experiencing difficulties and how much each successful verification costs.</p>
+      <h2 id="simplify-otp-verification-with-secondfactor">Simplify OTP Verification With SecondFactor.ai</h2>
+      <p>Managing OTP generation, expiration, resend limits, message templates, and delivery across multiple channels can require significant development and ongoing maintenance, especially as your application expands into new markets.</p>
+      <p>With SecondFactor.ai, you can send and verify OTPs across SMS, WhatsApp, Viber, and RCS through a single API integration.</p>
+      <p>We automatically select the lowest-cost eligible channel for each verification request and fall back to another available channel when delivery isn’t confirmed.</p>
+      <p>You can also <a href="/features/otp-template-management/">manage your message templates</a> and review <a href="/features/otp-delivery-logs/">delivery logs</a>, verification statuses, and costs from a single dashboard to identify opportunities to improve delivery reliability and reduce verification expenses.</p>
+      <p><a href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener">Get started with SecondFactor.ai</a> to simplify OTP verification for your application.</p>
+
+
+      <div class="post-author">
+        <span class="post-avatar" aria-hidden="true"><img src="/assets/authors/diwash-agrawal.webp" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
+        <div>
+          <p class="post-author-n"><a href="/author/diwash-agrawal/" rel="author">Diwash Agrawal</a></p>
+          <p class="post-author-r">Marketing Intern</p>
+        </div>
+      </div>
+
+    </article>
+  </div>
+
+
+  <aside class="post-related" aria-label="Related articles">
+    <p class="post-related-t">Keep reading</p>
+    <div class="post-cards">
+      <a class="post-card" href="/blog/sms-pumping-fraud/"><span class="post-card-media"><img src="/assets/blog/sms-pumping-fraud/featured-800.webp" srcset="/assets/blog/sms-pumping-fraud/featured-800.webp 800w, /assets/blog/sms-pumping-fraud/featured.webp 1600w" sizes="(max-width:760px) 100vw, 360px" alt="" width="800" height="450" loading="lazy" decoding="async"></span><span class="post-cat">Guide</span><p class="post-card-t">What Is SMS Pumping Fraud? (And 7 Ways to Prevent It)</p><p class="post-card-d">How SMS pumping works, the signs to watch for, what to do during an attack, and seven ways to prevent it.</p></a>
+      <a class="post-card" href="/blog/reduce-otp-verification-costs/"><span class="post-card-media"><img src="/assets/blog/reduce-otp-verification-costs/featured-800.webp" srcset="/assets/blog/reduce-otp-verification-costs/featured-800.webp 800w, /assets/blog/reduce-otp-verification-costs/featured.webp 1600w" sizes="(max-width:760px) 100vw, 360px" alt="" width="800" height="450" loading="lazy" decoding="async"></span><span class="post-cat">Guide</span><p class="post-card-t">8 Ways to Reduce OTP Verification Costs</p><p class="post-card-d">Practical ways to lower your cost per verified user, from channel routing to fraud controls.</p></a>
+      <a class="post-card" href="/blog/nodejs-phone-verification/"><span class="post-card-media"><img src="/assets/blog/nodejs-phone-verification/featured-800.webp" srcset="/assets/blog/nodejs-phone-verification/featured-800.webp 800w, /assets/blog/nodejs-phone-verification/featured.webp 1600w" sizes="(max-width:760px) 100vw, 360px" alt="" width="800" height="450" loading="lazy" decoding="async"></span><span class="post-cat">Tutorial</span><p class="post-card-t">How to Add Phone Verification to a Node.js App</p><p class="post-card-d">Send and verify one-time passwords from an Express backend, step by step.</p></a>
+    </div>
+  </aside>
+
+</div>
+</main>
+<footer class="band">
+  <div class="ft">
+    <div class="ft-brand">
+      <a href="/" class="brand" aria-label="SecondFactor home"><img class="brand-logo brand-logo-ft" src="/assets/logo/secondFactor-full.png" alt="SecondFactor" width="2924" height="772"></a>
+      <p>Send and verify OTPs across SMS, WhatsApp, Viber and RCS through one API.</p>
+      <a href="mailto:support@secondfactor.ai" class="ft-contact">support@secondfactor.ai</a>
+      <a href="https://wa.me/15799985605" class="ft-contact" target="_blank" rel="noopener" aria-label="WhatsApp +1 (579) 998-5605">WhatsApp +1 (579) 998-5605</a>
+    </div>
+    <nav class="ft-nav" aria-label="Footer">
+      <div class="ft-col">
+        <h2>Product</h2>
+        <ul>
+          <li><a href="/features/" class="nav-a">Features</a></li>
+          <li><a href="/pricing/" class="nav-a">Pricing</a></li>
+          <li><a href="https://docs.secondfactor.ai" target="_blank" rel="noopener" class="nav-a">API documentation</a></li>
+          <li><a href="/features/pie-playground/" class="nav-a">PIE Playground</a></li>
+          <li><a href="/llms.txt" class="nav-a">llms.txt</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h2>Channels</h2>
+        <ul>
+          <li><a href="/channels/sms/" class="nav-a">SMS</a></li>
+          <li><a href="/channels/whatsapp/" class="nav-a">WhatsApp</a></li>
+          <li><a href="/channels/viber/" class="nav-a">Viber</a></li>
+          <li><a href="/channels/rcs/" class="nav-a">RCS</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="/tools/carrier-check/" class="nav-a">Carrier checker</a></li>
+          <li><a href="/tools/phone-type-check/" class="nav-a">Phone type checker</a></li>
+          <li><a href="/tools/phone-number-validation/" class="nav-a">Number validation</a></li>
+          <li><a href="/tools/savings-calculator/" class="nav-a">Savings calculator</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about/" class="nav-a">About us</a></li>
+          <li><a href="/blog/" class="nav-a">Blog</a></li>
+          <li><a href="/support/" class="nav-a">Contact us</a></li>
+          <li><a href="https://www.linkedin.com/company/secondfactorai/home" target="_blank" rel="noopener" class="nav-a">LinkedIn <span aria-hidden="true">&nearr;</span></a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="ftb">
+    <span>&copy; 2026 SecondFactor.ai. All rights reserved.</span>
+    <nav class="ft-legal" aria-label="Legal"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms and Conditions</a></nav>
+  </div>
+</footer>
+</div>
+<script src="/js/data.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

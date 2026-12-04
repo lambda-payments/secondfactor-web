@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5KHCJLB6');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is OTP Authentication and How Does It Work?</title>
+<meta name="description" content="Learn how OTP authentication works, how one-time passwords are generated and delivered, and how to implement OTP verification in your application.">
+<link rel="canonical" href="https://secondfactor.ai/blog/otp-authentication/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#3078e8">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SecondFactor.ai">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://secondfactor.ai/blog/otp-authentication/">
+<meta property="og:title" content="What Is OTP Authentication and How Does It Work?">
+<meta property="og:description" content="Learn how OTP authentication works, how one-time passwords are generated and delivered, and how to implement OTP verification in your application.">
+<meta property="og:image" content="https://secondfactor.ai/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SecondFactor.ai — OTP delivery and verification API across SMS, WhatsApp, Viber and RCS">
+<meta property="article:published_time" content="2026-11-30T09:00:00+00:00">
+<meta property="article:modified_time" content="2026-11-30T09:00:00+00:00">
+<meta property="article:section" content="Guide">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What Is OTP Authentication and How Does It Work?">
+<meta name="twitter:description" content="Learn how OTP authentication works, how one-time passwords are generated and delivered, and how to implement OTP verification in your application.">
+<meta name="twitter:image" content="https://secondfactor.ai/assets/og-default.png">
+<link rel="apple-touch-icon" href="/assets/logo/secondfactor-icon.png">
+<link rel="icon" type="image/png" href="/assets/logo/secondfactor-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/motion.css">
+<link rel="stylesheet" href="/css/article.css">
+<link rel="stylesheet" href="/css/chrome.css">
+<link rel="stylesheet" href="/css/surface.css">
+<link rel="stylesheet" href="/css/dark.css">
+<script src="/js/theme.js"></script>
+<script src="/js/analytics.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://secondfactor.ai/blog/otp-authentication/#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://secondfactor.ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://secondfactor.ai/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "What Is OTP Authentication and How Does It Work?",
+     "item": "https://secondfactor.ai/blog/otp-authentication/"
+    }
+   ]
+  },
+  {
+   "@type": "BlogPosting",
+   "@id": "https://secondfactor.ai/blog/otp-authentication/#article",
+   "mainEntityOfPage": {
+    "@id": "https://secondfactor.ai/blog/otp-authentication/#webpage"
+   },
+   "headline": "What Is OTP Authentication and How Does It Work?",
+   "description": "Learn how OTP authentication works, how one-time passwords are generated and delivered, and how to implement OTP verification in your application.",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://secondfactor.ai/assets/og-default.png",
+    "width": 1200,
+    "height": 630
+   },
+   "datePublished": "2026-11-30T09:00:00+00:00",
+   "dateModified": "2026-11-30T09:00:00+00:00",
+   "author": {
+    "@type": "Person",
+    "name": "Aayushi Agrawal",
+    "url": "https://secondfactor.ai/author/aayushi-agrawal/",
+    "image": "https://secondfactor.ai/assets/authors/aayushi-agrawal.webp",
+    "jobTitle": "Digital Marketing Manager"
+   },
+   "publisher": {
+    "@id": "https://secondfactor.ai/#organization"
+   },
+   "articleSection": "Guide",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://secondfactor.ai/blog/otp-authentication/#webpage",
+   "url": "https://secondfactor.ai/blog/otp-authentication/",
+   "name": "What Is OTP Authentication and How Does It Work?",
+   "description": "Learn how OTP authentication works, how one-time passwords are generated and delivered, and how to implement OTP verification in your application.",
+   "isPartOf": {
+    "@id": "https://secondfactor.ai/#website"
+   },
+   "breadcrumb": {
+    "@id": "https://secondfactor.ai/blog/otp-authentication/#breadcrumb"
+   },
+   "inLanguage": "en",
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://secondfactor.ai/assets/og-default.png",
+    "width": 1200,
+    "height": 630
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5KHCJLB6"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div style="min-height:100vh;display:flex;flex-direction:column">
+
+<header class="band">
+  <div class="hd">
+    <a href="/" class="brand"><img class="brand-logo" src="/assets/logo/secondFactor-full.png" alt="SecondFactor" width="2924" height="772"></a>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="navlinks" aria-label="Main">
+      <a href="/" class="nav-a">Home</a>
+      <span class="chdd">
+        <a href="/channels/" class="nav-a chdd-a">Channels<span class="caret">&#9662;</span></a>
+        <span class="chmenu">
+          <a href="/channels/sms/" class="chitem">SMS</a>
+          <a href="/channels/whatsapp/" class="chitem">WhatsApp</a>
+          <a href="/channels/viber/" class="chitem">Viber</a>
+          <a href="/channels/rcs/" class="chitem">RCS</a>
+        </span>
+      </span>
+      <span class="chdd">
+        <a href="/features/" class="nav-a chdd-a">Features<span class="caret">&#9662;</span></a>
+        <span class="chmenu">
+          <a href="/features/otp-routing-fallback/" class="chitem">OTP Routing and Fallback</a>
+          <a href="/features/otp-delivery-logs/" class="chitem">Delivery Logs and Costs</a>
+          <a href="/features/otp-template-management/" class="chitem">Template Management</a>
+          <a href="/features/pie-playground/" class="chitem">PIE Playground</a>
+        </span>
+      </span>
+      <a href="/pricing/" class="nav-a">Pricing</a>
+      <a href="https://docs.secondfactor.ai" target="_blank" rel="noopener" class="nav-a">Docs</a>
+      <a href="/support/" class="nav-a">Support</a>
+      <a href="/blog/" class="nav-a on">Blog</a>
+    </nav>
+    <a href="https://app.secondfactor.ai/login" target="_blank" rel="noopener" class="nav-a signin">Sign in</a>
+    <a href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener" class="hdcta">Get started</a>
+  </div>
+</header>
+<main style="flex:1">
+<div class="post-wrap">
+
+  <header class="post-head">
+    <div class="post-head-copy">
+      <nav aria-label="Breadcrumb">
+        <ol class="post-crumbs">
+          <li><a href="/">Home</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><span aria-current="page">What Is OTP Authentication and How Does It Work?</span></li>
+        </ol>
+      </nav>
+      <h1>What Is OTP Authentication and How Does It Work?</h1>
+      <div class="post-meta">
+        <span class="post-avatar" aria-hidden="true"><img src="/assets/authors/aayushi-agrawal.webp" alt="" width="36" height="36" loading="lazy" decoding="async"></span>
+        <span>By <a href="/author/aayushi-agrawal/" rel="author"><b>Aayushi Agrawal</b></a></span>
+        <span class="dotsep" aria-hidden="true"></span>
+        <span>Last updated <time datetime="2026-11-30">30 November 2026</time></span>
+      </div>
+    </div>
+    <figure class="post-hero">
+      <img src="/assets/blog/otp-authentication/featured.webp" srcset="/assets/blog/otp-authentication/featured-800.webp 800w, /assets/blog/otp-authentication/featured.webp 1600w" sizes="(max-width:960px) 100vw, 50vw" alt="Illustration of a server with a key sending a six-digit OTP to a phone, which the user enters into a login window marked with a green check" width="1600" height="900" fetchpriority="high" decoding="async">
+    </figure>
+  </header>
+
+  <div class="post-grid">
+
+    <aside class="post-side">
+      <nav class="post-toc-box" aria-label="On this page">
+        <p class="post-side-lbl">On this page</p>
+        <div class="post-toc">
+          <a href="#what-is-otp-authentication">What is OTP authentication?</a>
+          <a href="#how-does-otp-authentication-work">How it works</a>
+          <a href="#how-are-one-time-passwords-generated">How OTPs are generated</a>
+          <a href="#what-are-the-different-otp-authentication-methods">OTP authentication methods</a>
+          <a href="#what-is-otp-authentication-used-for">Common use cases</a>
+          <a href="#is-otp-authentication-the-same-as-two-factor-authentication">OTP vs two-factor authentication</a>
+          <a href="#how-secure-is-otp-authentication">How secure is it?</a>
+          <a href="#how-to-implement-otp-authentication-in-your-application">How to implement it</a>
+          <a href="#get-started-with-otp-authentication-using-secondfactor">Get started with SecondFactor</a>
+        </div>
+      </nav>
+      <div class="post-sidecta">
+        <p class="post-side-lbl">Try SecondFactor</p>
+        <p>Send and verify OTPs across SMS, WhatsApp, Viber and RCS through one API.</p>
+        <a href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener">Start with free credits &rarr;</a>
+      </div>
+    </aside>
+
+    <article class="post-body">
+
+      <p>If you’ve ever received a verification code via SMS or email when logging into an account, resetting a password, or completing an online transaction, you’ve already used OTP authentication.</p>
+      <p>OTP authentication verifies a user’s identity using a one-time password (OTP) that’s valid for a limited period and can be used only once.</p>
+      <p>Depending on the application, you can use an OTP in place of a traditional password or as an additional layer of security through two-factor authentication (2FA).</p>
+      <p>In this article, we’ll explain how OTP authentication works, how one-time passwords are generated and delivered, and how businesses use them to verify users.</p>
+      <p>We’ll also cover how secure OTP authentication is and how you can implement it in your own application using SecondFactor.ai.</p>
+      <h2 id="what-is-otp-authentication">What Is OTP Authentication?</h2>
+      <p>OTP authentication lets applications and websites verify that a user has access to a registered phone number, email address, or authentication device before granting account access or authorizing a specific action.</p>
+      <p>An OTP typically consists of four to eight digits, although some applications also use a combination of letters and numbers.</p>
+      <p>For example, when you log in to your banking application from a new device, you may receive a text message like this:</p>
+      <figure>
+        <img src="/assets/blog/otp-authentication/banking-sms.webp" srcset="/assets/blog/otp-authentication/banking-sms-800.webp 800w, /assets/blog/otp-authentication/banking-sms.webp 1600w" sizes="(max-width:860px) 100vw, 820px" alt="Text message from Bank Alerts: Your verification code is 482913. This code is valid for 5 minutes. Do not share it with anyone." width="1600" height="900" loading="lazy" decoding="async" style="display:block;width:100%;height:auto">
+      </figure>
+      <p>Once you enter the correct code, the application verifies it and allows you to continue logging in.</p>
+      <p>Unlike a traditional password, which you can reuse until you change it, an OTP becomes invalid after successful verification or when its validity period expires.</p>
+      <p>You’ll need a new code the next time the application requests verification.</p>
+      <h2 id="how-does-otp-authentication-work">How Does OTP Authentication Work?</h2>
+      <p>The OTP authentication process varies depending on whether an application sends a verification code through a messaging channel or uses an authenticator app to generate one.</p>
+      <p>For applications that deliver OTPs through SMS, WhatsApp, or email, the process typically involves five steps.</p>
+      <h3 id="the-user-initiates-a-verification-request">1. The User Initiates a Verification Request</h3>
+      <p>A user performs an action that requires verification, such as creating an account, logging in from a new device, or resetting a password.</p>
+      <p>The application then initiates a verification request using the phone number or email address associated with that action.</p>
+      <h3 id="the-application-generates-an-otp">2. The Application Generates an OTP</h3>
+      <p>The application or its OTP verification provider generates a random, temporary code and associates it with the verification request.</p>
+      <p>It also determines <a href="/blog/otp-best-practices/">how long the code remains valid and how many incorrect attempts</a> the user can make before verification is restricted.</p>
+      <h3 id="the-otp-is-delivered-to-the-user">3. The OTP Is Delivered to the User</h3>
+      <p>The application sends the verification code through the selected messaging channel, such as <a href="/channels/sms/">SMS</a>, <a href="/channels/whatsapp/">WhatsApp</a>, <a href="/channels/viber/">Viber</a>, <a href="/channels/rcs/">RCS</a>, or email.</p>
+      <p>If the application supports <a href="/features/otp-routing-fallback/">automatic fallback</a>, it can try another available channel when the initial delivery fails or remains unconfirmed.</p>
+      <h3 id="the-user-enters-the-verification-code">4. The User Enters the Verification Code</h3>
+      <p>The user enters the OTP in the application or on the website. On supported devices, users can also autofill the verification code without typing it manually.</p>
+      <h3 id="the-application-verifies-the-otp">5. The Application Verifies the OTP</h3>
+      <p>The application or verification provider checks whether the submitted code matches the original verification request, is still valid, and hasn’t already been used.</p>
+      <p>If verification succeeds, the application lets the user proceed with the requested action and invalidates the code to prevent reuse.</p>
+      <h2 id="how-are-one-time-passwords-generated">How Are One-Time Passwords Generated?</h2>
+      <p>There are three common ways to generate one-time passwords. The main difference between them is whether the code is generated in response to a verification request, changes at regular time intervals, or changes based on a counter.</p>
+      <h3 id="randomly-generated-otps">Randomly Generated OTPs</h3>
+      <p>Randomly generated OTPs are commonly used for verification through SMS, WhatsApp, email, and other messaging channels.</p>
+      <p>When a user requests verification, the application or its verification provider uses a cryptographically secure random number generator to create a temporary code and deliver it to the user.</p>
+      <p>The application determines how long the code remains valid, typically a few minutes.</p>
+      <h3 id="time-based-one-time-passwords-totp">Time-Based One-Time Passwords (TOTP)</h3>
+      <p>Time-based one-time passwords are generated using a shared secret and the current time. Authenticator apps such as Google Authenticator and Microsoft Authenticator commonly use this method.</p>
+      <p>The verification code typically changes every 30 seconds, regardless of whether the user has entered it.</p>
+      <p>Since the code is generated directly on the user’s device, users can access it without an internet connection or cellular coverage.</p>
+      <h3 id="hmac-based-one-time-passwords-hotp">HMAC-Based One-Time Passwords (HOTP)</h3>
+      <p>HMAC-based one-time passwords are generated using a shared secret and a counter that advances each time a new code is generated.</p>
+      <p>Unlike TOTP, an HOTP code doesn’t automatically change after a fixed period. Instead, its validity depends on the counter and the verification system’s acceptance rules.</p>
+      <p>HOTP is commonly used in hardware authentication tokens that generate a new code when the user presses a button.</p>
+      <h2 id="what-are-the-different-otp-authentication-methods">What Are the Different OTP Authentication Methods?</h2>
+      <p>Depending on how an application implements OTP authentication, users can receive verification codes through a messaging channel or generate them directly on an authentication device.</p>
+      <h3 id="sms-otp">SMS OTP</h3>
+      <p><a href="/channels/sms/">SMS OTP</a> is one of the most widely used authentication methods because users can receive verification codes without an internet connection or a smartphone.</p>
+      <p>However, delivery speed and reliability depend on mobile carrier networks, and messaging costs can vary significantly across countries.</p>
+      <h3 id="whatsapp-otp">WhatsApp OTP</h3>
+      <p><a href="/channels/whatsapp/">WhatsApp OTP</a> allows businesses to send verification codes through the WhatsApp Business Platform using approved authentication templates.</p>
+      <p>It can be a <a href="/blog/whatsapp-otp-vs-sms-otp/">more affordable alternative to SMS</a> in certain countries. However, users need an active WhatsApp account associated with their phone number and an internet connection to receive their codes.</p>
+      <h3 id="email-otp">Email OTP</h3>
+      <p>Email OTP delivers verification codes to a user’s registered email address. It’s commonly used for account registration, passwordless login, and password resets.</p>
+      <p>While email verification is generally inexpensive, delivery delays and spam filtering can prevent users from receiving their codes on time.</p>
+      <h3 id="voice-otp">Voice OTP</h3>
+      <p>Voice OTP delivers verification codes through an automated phone call that reads the code aloud to the user.</p>
+      <p>Businesses can use voice verification to reach users with landline numbers or offer an alternative when users are unable to receive text messages.</p>
+      <h3 id="authenticator-apps">Authenticator Apps</h3>
+      <p>Authenticator apps such as Google Authenticator, Microsoft Authenticator, and Authy generate one-time passwords directly on a user’s device.</p>
+      <p>Once the user connects their account to an authenticator app, they can generate verification codes without relying on a messaging provider or an internet connection.</p>
+      <h3 id="hardware-tokens">Hardware Tokens</h3>
+      <p>Hardware tokens are physical devices that generate one-time passwords either at regular intervals or when the user presses a button.</p>
+      <p>Banks and organizations commonly use them when they require employees or customers to authenticate using a dedicated device.</p>
+      <h3 id="viber-and-rcs-otp">Viber and RCS OTP</h3>
+      <p>Businesses can also deliver OTPs through <a href="/channels/viber/">Viber</a> and <a href="/channels/rcs/">Rich Communication Services (RCS)</a>, depending on their availability in the countries they serve.</p>
+      <p>Supporting additional messaging channels gives businesses more flexibility to manage verification costs and deliver codes when their primary channel is unavailable.</p>
+      <h2 id="what-is-otp-authentication-used-for">What Is OTP Authentication Used For?</h2>
+      <p>Businesses use OTP authentication at different stages of the customer journey, from verifying a new user’s phone number during registration to authorizing financial transactions.</p>
+      <p>Some of the most common use cases include the following.</p>
+      <h3 id="account-registration">Account Registration</h3>
+      <p>When users create an account, businesses can send an OTP to confirm that they have access to the phone number or email address they provided.</p>
+      <p>This helps prevent registration errors and ensures businesses have a verified contact method for future communication and account recovery.</p>
+      <h3 id="passwordless-login">Passwordless Login</h3>
+      <p>Applications can allow users to log in using their phone number or email address and a one-time password instead of requiring them to create and remember a traditional password.</p>
+      <p>This can simplify the login process and reduce the number of password reset requests businesses receive.</p>
+      <h3 id="two-factor-authentication">Two-Factor Authentication</h3>
+      <p>Businesses can require users to enter an OTP after successfully entering their username and password.</p>
+      <p>This provides an additional layer of security by requiring users to demonstrate access to a registered device or authentication method, even if someone else knows their password.</p>
+      <h3 id="password-resets-and-account-recovery">Password Resets and Account Recovery</h3>
+      <p>When users forget their passwords or lose access to their accounts, applications can send an OTP to their registered phone number or email address before allowing them to reset their credentials.</p>
+      <h3 id="payment-and-transaction-authorization">Payment and Transaction Authorization</h3>
+      <p>Banks, digital wallets, and payment platforms use OTPs to confirm transactions such as online purchases, money transfers, and withdrawals.</p>
+      <p>Depending on the transaction amount and risk level, users may be asked to enter a verification code before the transaction is processed.</p>
+      <h3 id="changes-to-account-information">Changes to Account Information</h3>
+      <p>Applications may require additional verification when users change sensitive account information, such as their registered phone number, email address, password, or payment details.</p>
+      <p>For example, a banking application may send a verification code to a customer’s existing phone number before allowing them to replace it with a new one.</p>
+      <h2 id="is-otp-authentication-the-same-as-two-factor-authentication">Is OTP Authentication the Same as Two-Factor Authentication?</h2>
+      <p>OTP authentication and two-factor authentication (2FA) are related, but they serve different purposes.</p>
+      <p>OTP authentication verifies a user with a one-time password, while two-factor authentication requires two different types of authentication factors.</p>
+      <p>These factors generally fall into three categories:</p>
+      <ul>
+        <li><strong>Something you know,</strong> such as a password or PIN.</li>
+        <li><strong>Something you have,</strong> such as a registered mobile device or hardware token.</li>
+        <li><strong>Something you are,</strong> such as your fingerprint or facial features.</li>
+      </ul>
+      <p>For example, if an application allows you to log in by entering your phone number and a verification code sent via SMS, you’re using single-factor, passwordless authentication.</p>
+      <p>However, if the application requires you to enter your password first and then a verification code sent to your registered mobile device, you’re using two-factor authentication.</p>
+      <p>Businesses can also implement 2FA without using OTPs, such as by requiring a password and a physical security key.</p>
+      <h2 id="how-secure-is-otp-authentication">How Secure Is OTP Authentication?</h2>
+      <p>OTP authentication can improve account security because each verification code can only be used once and typically remains valid for a short period.</p>
+      <p>When used as a second authentication factor, an OTP also helps prevent unauthorized access if a user’s password is compromised.</p>
+      <p>However, OTP security depends partly on how verification codes are generated, delivered, and validated.</p>
+      <p>Some of the common security risks include:</p>
+      <ul>
+        <li><strong>Phishing:</strong> Users may be tricked into sharing their verification codes through fraudulent websites, emails, or phone calls.</li>
+        <li><strong>SIM swapping:</strong> Someone who gains unauthorized control of a user’s phone number may receive SMS verification codes intended for them.</li>
+        <li><strong>Compromised accounts:</strong> Unauthorized access to a user’s email or messaging account can expose verification codes.</li>
+        <li><strong><a href="/blog/sms-pumping-fraud/">SMS pumping fraud</a>:</strong> Fraudulent verification requests can increase messaging expenses and disrupt OTP delivery for legitimate users.</li>
+      </ul>
+      <p>To improve security, businesses should enforce appropriate <a href="/blog/otp-best-practices/">OTP expiration times, limit verification attempts and resend requests</a>, and invalidate codes immediately after successful verification.</p>
+      <p>For applications handling sensitive financial or personal information, businesses should also consider phishing-resistant authentication methods, such as passkeys or physical security keys.</p>
+      <h2 id="how-to-implement-otp-authentication-in-your-application">How to Implement OTP Authentication in Your Application</h2>
+      <p>To implement OTP authentication, you should manage code generation, delivery, expiration, verification attempts, and resends. If you’re supporting multiple messaging channels, you’ll also need to manage channel selection, message templates, and fallback logic.</p>
+      <p>With SecondFactor.ai, you can send and verify OTPs across SMS, WhatsApp, Viber, and RCS through two API requests.</p>
+      <figure>
+        <img src="/assets/blog/otp-authentication/verification-sequence.svg" alt="In this sign-in flow, the app requests an OTP and stores the verification SID. SecondFactor delivers the code to the user. The app submits the entered code with the SID and starts the session once SecondFactor returns VERIFIED." width="860" height="652" loading="lazy" decoding="async" style="display:block;width:100%;height:auto">
+      </figure>
+      <p>For example, here’s how you can implement <a href="/blog/nodejs-phone-verification/">phone verification in a Node.js application</a> using SecondFactor.ai.</p>
+      <h3 id="send-an-otp">1. Send an OTP</h3>
+      <p>When a user enters their phone number during registration, your application sends a request to our <a href="https://docs.secondfactor.ai" target="_blank" rel="noopener"><code>/Verifications</code></a> endpoint.</p>
+      <figure class="post-code" data-lang="js">
+        <figcaption><span class="post-code-n">Send an OTP</span><button type="button" class="post-code-copy" aria-label="Copy code">Copy</button></figcaption>
+        <pre><code>const response = await fetch(
+  `https://api.secondfactor.ai/v2/Services/${serviceSid}/Verifications`,
+  {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-API-Key': apiKey
+    },
+    body: JSON.stringify({
+      To: '+14155552671'
+    })
+  }
+);
+
+const verification = await response.json();</code></pre>
+      </figure>
+      <p>SecondFactor.ai generates the OTP and selects the lowest-cost eligible delivery channel based on the destination and channel availability.</p>
+      <p>The API returns a unique verification SID that your application stores on the server for the next step.</p>
+      <h3 id="verify-the-otp">2. Verify the OTP</h3>
+      <p>Once the user enters the verification code, your application submits it along with the verification SID to our <a href="https://docs.secondfactor.ai" target="_blank" rel="noopener"><code>/VerificationCheck</code></a> endpoint.</p>
+      <figure class="post-code" data-lang="js">
+        <figcaption><span class="post-code-n">Verify the OTP</span><button type="button" class="post-code-copy" aria-label="Copy code">Copy</button></figcaption>
+        <pre><code>const response = await fetch(
+  `https://api.secondfactor.ai/v2/Services/${serviceSid}/VerificationCheck`,
+  {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-API-Key': apiKey
+    },
+    body: JSON.stringify({
+      VerificationSid: verification.sid,
+      Code: userEnteredCode
+    })
+  }
+);
+
+const result = await response.json();</code></pre>
+      </figure>
+      <p>If the code is correct and hasn’t expired, SecondFactor.ai returns a <code>VERIFIED</code> status. Your application can then mark the user’s phone number as verified and allow them to complete registration.</p>
+      <p>You can also monitor delivery attempts, verification statuses, and messaging costs from your SecondFactor.ai <a href="/features/otp-delivery-logs/">dashboard</a> without building a separate reporting system.</p>
+      <h2 id="get-started-with-otp-authentication-using-secondfactor">Get Started With OTP Authentication Using SecondFactor.ai</h2>
+      <p>Whether you’re implementing passwordless login, two-factor authentication, or phone number verification during registration, SecondFactor.ai helps you manage OTP delivery and verification through a single API integration.</p>
+      <p>We <a href="/features/otp-routing-fallback/">automatically select the lowest-cost eligible channel</a> for each verification request across SMS, WhatsApp, Viber, and RCS. If delivery isn’t confirmed within eight seconds, we automatically fall back to the next available channel.</p>
+      <p>You can also <a href="/features/otp-template-management/">manage authentication templates</a>, track delivery and verification statuses, and monitor messaging expenses across different countries from a single dashboard.</p>
+      <p><a href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener">Create your SecondFactor.ai account</a> to start sending and verifying OTPs in your application.</p>
+
+
+      <div class="post-author">
+        <span class="post-avatar" aria-hidden="true"><img src="/assets/authors/aayushi-agrawal.webp" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
+        <div>
+          <p class="post-author-n"><a href="/author/aayushi-agrawal/" rel="author">Aayushi Agrawal</a></p>
+          <p class="post-author-r">Digital Marketing Manager</p>
+        </div>
+      </div>
+
+    </article>
+  </div>
+
+
+  <aside class="post-related" aria-label="Related articles">
+    <p class="post-related-t">Keep reading</p>
+    <div class="post-cards">
+      <a class="post-card" href="/blog/otp-best-practices/"><span class="post-card-media"><img src="/assets/blog/otp-best-practices/featured-800.webp" srcset="/assets/blog/otp-best-practices/featured-800.webp 800w, /assets/blog/otp-best-practices/featured.webp 1600w" sizes="(max-width:760px) 100vw, 360px" alt="" width="800" height="450" loading="lazy" decoding="async"></span><span class="post-cat">Guide</span><p class="post-card-t">9 OTP Best Practices for Code Length, Expiry &amp; Resend Limits</p><p class="post-card-d">Recommended OTP length, expiry, attempt and resend limits, message templates, and the metrics to track.</p></a>
+      <a class="post-card" href="/blog/nodejs-phone-verification/"><span class="post-card-media"><img src="/assets/blog/nodejs-phone-verification/featured-800.webp" srcset="/assets/blog/nodejs-phone-verification/featured-800.webp 800w, /assets/blog/nodejs-phone-verification/featured.webp 1600w" sizes="(max-width:760px) 100vw, 360px" alt="" width="800" height="450" loading="lazy" decoding="async"></span><span class="post-cat">Tutorial</span><p class="post-card-t">How to Add Phone Verification to a Node.js App</p><p class="post-card-d">Send and verify one-time passwords from an Express backend, step by step.</p></a>
+      <a class="post-card" href="/blog/sms-pumping-fraud/"><span class="post-card-media"><img src="/assets/blog/sms-pumping-fraud/featured-800.webp" srcset="/assets/blog/sms-pumping-fraud/featured-800.webp 800w, /assets/blog/sms-pumping-fraud/featured.webp 1600w" sizes="(max-width:760px) 100vw, 360px" alt="" width="800" height="450" loading="lazy" decoding="async"></span><span class="post-cat">Guide</span><p class="post-card-t">What Is SMS Pumping Fraud? (And 7 Ways to Prevent It)</p><p class="post-card-d">How SMS pumping works, the signs to watch for, what to do during an attack, and seven ways to prevent it.</p></a>
+    </div>
+  </aside>
+
+</div>
+</main>
+<footer class="band">
+  <div class="ft">
+    <div class="ft-brand">
+      <a href="/" class="brand" aria-label="SecondFactor home"><img class="brand-logo brand-logo-ft" src="/assets/logo/secondFactor-full.png" alt="SecondFactor" width="2924" height="772"></a>
+      <p>Send and verify OTPs across SMS, WhatsApp, Viber and RCS through one API.</p>
+      <a href="mailto:support@secondfactor.ai" class="ft-contact">support@secondfactor.ai</a>
+      <a href="https://wa.me/15799985605" class="ft-contact" target="_blank" rel="noopener" aria-label="WhatsApp +1 (579) 998-5605">WhatsApp +1 (579) 998-5605</a>
+    </div>
+    <nav class="ft-nav" aria-label="Footer">
+      <div class="ft-col">
+        <h2>Product</h2>
+        <ul>
+          <li><a href="/features/" class="nav-a">Features</a></li>
+          <li><a href="/pricing/" class="nav-a">Pricing</a></li>
+          <li><a href="https://docs.secondfactor.ai" target="_blank" rel="noopener" class="nav-a">API documentation</a></li>
+          <li><a href="/features/pie-playground/" class="nav-a">PIE Playground</a></li>
+          <li><a href="/llms.txt" class="nav-a">llms.txt</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h2>Channels</h2>
+        <ul>
+          <li><a href="/channels/sms/" class="nav-a">SMS</a></li>
+          <li><a href="/channels/whatsapp/" class="nav-a">WhatsApp</a></li>
+          <li><a href="/channels/viber/" class="nav-a">Viber</a></li>
+          <li><a href="/channels/rcs/" class="nav-a">RCS</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="/tools/carrier-check/" class="nav-a">Carrier checker</a></li>
+          <li><a href="/tools/phone-type-check/" class="nav-a">Phone type checker</a></li>
+          <li><a href="/tools/phone-number-validation/" class="nav-a">Number validation</a></li>
+          <li><a href="/tools/savings-calculator/" class="nav-a">Savings calculator</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about/" class="nav-a">About us</a></li>
+          <li><a href="/blog/" class="nav-a">Blog</a></li>
+          <li><a href="/support/" class="nav-a">Contact us</a></li>
+          <li><a href="https://www.linkedin.com/company/secondfactorai/home" target="_blank" rel="noopener" class="nav-a">LinkedIn <span aria-hidden="true">&nearr;</span></a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="ftb">
+    <span>&copy; 2026 SecondFactor.ai. All rights reserved.</span>
+    <nav class="ft-legal" aria-label="Legal"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms and Conditions</a></nav>
+  </div>
+</footer>
+</div>
+<script src="/js/data.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

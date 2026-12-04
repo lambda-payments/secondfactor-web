@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="652" viewBox="0 0 860 652" role="img" aria-labelledby="title desc">
+  <title id="title">Signing in with a one-time code</title>
+  <desc id="desc">The user enters a phone number. The app backend requests a code from SecondFactor and receives a verification SID. SecondFactor delivers the code to the user. The backend submits the entered code with the SID and signs the user in after SecondFactor returns VERIFIED.</desc>
+  <style>
+    text { font-family: Helvetica, Arial, sans-serif; fill: #162646; }
+    .actor { font-size: 21px; font-weight: bold; text-anchor: middle; }
+    .message { font-size: 21px; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 6px; stroke-linejoin: round; }
+  </style>
+  <rect width="860" height="652" rx="16" fill="white"/>
+  <text x="26" y="48" font-size="32" font-weight="bold">Signing in with a one-time code</text>
+  <path d="M110 121V631 M430 121V631 M750 121V631" stroke="#BBC6D8" stroke-width="2" stroke-dasharray="4 6"/>
+  <rect x="16" y="78" width="188" height="46" rx="10" fill="#E6F7F2"/>
+  <text class="actor" x="110" y="108">User</text>
+  <rect x="336" y="78" width="188" height="46" rx="10" fill="#EBEFFF"/>
+  <text class="actor" x="430" y="108">App backend</text>
+  <rect x="656" y="78" width="188" height="46" rx="10" fill="#E6F0FF"/>
+  <text class="actor" x="750" y="108">SecondFactor</text>
+  <g>
+    <text class="message" x="270" y="166">Enter phone number</text>
+    <path d="M 115 176 H 423" stroke="#2956AE" stroke-width="2.5"/>
+    <path d="M 423 176 l -10 -6 v 12 Z" fill="#2956AE"/>
+  </g>
+  <g>
+    <text class="message" x="590" y="228">Request a code</text>
+    <path d="M 435 238 H 743" stroke="#2956AE" stroke-width="2.5"/>
+    <path d="M 743 238 l -10 -6 v 12 Z" fill="#2956AE"/>
+  </g>
+  <g>
+    <text class="message" x="590" y="290">Return verification SID</text>
+    <path d="M 745 300 H 437" stroke="#2956AE" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <path d="M 437 300 l 10 -6 v 12 Z" fill="#2956AE"/>
+  </g>
+  <g>
+    <text class="message" x="430" y="352">Deliver the one-time code</text>
+    <path d="M 745 362 H 117" stroke="#2956AE" stroke-width="2.5"/>
+    <path d="M 117 362 l 10 -6 v 12 Z" fill="#2956AE"/>
+  </g>
+  <g>
+    <text class="message" x="270" y="414">Enter the code</text>
+    <path d="M 115 424 H 423" stroke="#2956AE" stroke-width="2.5"/>
+    <path d="M 423 424 l -10 -6 v 12 Z" fill="#2956AE"/>
+  </g>
+  <g>
+    <text class="message" x="590" y="476">Submit code and SID</text>
+    <path d="M 435 486 H 743" stroke="#2956AE" stroke-width="2.5"/>
+    <path d="M 743 486 l -10 -6 v 12 Z" fill="#2956AE"/>
+  </g>
+  <g>
+    <text class="message" x="590" y="538">Return VERIFIED</text>
+    <path d="M 745 548 H 437" stroke="#067462" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <path d="M 437 548 l 10 -6 v 12 Z" fill="#067462"/>
+  </g>
+  <g>
+    <text class="message" x="270" y="600">Complete sign-in</text>
+    <path d="M 425 610 H 117" stroke="#067462" stroke-width="2.5"/>
+    <path d="M 117 610 l 10 -6 v 12 Z" fill="#067462"/>
+  </g>
+</svg>
