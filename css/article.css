@@ -112,7 +112,10 @@ html[data-theme="dark"] .post-side .post-toc-box{padding:20px 20px 18px}
 
 .post-table{overflow-x:auto;margin:28px 0 34px;border:1px solid var(--post-line);background:#fff;-webkit-overflow-scrolling:touch}
 .post-table table{width:100%;min-width:640px;border-collapse:collapse;font-size:14.5px;line-height:1.5}
-.post-table th{font:400 11.5px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mut2);text-align:left;white-space:nowrap;padding:14px 16px;border-bottom:1px solid var(--post-line);background:var(--post-tint)}
+/* Header row: one brand-blue gradient across the whole row (painted on the <tr>, cells stay transparent).
+   !important because motion.css sets every table element's background to transparent!important. */
+.post-table thead tr{background:linear-gradient(90deg,#2461c9 0%,#3078e8 50%,#6a9cf0 100%)!important}
+.post-table th{font:500 11.5px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#fff;text-align:left;white-space:nowrap;padding:15px 16px;border-bottom:0;background:transparent}
 .post-table td{padding:14px 16px;border-bottom:1px solid var(--post-line);vertical-align:top}
 .post-table tr:last-child td{border-bottom:0}
 .post-table td:first-child{font-weight:400;color:var(--fg);white-space:nowrap}
