@@ -61,6 +61,7 @@ Key facts:
 - [Best WhatsApp OTP providers](https://secondfactor.ai/blog/best-whatsapp-otp-providers/)
 - [WhatsApp OTP vs SMS OTP: cost, security and delivery](https://secondfactor.ai/blog/whatsapp-otp-vs-sms-otp/)
 - [8 ways to reduce OTP verification costs](https://secondfactor.ai/blog/reduce-otp-verification-costs/)
+- [What is SMS pumping fraud and 7 ways to prevent it](https://secondfactor.ai/blog/sms-pumping-fraud/)
 - [9 OTP best practices for code length, expiry and resend limits](https://secondfactor.ai/blog/otp-best-practices/)
 
 ## Company and legal
