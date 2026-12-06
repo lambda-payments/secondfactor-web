@@ -155,7 +155,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </section>
 
-  <nav class="cv-chapter-nav" aria-label="Comparison sections"><div class="cv-wrap"><a href="#comparison">Overview</a><a href="#calculator">Savings calculator</a><a href="#country-prices">Country prices</a><a href="#delivery">Delivery</a><a href="#migration">Migration</a><a href="#customers">Customers</a></div></nav>
+  <nav class="cv-chapter-nav" aria-label="Comparison sections"><div class="cv-wrap"><a href="#comparison">Overview</a><a href="#calculator">Savings calculator</a><a href="#country-prices">Country prices</a><a href="#delivery">Delivery</a><a href="#migration">Migration</a><a href="#example">List-price example</a></div></nav>
 
   <section id="comparison" aria-labelledby="comparison-title">
     <div class="cv-wrap">
@@ -224,11 +224,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <section id="delivery" aria-labelledby="delivery-title">
     <div class="cv-wrap">
-      <div class="cv-section-head"><div><p class="cv-kicker">Delivery &amp; monitoring</p><h2 id="delivery-title">Automatic routing and fallback</h2></div></div>
+      <div class="cv-section-head"><div><p class="cv-kicker">Delivery &amp; monitoring</p><h2 id="delivery-title">Sent moves the message. You still check the code.</h2></div></div>
       <div class="cv-delivery-grid">
         <div class="cv-body-copy">
-          <h3>SecondFactor routes each OTP by destination cost</h3><p>SecondFactor checks destination pricing and the channels available to your account and the recipient. It sends through the lowest-cost eligible channel, then tries the next channel if delivery is not confirmed within eight seconds.</p>
-          <p>Fallback is included in the OTP request price. Resending a code creates a new request and a separate charge. To use fallback, you need at least two channels available for the recipient.</p>
+          <h3>SecondFactor can take the code away from your application</h3><p>Sent’s request carries a code your app created, and your app decides if the user typed it. SecondFactor will do that pair of jobs when you omit <code>Code</code>: it generates the OTP, delivers it, and answers the check. If you pass <code>Code</code>, you are back to checking it yourself, which is closer to how Sent works and is a different product from managed verification. Say which one you are buying.</p>
+          <p>When the code is omitted, the channel is omitted too. Delivery starts on the lowest-cost eligible channel and moves after eight seconds without confirmation, inside one request price. Sent’s fallback is different: up to three routes, and only when you do not pin a channel. Pinning a Sent channel turns fallback off. There is no equivalent pin on the managed SecondFactor request.</p>
           <h3>Sent routes messages, your application verifies</h3><p>Sent picks the channel for each message when the request names none. If the provider rejects the message, or a delivery receipt reports a route failure, Sent tries another route, up to three in total. Pinning a channel turns fallback off.</p><p>Sent delivers the code your application created. Generating, expiring and checking that code stays in your authentication service.</p>
           
         </div>
@@ -237,7 +237,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <img class="cv-visual-dark" src="/assets/illustrations/otp/verify-delivery-dark.png" alt="Example verification: a WhatsApp attempt falls back to SMS, followed by a successful code check. Fallback is included in one OTP request." width="1254" height="1188" loading="lazy">
         </figure>
       </div>
-      <div class="cv-monitoring"><img src="/assets/illustrations/otp/delivery-logs.webp" alt="Illustration of delivery records" width="768" height="512" loading="lazy"><div><h3>Track delivery status and cost per request</h3><p>SecondFactor’s OTP logs show the destination, delivery channel, status and cost of each request. Use them to investigate failed deliveries and monitor spending. Signed webhooks send delivery and verification updates to your server.</p><p><a href="/features/otp-delivery-logs/">Delivery logs and webhooks →</a></p></div></div>
+      <div class="cv-monitoring"><img src="/assets/illustrations/otp/delivery-logs.webp" alt="Illustration of delivery records" width="768" height="512" loading="lazy"><div><h3>The log includes the check, which Sent never stored</h3><p>Sent can tell you a message was accepted or rejected by a route. It does not know if the user typed the right code, because that comparison lives in your service. After you omit <code>Code</code>, SecondFactor’s log has the destination, the channel, the delivery status, the verification result and the cost of that request. Signed webhooks send the delivery and the verification. Keep your own check, and pass <code>Code</code>, if you still need the code to stay in your system.</p><p><a href="/features/otp-delivery-logs/">Delivery logs and webhooks →</a></p></div></div>
     </div>
   </section>
 
@@ -262,32 +262,31 @@ Content-Type: application/x-www-form-urlencoded</span>
       </div>
       <div class="cv-migration-notes">
         <div><h3>1. Update the send call</h3><p>Replace the JSON template send with a form-encoded request to your Service’s Verifications path, using a SecondFactor API key. Omit <code>Channel</code> to use automatic routing. Send API requests from your server.</p></div>
-        <div><h3>2. Handle code-check responses</h3><p>A correct code returns <code>200 VERIFIED</code>. A wrong code with attempts left returns <code>422</code>. Expired, locked or already-used codes return <code>409</code>.</p></div>
-        <div><h3>3. Test retries and delivery</h3><p>Use a new <code>Idempotency-Key</code> per send action and reuse it only when retrying that action. Test sends, checks and resends on a number you own before moving traffic.</p></div>
+        <div><h3>2. Delete your code comparison, or keep it on purpose</h3><p>If you omit <code>Code</code>, a match is <code>200 VERIFIED</code>, a wrong code with attempts left is <code>422</code>, and an expired, locked or already-used code is <code>409</code>. That replaces the string compare in your app. If you pass <code>Code</code>, those responses are not doing the check for you. Do not leave both implementations in the request path.</p></div>
+        <div><h3>3. Retest a pinned channel as an unpinned send</h3><p>A Sent integration that always set the channel will not fall back. The SecondFactor example omits <code>Channel</code>, so the test should too. Use a new <code>Idempotency-Key</code> per send. There is no sandbox; the $5 of free credit is spent on live delivery.</p></div>
       </div>
     </div>
   </section>
 
-  <section id="customers" aria-labelledby="customers-title">
-    <div class="cv-wrap"><div class="cv-section-head"><div><p class="cv-kicker">SecondFactor customers</p><h2 id="customers-title">What our customers say</h2></div></div>
-      <div class="cv-testimonials"><figure class="cv-testimonial"><blockquote>&ldquo;Across ASEAN, every market has its own SMS rules and carriers. SecondFactor put routing, delivery and monitoring in one place &mdash; we don&rsquo;t manage any of it separately anymore.&rdquo;</blockquote>
-          <figcaption><span class="tname">Asish Kumar Sharma</span><span class="trole">Co-founder, Rara Global Ventures &middot; Singapore</span></figcaption></figure>
-<figure class="cv-testimonial"><blockquote>&ldquo;Our banks and merchants won&rsquo;t tolerate a failed OTP at checkout. SecondFactor has been the verification layer behind our fintech integrations through every rollout.&rdquo;</blockquote>
-          <figcaption><span class="tname">Manish Modi</span><span class="trole">Co-founder, Lambda Payments &middot; United States</span></figcaption></figure>
-<figure class="cv-testimonial"><blockquote>&ldquo;Reaching our clients&rsquo; end users internationally is the hard part &mdash; carriers, delivery rates, compliance. SecondFactor handles that, and delivery stays solid.&rdquo;</blockquote>
-          <figcaption><span class="tname">Manoj Thapa</span><span class="trole">CEO, Janaki Technology &middot; Nepal</span></figcaption></figure>
-<figure class="cv-testimonial"><blockquote>&ldquo;I didn&rsquo;t want to burn a week wiring up OTP for a side project. Plugged in SecondFactor, tested it and shipped the same day.&rdquo;</blockquote>
-          <figcaption><span class="tname">Anjal Bam</span><span class="trole">Founder, Eventra</span></figcaption></figure></div>
+  <section id="example" aria-labelledby="example-title">
+    <div class="cv-wrap">
+      <div class="cv-section-head"><div><p class="cv-kicker">List prices</p><h2 id="example-title">Where the message rate is lower, and where it is not</h2></div></div>
+      <p class="cv-section-intro">Sent’s published price is a message rate passed through at cost, plus $0.015 per active contact per month. It is not a per-verification fee. SecondFactor’s price is per OTP sent. The figures below are those list prices. Carrier fees Sent bills separately, including US 10DLC, are not in Sent’s message rate.</p>
+      <div class="cv-migration-notes">
+        <div><h3>India, message rate alone</h3><p>Sent $0.0474 ($4,740 at 100,000 messages). SecondFactor $0.0225 ($2,241 at 100,000 OTPs). The contact fee, if you add it, makes Sent higher still.</p></div>
+        <div><h3>United Kingdom, message rate alone</h3><p>Sent $0.0297 ($2,963 at 100,000). SecondFactor $0.0506 ($5,058 at 100,000). One $0.015 contact fee on top of one UK message is still under SecondFactor’s list price. Say so when you compare the UK: Sent can be the cheaper published total for a single OTP per contact.</p></div>
+        <div><h3>United States</h3><p>Sent’s message rate is $0.0047, under SecondFactor’s $0.0077, before the contact fee and before 10DLC. Do not treat $0.0047 as the whole US cost.</p></div>
+      </div>
     </div>
   </section>
 
   <section id="questions" aria-labelledby="questions-title">
     <div class="cv-wrap cv-faq"><div><p class="cv-kicker">Questions</p><h2 id="questions-title">Frequently asked questions</h2></div><div>
-      <details><summary>Do I need to connect every channel?</summary><p>No. Start with the channels you need. WhatsApp requires a WhatsApp Business Account and approved authentication templates; other channels have their own sender requirements. Fallback needs at least two channels that can reach the recipient. <a href="/channels/">Channel requirements →</a></p></details>
-      <details><summary>Can I keep generating my own codes?</summary><p>Yes. SecondFactor’s send endpoint accepts an optional <code>Code</code>. If you supply it, your application must check it. Omit it to let SecondFactor generate and verify the code.</p></details>
-      <details><summary>What happens if every delivery attempt fails?</summary><p>SecondFactor sends an <code>otp.failed</code> webhook. Review the request’s delivery status before sending another code. A new send is a separate request and charge.</p></details>
-      <details><summary>Is there a sandbox?</summary><p>No. Accepted sends use real delivery channels. New accounts get $5 of free credit for testing in the PIE Playground. Use a number you own, inspect the route and verify the code. Mock the API in automated tests.</p></details>
-      <details><summary>Are the calculator results a quote?</summary><p>No. They use published destination rates or the rates you enter. The estimate assumes one send and one completed verification per user. Retries, failed attempts, sender fees, negotiated rates and your mix of destinations can change the total. <a href="/support/">Contact us about your traffic →</a></p></details>
+      <details><summary>Who checks the code today, and who checks it after?</summary><p>On Sent, your application does. On SecondFactor, omit <code>Code</code> and the API checks it, or pass <code>Code</code> and keep checking it yourself. The send example on this page omits it.</p></details>
+      <details><summary>Is $0.015 a per-message fee?</summary><p>No. Sent’s published pay-as-you-go fee is $0.015 per active contact per month, plus the message rate passed through at cost. One contact who receives four OTPs is one contact fee and four message charges. SecondFactor is one charge per accepted OTP request, with no separate contact fee in the list price.</p></details>
+      <details><summary>Where is Sent’s message rate lower?</summary><p>On the published lists, Sent’s UK message rate is $0.0297 against SecondFactor’s $0.0506 per OTP. India’s message rate is $0.0474 against $0.0225, so India goes the other way. The UK comparison can still favor Sent after you add $0.015 for a contact who gets one OTP that month. US 10DLC and other carrier fees are excluded from Sent’s message rate, so a US total is not the $0.0047 cell alone.</p></details>
+      <details><summary>What does pinning a channel do?</summary><p>On Sent, pinning a channel turns fallback off. SecondFactor’s managed request has no channel pin; fallback runs when a second eligible channel exists and the first is not confirmed within eight seconds. Forcing a channel means passing one, and that is a different call from the example.</p></details>
+      <details><summary>Are these list prices a quote?</summary><p>No. They are the published message rates and the $0.015 contact fee as described in Sent’s price notes, next to SecondFactor’s country rate. Volume agreements, retries and sender fees move both sides. <a href="/support/">Tell us the contact and message counts →</a></p></details>
     </div></div>
   </section>
 
