@@ -243,6 +243,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p>For example, if WhatsApp is the lowest-cost channel for a recipient but the OTP isn’t delivered, your system can automatically try SMS.</p>
       <p>At SecondFactor, our Price Intelligence Engine handles this automatically. If delivery isn’t confirmed within eight seconds, we attempt the next eligible channel available for that recipient. You don’t need to build separate retry and fallback workflows for SMS, WhatsApp, Viber, or RCS.</p>
       <p>With SecondFactor, fallback happens within the same verification request, and each accepted request is a single charge. With other providers, fallback attempts can add delivery costs, so measure their impact on your overall cost per successful verification, not just the initial message.</p>
+      <p>Our <a href="/customers/lambda-payments/">Lambda Payments customer story</a> shows what this looks like in production: about 9 in 100 codes were failing to arrive in time on a single SMS route, and the delivery rate reached 99.2% with fallback in place.</p>
       <h2 id="reduce-unnecessary-otp-resends">3. Reduce Unnecessary OTP Resends</h2>
       <p>Every time a user requests another OTP, your application may generate a new verification request and incur additional charges.</p>
       <p>This can happen when users repeatedly click the resend button, experience delivery delays, or accidentally trigger multiple requests.</p>
@@ -279,6 +280,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </ul>
       <p>Keep in mind that a correctly formatted phone number isn’t necessarily active or capable of receiving OTPs.</p>
       <p>Phone number lookup services can provide additional information, but they also cost money, so always evaluate whether the reduction in failed deliveries justifies the lookup expenses.</p>
+      <p>To try this on a single number first, we have free tools for <a href="/tools/phone-number-validation/">phone number validation</a>, <a href="/tools/carrier-check/">carrier lookup</a>, and <a href="/tools/phone-type-check/">phone type checks</a>.</p>
       <h2 id="improve-otp-delivery-rates">6. Improve OTP Delivery Rates</h2>
       <p>Poor OTP deliverability can increase your verification costs because users may need to request another code when the first message doesn’t arrive.</p>
       <p>Even with a low-cost messaging channel, repeated delivery failures can make each successful verification more expensive.</p>
@@ -305,6 +307,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </ul>
       <p>At SecondFactor, we offer routed OTP pricing, where a destination-specific rate covers delivery and verification.</p>
       <p>We handle channel selection and fallback, so you don’t have to manage separate per-channel rates for every market. Per-channel pricing is also available on request.</p>
+      <p>To check the difference in your own markets, our <a href="/otp-price-index/">OTP price index</a> lists the published price of one OTP in each country for nine providers, and the <a href="/tools/savings-calculator/">savings calculator</a> works it out for your monthly volume.</p>
       <h2 id="monitor-otp-costs-by-country-and-delivery-channel">8. Monitor OTP Costs by Country and Delivery Channel</h2>
       <p>If you only look at your total monthly OTP spending, it can be difficult to identify which countries, delivery channels, or verification requests are driving up your costs.</p>
       <p>Regularly review your OTP delivery data to find opportunities to reduce unnecessary spending.</p>

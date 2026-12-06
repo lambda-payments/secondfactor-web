@@ -14,16 +14,16 @@ ROOT = Path(__file__).resolve().parent.parent
 # The providers shown next to SecondFactor, in column order. `fee` says whether the provider's
 # verify_fee is added to its SMS price: only where the verification product charges a fee for
 # each successful verification. Sent's fee is per active contact per month, so it is left out
-# and described in a note instead.
+# and described in a note instead. `compare` is the provider's own comparison page.
 PROVIDERS = [
-    {'slug': 'twilio', 'label': 'Twilio Verify', 'fee': True},
-    {'slug': 'vonage', 'label': 'Vonage Verify', 'fee': True},
-    {'slug': 'plivo', 'label': 'Plivo', 'fee': False, 'short': 'SMS'},
-    {'slug': 'aws-sns', 'label': 'AWS SNS', 'fee': False, 'short': 'SMS'},
-    {'slug': 'firebase', 'label': 'Firebase Auth', 'fee': False, 'short': 'SMS'},
-    {'slug': 'bird', 'label': 'Bird', 'fee': False, 'short': 'SMS'},
-    {'slug': 'messagecentral', 'label': 'Message Central', 'fee': False, 'short': 'SMS OTP'},
-    {'slug': 'sent', 'label': 'Sent', 'fee': False, 'short': 'message rate'},
+    {'slug': 'twilio', 'label': 'Twilio Verify', 'fee': True, 'compare': '/compare/twilio-sms/'},
+    {'slug': 'vonage', 'label': 'Vonage Verify', 'fee': True, 'compare': '/compare/vonage/'},
+    {'slug': 'plivo', 'label': 'Plivo', 'fee': False, 'short': 'SMS', 'compare': '/compare/plivo/'},
+    {'slug': 'aws-sns', 'label': 'AWS SNS', 'fee': False, 'short': 'SMS', 'compare': '/compare/aws-sns/'},
+    {'slug': 'firebase', 'label': 'Firebase Auth', 'fee': False, 'short': 'SMS', 'compare': '/compare/firebase/'},
+    {'slug': 'bird', 'label': 'Bird', 'fee': False, 'short': 'SMS', 'compare': '/compare/bird/'},
+    {'slug': 'messagecentral', 'label': 'Message Central', 'fee': False, 'short': 'SMS OTP', 'compare': '/compare/messagecentral/'},
+    {'slug': 'sent', 'label': 'Sent', 'fee': False, 'short': 'message rate', 'compare': '/compare/sent/'},
 ]
 
 _TEN_THOUSANDTH = Decimal('0.0001')

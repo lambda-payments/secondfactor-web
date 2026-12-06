@@ -260,9 +260,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3 id="time-based-one-time-passwords-totp">Time-Based One-Time Passwords (TOTP)</h3>
       <p>Time-based one-time passwords are generated using a shared secret and the current time. Authenticator apps such as Google Authenticator and Microsoft Authenticator commonly use this method.</p>
       <p>The verification code typically changes every 30 seconds, regardless of whether the user has entered it.</p>
+      <p>The algorithm is an open standard, published as <a href="https://datatracker.ietf.org/doc/html/rfc6238" target="_blank" rel="noopener">RFC 6238</a>.</p>
       <p>Since the code is generated directly on the user’s device, users can access it without an internet connection or cellular coverage.</p>
       <h3 id="hmac-based-one-time-passwords-hotp">HMAC-Based One-Time Passwords (HOTP)</h3>
       <p>HMAC-based one-time passwords are generated using a shared secret and a counter that advances each time a new code is generated.</p>
+      <p>It is the older of the two standards, published as <a href="https://datatracker.ietf.org/doc/html/rfc4226" target="_blank" rel="noopener">RFC 4226</a>, and TOTP is built on it.</p>
       <p>Unlike TOTP, an HOTP code doesn’t automatically change after a fixed period. Instead, its validity depends on the counter and the verification system’s acceptance rules.</p>
       <p>HOTP is commonly used in hardware authentication tokens that generate a new code when the user presses a button.</p>
       <h2 id="what-are-the-different-otp-authentication-methods">What Are the Different OTP Authentication Methods?</h2>
@@ -324,6 +326,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p>OTP authentication can improve account security because each verification code can only be used once and typically remains valid for a short period.</p>
       <p>When used as a second authentication factor, an OTP also helps prevent unauthorized access if a user’s password is compromised.</p>
       <p>However, OTP security depends partly on how verification codes are generated, delivered, and validated.</p>
+      <p>The delivery channel matters too. NIST’s <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" target="_blank" rel="noopener">Digital Identity Guidelines (SP 800-63B)</a> treat codes sent over the phone network, by SMS or voice call, as a restricted authenticator: an organization that uses them is expected to assess and accept the added risk.</p>
       <p>Some of the common security risks include:</p>
       <ul>
         <li><strong>Phishing:</strong> Users may be tricked into sharing their verification codes through fraudulent websites, emails, or phone calls.</li>

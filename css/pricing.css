@@ -160,6 +160,9 @@ html body main > section.pr-compare:not(#sf){padding-top:clamp(56px,6vw,88px)!im
 .tools-page h2.pi-h2{font-size:clamp(22px,2.2vw,28px);margin:44px 0 16px}
 .pi-method{margin:14px 0 0;padding:0 0 0 18px;font:300 12.5px/1.65 Sora,system-ui,sans-serif;color:rgba(31,36,80,.6)}
 .pi-method li{margin-bottom:8px}
+.cmp-findings{margin:0 0 18px;padding:0 0 0 20px;max-width:78ch;font:300 15px/1.7 Sora,system-ui,sans-serif;color:var(--pr-ink)}
+.cmp-findings li{margin-bottom:10px}
+.cmp-findings a{color:#2461c9}
 .pi-method b{font-weight:500;color:#1f2450}
 .pi-method a,.cmp-note a{color:#2461c9}
 .cmp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}

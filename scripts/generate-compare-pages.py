@@ -29,11 +29,14 @@ VOLUME = 100000   # the monthly volume the static table and js/compare.js both s
 # topic: what the page is about, used for its title, H1, breadcrumb and directory card. Each page
 # targets "<provider> SMS pricing by country", leaving "SecondFactor vs <provider>" to the
 # hand-written product comparisons so the two kinds of page do not compete for one search.
+# label: the product the default table compares against, where its verification fee is added
+# (otherwise `name`); guide: a related article, linked under the findings.
 PROVIDERS = [
     {'path': 'twilio-sms', 'slug': 'twilio', 'name': 'Twilio',
      'topic': 'Twilio SMS Pricing',
      'what': 'Twilio&rsquo;s published outbound SMS rate, and with Twilio Verify, which adds a $0.05 fee per successful verification on top of the SMS',
-     'more': 'twilio-verify'},
+     'more': 'twilio-verify', 'label': 'Twilio Verify',
+     'guide': ('/blog/twilio-verify-alternatives/', 'Twilio Verify alternatives')},
     {'path': 'plivo', 'slug': 'plivo', 'name': 'Plivo',
      'topic': 'Plivo SMS Pricing',
      'what': 'Plivo&rsquo;s published outbound SMS rate'},
@@ -46,7 +49,8 @@ PROVIDERS = [
     {'path': 'vonage', 'slug': 'vonage', 'name': 'Vonage',
      'topic': 'Vonage SMS Pricing',
      'what': 'Vonage&rsquo;s published outbound SMS rate, and with Vonage Verify, which adds a fee of about $0.06 per successful verification on top of the SMS',
-     'more': 'vonage-verify'},
+     'more': 'vonage-verify', 'label': 'Vonage Verify',
+     'guide': ('/blog/vonage-verify-alternatives/', 'Vonage Verify alternatives')},
     {'path': 'bird', 'slug': 'bird', 'name': 'Bird',
      'topic': 'Bird (MessageBird) SMS Pricing',
      'what': 'Bird&rsquo;s published outbound SMS rate'},
@@ -102,6 +106,71 @@ def table(p):
     return '\n'.join(out), count, stamp, cheaper, compared
 
 
+def _names(items, limit=3):
+    """['A', 'B', 'C'] -> 'A, B and C'."""
+    items = items[:limit]
+    return items[0] if len(items) == 1 else ', '.join(items[:-1]) + ' and ' + items[-1]
+
+
+def findings(p):
+    """-> (tiles html, findings html): what the two price lists show for this provider, in words.
+
+    Worked out from the same data as the table, in its default mode (the provider's verification
+    fee included where it has one), so every page says something the others do not."""
+    sf, _ = pl.secondfactor()
+    comp = pl.competitor(p['slug'])
+    fee = comp['fee']
+    label = html.escape(p.get('label', p['name']))
+    name = html.escape(p['name'])
+    both = [(r, comp['by'][r['country']] + fee) for r in sf if r['country'] in comp['by']]
+    missing = [r['name'] for r in sf if r['country'] not in comp['by']]
+    less = sorted([(their - r['price'], r, their) for r, their in both if their > r['price']], key=lambda t: -t[0])
+    more = sorted([(r['price'] - their, r, their) for r, their in both if their < r['price']], key=lambda t: -t[0])
+    pcts = sorted((gap / their * 100 for gap, _, their in less))
+    median = pcts[len(pcts) // 2] if len(pcts) % 2 else (pcts[len(pcts) // 2 - 1] + pcts[len(pcts) // 2]) / 2
+
+    def pair(t):
+        _, r, their = t
+        return f'{html.escape(r["name"])} ({pl.usd4(their)} against {pl.usd4(r["price"])})'
+
+    tiles = (f'<ul class="pi-facts">'
+             f'<li><b>{len(less)} of {len(both)}</b><span>countries where SecondFactor costs less than {label}</span></li>'
+             f'<li><b>{median:.0f}%</b><span>median difference in those countries</span></li>'
+             f'<li><b>{len(more)}</b><span>{"country" if len(more) == 1 else "countries"} where {label} costs less</span></li></ul>')
+
+    items = [f'SecondFactor costs less than {label} in {len(less)} of the {len(both)} countries where both publish a price. '
+             f'The median difference in those countries is {median:.0f}%.',
+             f'The largest differences per OTP are in {_names([pair(t) for t in less])}. '
+             f'In each pair the first price is {label}&rsquo;s and the second is SecondFactor&rsquo;s.']
+    if more:
+        items.append(f'{label} costs less in {len(more)} {"country" if len(more) == 1 else "countries"}'
+                     + (f', including {_names([pair(t) for t in more])}' if len(more) > 3 else f': {_names([pair(t) for t in more])}')
+                     + f'. If you send high volume {"there" if len(more) == 1 else "to one of them"}, '
+                       '<a href="/support/">tell us your current rate</a> and ask for a custom quote.')
+    else:
+        items.append(f'There is no country on the list where {label} costs less.')
+    if fee:
+        sms = sum(1 for r, their in both if their - fee > r['price'])
+        items.append(f'On {name}&rsquo;s SMS price alone, without the ${fee.normalize():f} verification fee, '
+                     f'SecondFactor costs less in {sms} of {len(both)} countries.')
+    lo = min(both, key=lambda t: t[1])
+    hi = max(both, key=lambda t: t[1])
+    items.append(f'The lowest {label} price on the list is {pl.usd4(lo[1])} ({html.escape(lo[0]["name"])}) '
+                 f'and the highest is {pl.usd4(hi[1])} ({html.escape(hi[0]["name"])}).')
+    if missing:
+        items.append(f'{name} publishes no price for {len(missing)} of the {len(sf)} countries SecondFactor lists'
+                     + (f', including {html.escape(_names(missing))}.' if len(missing) > 3 else f': {html.escape(_names(missing))}.'))
+    others = ', '.join(f'<a href="/compare/{o["path"]}/">{html.escape(o["name"])}</a>' for o in PROVIDERS if o is not p)
+    related = ['<a href="/blog/reduce-otp-verification-costs/">8 ways to reduce OTP verification costs</a>']
+    if p.get('guide'):
+        related.insert(0, f'<a href="{p["guide"][0]}">{html.escape(p["guide"][1])}</a>')
+    body = (f'<h2 class="pi-h2">What the Two Price Lists Show</h2>\n  <ul class="cmp-findings">'
+            + ''.join(f'<li>{i}</li>' for i in items) + '</ul>\n'
+            f'  <p class="sv-note cmp-note">Related reading: {" and ".join(related)}.</p>\n'
+            f'  <p class="sv-note cmp-note">Other price lists compared with SecondFactor: {others}.</p>')
+    return tiles, body
+
+
 def page(p):
     path = f'/compare/{p["path"]}/'
     url = pl.SITE + path
@@ -114,10 +183,13 @@ def page(p):
     top, foot = pl.shell(path, title, desc, graph, script='compare.js', brand=False)
     name = html.escape(p['name'])
     more = (f' For billing, channels and migration, see <a href="/compare/{p["more"]}/">the full comparison</a>.' if p.get('more') else '')
+    tiles, found = findings(p)
     main = f"""<main id="main" class="tools-page cmp-page" data-competitor="{p['slug']}">
 <div class="tool-frame">
   <nav class="tool-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/compare/">Compare</a><span aria-hidden="true">/</span><span aria-current="page">{html.escape(crumb)}</span></nav>
   <div class="tools-heading"><span class="tool-eyebrow">PRICE COMPARISON</span><h1>{html.escape(crumb)} by Country, Compared with SecondFactor</h1><p class="tool-lead">What one OTP costs with SecondFactor compared with {p['what']}. SecondFactor&rsquo;s price is per OTP sent, whichever channel delivers it (WhatsApp, SMS, Viber or RCS), with delivery and verification included.{more}</p></div>
+
+  {tiles}
 
   <div class="cmp-controls">
     <div class="pr-field"><label for="cmpSearch">Find a country</label><input class="pr-select sv-num" id="cmpSearch" type="search" placeholder="Nepal, IN, United&hellip;" autocomplete="off"></div>
@@ -132,6 +204,8 @@ def page(p):
 </tbody></table></div>
   <p class="sv-note cmp-note" id="cmpStamp">{stamp}</p>
   <p class="sv-note cmp-note">{name} figures are its published US-dollar list prices as described above; volume discounts, retries, failed attempts, sender registration and monthly fees are not included for either provider. SecondFactor prices are rounded up to four decimals. Countries not listed can still be sent to: <a href="/support/">contact us</a> for a rate. See every provider side by side in the <a href="/otp-price-index/">OTP price index</a>.</p>
+
+  {found}
 
   <div class="tool-cta"><div><h2>Ready to switch?</h2><p>Start with $5 of free credit, or talk to us about volume pricing for your markets.</p></div><a class="tool-button" href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener">Get started <span aria-hidden="true">&rarr;</span></a></div>
 </div>

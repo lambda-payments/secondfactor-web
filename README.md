@@ -379,6 +379,12 @@ Both price workflows (`pricing.yml`, `competitor-prices.yml`) run all three afte
 commit the rebuilt pages with the data, so a price change never leaves a page behind. After
 editing a footer, header or the India layout by hand, run them yourself.
 
+Each `/compare/<provider>/` page also carries three figures above its table and a "What the Two
+Price Lists Show" list below it (`findings()` in the generator). Both are worked out from the
+same data as the table, so each page says something the others do not, including the countries
+where the other provider costs less. They describe the table's default mode and do not change
+when a visitor switches to "SMS only".
+
 In the index and the country tables, Twilio Verify and Vonage Verify are the SMS price plus
 the fee each charges per successful verification; every other provider is its SMS price.
 Sent's fee is per active contact per month, so it is left out and explained in a note.

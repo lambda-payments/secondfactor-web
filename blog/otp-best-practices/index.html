@@ -313,6 +313,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p>When setting up fallback, consider the delivery rates, costs, and availability of each messaging channel in the countries you serve. A channel that offers reliable, low-cost delivery in one market may be more expensive or less widely used in another.</p>
       <p>At SecondFactor.ai, we <a href="/features/otp-routing-fallback/">automatically select the lowest-cost eligible channel</a> for each verification request across <a href="/channels/whatsapp/">WhatsApp</a>, <a href="/channels/sms/">SMS</a>, <a href="/channels/viber/">Viber</a>, and <a href="/channels/rcs/">RCS</a>.</p>
       <p>If delivery isn’t confirmed, we automatically fall back to another eligible channel, so your team doesn’t have to build and maintain separate routing and fallback logic for each market.</p>
+      <p>For a real example, see how <a href="/customers/lambda-payments/">Lambda Payments raised its OTP delivery rate from 91% to 99.2%</a> once its codes had a second channel to fall back on.</p>
       <h2 id="generate-store-and-validate-otps-securely">8. Generate, Store, and Validate OTPs Securely</h2>
       <p>If you’re managing OTP generation and verification in your own application, use a cryptographically secure random number generator to ensure that each code is unpredictable.</p>
       <p>Also avoid storing OTPs in plain text or including them in application logs, analytics platforms, and error reports where employees or third-party services may access them.</p>

@@ -475,6 +475,7 @@ app.listen(process.env.PORT || 3000, () =&gt; {
       <p>Each request creates a new verification with a new code and verification SID. Our <code>/send-otp</code> endpoint already updates the session with the latest SID, so subsequent verification attempts will use the new code.</p>
       <p>However, each new verification request is charged separately.</p>
       <p>You should add a resend cooldown and enforce server-side rate limits to prevent users or automated scripts from triggering repeated requests.</p>
+      <p>In Express, the <a href="https://github.com/express-rate-limit/express-rate-limit" target="_blank" rel="noopener"><code>express-rate-limit</code></a> middleware can cap requests to <code>/send-otp</code> per IP address. Limit by phone number as well, because one script can rotate through many addresses.</p>
       <h3 id="handling-otp-delivery-failures">Handling OTP Delivery Failures</h3>
       <p>A successful request to SecondFactor means the OTP has been queued for delivery, not necessarily that the user has received it.</p>
       <p>If a user reports that the code hasn’t arrived, you can check the verification’s delivery status using SecondFactor’s API or configure webhooks to receive delivery updates.</p>

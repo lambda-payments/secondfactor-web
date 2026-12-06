@@ -80,7 +80,8 @@ def render():
         f'<li><b>{html.escape(p["label"])}</b> ({pl.long_date(p["data"]["fetched_at"])}): {html.escape(p["data"]["basis"])}'
         + (f' {html.escape(p["data"]["verify_fee_note"])}' if p['data'].get('verify_fee_note') else '')
         + f' Source: <a href="{html.escape(p["data"]["source_page"], quote=True)}" target="_blank" rel="noopener nofollow">'
-        + html.escape(p['data']['source_page'].split('//', 1)[1].rstrip('/')) + '</a>.</li>'
+        + html.escape(p['data']['source_page'].split('//', 1)[1].rstrip('/')) + '</a>.'
+        + f' <a href="{p["compare"]}">{html.escape(p["label"])} and SecondFactor compared</a>.</li>'
         for p in provs)
 
     main = f'''<main id="main" class="tools-page cmp-page pi-page">
