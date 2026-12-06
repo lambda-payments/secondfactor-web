@@ -14,7 +14,10 @@ Clean URLs, one directory per page (each holds an `index.html`):
     /channels/whatsapp/   channels/whatsapp/index.html  WhatsApp OTP
     /channels/viber/      channels/viber/index.html     Viber OTP
     /channels/rcs/        channels/rcs/index.html       RCS OTP
-    /pricing/             pricing/index.html            Pricing: one price per OTP sent per country, from data/pricing.json
+    /pricing/             pricing/index.html            Pricing: one price per OTP sent per country. The selector,
+                                                        the default figure and the full table are written into the
+                                                        HTML by scripts/generate-pricing-page.py from data/pricing.json.
+                                                        js/app.js still updates the selector from that file.
     /support/             support/index.html            Support / contact
     /about/               about/index.html              About: company, values, team (photos in assets/team/), careers, contact. Styles: css/about.css
     /docs/                docs/index.html               Redirect stub to https://docs.secondfactor.ai (old #anchors map to its pages)
@@ -288,6 +291,8 @@ on the server side: `scripts/fetch-pricing.py` runs in GitHub Actions
 repository secret `SF_PRICING_KEY`, and commits `data/pricing.json` when the list changes.
 If the fetch fails the job stops and the last good file keeps being served.
 
+`/pricing/` also has those rates in the static HTML (the country `<option>` labels, the default figure and the full table), written by `scripts/generate-pricing-page.py` in the same workflow, so the prices are present without JavaScript. The script only replaces the `PRICING-*` marker regions. Re-run it after editing the page shell around those markers.
+
 Browsers read `/data/pricing.json` through `js/pricing-client.js` (`window.SFPricing`):
 
     SFPricing.getPrices()      -> Promise<Price[]>   sorted by country code
@@ -365,18 +370,21 @@ run on the sample fixtures described in tools/README.md until a backend is conne
 
 ## Pages built from price data
 
-Three generators write prices into static HTML so the pages read without JavaScript:
+Four generators write prices into static HTML so the pages read without JavaScript:
 
 ```bash
 python3 scripts/generate-price-index.py     # /otp-price-index/
 python3 scripts/generate-compare-pages.py   # /compare/ and /compare/<provider>/
 python3 scripts/generate-country-pages.py   # /country/ and /country/<slug>/
+python3 scripts/generate-pricing-page.py    # dollar amounts in /pricing/
 ```
 
 Each takes `--check` to fail when its pages are out of date. They share `scripts/pricelib.py`
 (price loading, rounding, the page shell taken from `tools/savings-calculator/index.html`).
-Both price workflows (`pricing.yml`, `competitor-prices.yml`) run all three after fetching and
-commit the rebuilt pages with the data, so a price change never leaves a page behind. After
+Both price workflows (`pricing.yml`, `competitor-prices.yml`) run the price-index, compare and country
+generators after fetching and commit the rebuilt pages with the data, so a price change never leaves a
+page behind. `pricing.yml` also runs `generate-pricing-page.py`, because `/pricing/` shows only the
+SecondFactor list. After
 editing a footer, header or the India layout by hand, run them yourself.
 
 Each `/compare/<provider>/` page also carries three figures above its table and a "What the Two
