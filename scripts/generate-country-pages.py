@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Render the country landing pages from the approved India layout. No build needed to serve.
+"""Render the country landing pages from country/_source/index.html. No build needed to serve.
 
 Every page, India included, also gets a "What one OTP costs in <country>, by provider" table
 built from data/pricing.json and data/competitors/*.json. It sits between the
-PRICE-COMPARISON markers in country/india/index.html and is what makes each page's content its
-own, so run this again whenever the price data changes (the two price workflows do).
+PRICE-COMPARISON markers and is rewritten whenever the price data changes (the two price
+workflows do).
+
+country/local/<slug>.html, when present, replaces the shared middle and the FAQ and removes
+noindex. Only those pages are meant to be indexed. Tokens in a local file: {{PRICE}},
+{{PRICE_DATE}}, {{PROSE}}. The other pages keep the shared middle and stay noindex.
 """
 import argparse
 import html
@@ -15,17 +19,85 @@ import re
 import pricelib as pl
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / 'country/india/index.html'
+# Hand-edited layout. country/india/index.html is generated from this file, like the other
+# country pages, so a price refresh cannot wipe the India article. Jekyll does not publish
+# a directory whose name starts with _.
+SOURCE = ROOT / 'country/_source/index.html'
+OUT_INDIA = ROOT / 'country/india/index.html'
+LOCAL_DIR = ROOT / 'country/local'
 COUNTRIES = json.loads((ROOT / 'country/countries.json').read_text())
 SLOT = '<!-- price-comparison-slot -->'
+SHARED_RE = re.compile(r'<!-- SHARED:START -->.*?<!-- SHARED:END -->\n?', re.S)
+FAQ_RE = re.compile(r'<!-- LOCAL-FAQ:START -->.*?<!-- LOCAL-FAQ:END -->', re.S)
+META_RE = re.compile(r'<!-- (title|description|h1|lede): (.*?) -->')
+ROBOTS_INDEX = 'index, follow, max-image-preview:large, max-snippet:-1'
+ROBOTS_NOINDEX = 'noindex, follow'
 _rows, _fetched = pl.secondfactor()
 DATA = (_rows, _fetched, pl.providers())
 
 
-def replace_once(source, old, new):
-    if source.count(old) != 1:
+def replace_once(source, old, new, missing_ok=False):
+    count = source.count(old)
+    if count == 0 and missing_ok:
+        return source
+    if count != 1:
         raise ValueError(f'Expected one template fragment: {old[:90]}')
     return source.replace(old, new, 1)
+
+
+def set_robots(page, indexable):
+    content = ROBOTS_INDEX if indexable else ROBOTS_NOINDEX
+    updated, n = re.subn(r'<meta name="robots" content="[^"]*">',
+                         f'<meta name="robots" content="{content}">', page, count=1)
+    if n != 1:
+        raise ValueError('robots meta missing')
+    return updated
+
+
+def parse_local(text):
+    """A country/local/<slug>.html file: meta comments, an article, then <!-- FAQ --> and <details>."""
+    meta = {key: value.strip() for key, value in META_RE.findall(text)}
+    body = META_RE.sub('', text).strip()
+    faq = None
+    if '<!-- FAQ -->' in body:
+        body, faq = body.split('<!-- FAQ -->', 1)
+        body, faq = body.strip(), faq.strip()
+    return meta, body, faq
+
+
+def fill_tokens(text, prose, iso):
+    rows, fetched, _provs = DATA
+    price = next(row['price'] for row in rows if row['country'] == iso)
+    return (text.replace('{{PRICE}}', pl.usd4(price))
+                .replace('{{PRICE_DATE}}', pl.long_date(fetched))
+                .replace('{{PROSE}}', prose))
+
+
+def apply_meta(page, meta):
+    """Override the title, description, h1 and hero lede when the local file sets them."""
+    if 'title' in meta:
+        old = re.search(r'<title>(.*?)</title>', page).group(1)
+        new = html.escape(meta['title'])
+        page = page.replace(f'<title>{old}</title>', f'<title>{new}</title>', 1)
+        page = page.replace(f'content="{old}"', f'content="{new}"')
+        page = page.replace(f'"name": "{html.unescape(old)}"', f'"name": "{meta["title"]}"')
+    if 'description' in meta:
+        old = re.search(r'<meta name="description" content="([^"]*)">', page).group(1)
+        page = page.replace(old, html.escape(meta['description'], quote=True))
+    if 'h1' in meta:
+        page = re.sub(r'(<h1\b[^>]*>)(.*?)(</h1>)',
+                      lambda m: m.group(1) + html.escape(meta['h1']) + m.group(3), page, count=1, flags=re.S)
+    if 'lede' in meta:
+        page = re.sub(r'(<p style="font:300 17\.5px/1\.7 Sora[^"]*">)(.*?)(</p>)',
+                      lambda m: m.group(1) + meta['lede'] + m.group(3), page, count=1, flags=re.S)
+    return page
+
+
+def load_local(slug):
+    path = LOCAL_DIR / f'{slug}.html'
+    if not path.exists():
+        return None
+    return parse_local(path.read_text())
 
 
 BLOCK = re.compile(r'<!-- PRICE-COMPARISON:START -->.*?<!-- PRICE-COMPARISON:END -->', re.S)
@@ -92,17 +164,19 @@ def render_country(template, country):
     page = replace_once(page,
         'Verify users in India through SMS, WhatsApp, Viber and RCS. One API handles code generation, cost-based routing and automatic fallback.',
         f'Verify users in {prose} through one API. SecondFactor handles code generation, cost-based routing and automatic fallback.')
+    # These sentences live in the shared middle. Indexable countries replace that middle, so the
+    # sentences are absent there and the shell is localized without them.
     page = replace_once(page,
         'Send codes to Indian mobile numbers using your registered sender and OTP template.',
-        f'Reach mobile users in {prose} without requiring a messaging app.')
+        f'Reach mobile users in {prose} without requiring a messaging app.', missing_ok=True)
     page = replace_once(page,
         'Use free credits to send a real OTP to an Indian number. See the route, then verify the code.',
-        f'Use free credits to send a real OTP to a number in {prose}. See the route, then verify the code.')
-    page = replace_once(page, 'to Indian numbers across', f'to numbers in {prose} across')
-    page = replace_once(page, '+91 98XXX XXX21', country['masked_example'])
+        f'Use free credits to send a real OTP to a number in {prose}. See the route, then verify the code.', missing_ok=True)
+    page = replace_once(page, 'to Indian numbers across', f'to numbers in {prose} across', missing_ok=True)
+    page = replace_once(page, '+91 98XXX XXX21', country['masked_example'], missing_ok=True)
     page = replace_once(page,
         'Availability depends on sender approvals and the recipient&rsquo;s device and network.',
-        f'Channel availability in {prose} depends on your account, sender approvals and recipient support.')
+        f'Channel availability in {prose} depends on your account, sender approvals and recipient support.', missing_ok=True)
     faq = '<details><summary><span>{}</span><i aria-hidden="true">+</i></summary><p>{}</p></details>'
     old = re.search(r'<details><summary><span>Do I Need DLT Registration\?.*?</details>', page)[0]
     page = replace_once(page, old, faq.format(
@@ -170,18 +244,49 @@ def render_index(template):
     return head + chrome + main + footer
 
 
+def publish_local(page, slug, prose, iso, meta, body, faq):
+    filled_body = fill_tokens(body, prose, iso)
+    filled_faq = fill_tokens(faq, prose, iso) if faq else None
+    if '<!-- SHARED:SLOT -->' in page:
+        page = page.replace('<!-- SHARED:SLOT -->', filled_body, 1)
+    else:
+        page = SHARED_RE.sub(filled_body + '\n\n', page, count=1)
+    if filled_faq:
+        if not FAQ_RE.search(page):
+            raise ValueError(f'FAQ markers missing while applying {slug}')
+        page = FAQ_RE.sub('<!-- LOCAL-FAQ:START -->\n' + filled_faq + '\n<!-- LOCAL-FAQ:END -->', page, count=1)
+    page = apply_meta(page, meta)
+    return set_robots(page, True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='Check generated HTML without writing files')
     args = parser.parse_args()
-    # India is hand-written apart from its price table, which is refreshed in place. The other
-    # pages are rendered from India with the table taken out, then get their own.
-    india = BLOCK.sub(lambda m: price_block('India', 'IN', DATA), SOURCE.read_text(), count=1)
-    template = BLOCK.sub(SLOT, india, count=1)
-    outputs = {SOURCE: india}
+    raw = SOURCE.read_text()
+    if '<!-- SHARED:START -->' not in raw or '<!-- LOCAL-FAQ:START -->' not in raw:
+        raise SystemExit('country/_source/index.html is missing SHARED or LOCAL-FAQ markers')
+    # The shared middle stays in the source file. Pages with country/local/<slug>.html replace it.
+    shell = SHARED_RE.sub('<!-- SHARED:SLOT -->\n\n', raw, count=1)
+    shell = BLOCK.sub(SLOT, shell, count=1)
+    full = BLOCK.sub(SLOT, raw, count=1)
+    outputs = {}
+    india_local = load_local('india')
+    if india_local is None:
+        raise SystemExit('country/local/india.html is required so the India page is not the shared template')
+    india_page = publish_local(BLOCK.sub(lambda m: price_block('India', 'IN', DATA), raw, count=1),
+                               'india', 'India', 'IN', *india_local)
+    outputs[OUT_INDIA] = india_page
     for c in COUNTRIES:
-        outputs[ROOT/'country'/c['slug']/'index.html'] = render_country(template,c)
-    outputs[ROOT/'country/index.html'] = render_index(template)
+        local = load_local(c['slug'])
+        if local is None:
+            page = set_robots(render_country(full, c), False)
+        else:
+            page = render_country(shell, c)
+            page = publish_local(page, c['slug'], c['prose_name'], c['iso'], *local)
+        outputs[ROOT/'country'/c['slug']/'index.html'] = page
+    directory = set_robots(render_index(full), False)
+    outputs[ROOT/'country/index.html'] = directory
     stale = []
     for path, content in outputs.items():
         if args.check:
@@ -190,7 +295,9 @@ def main():
             path.parent.mkdir(parents=True,exist_ok=True)
             path.write_text(content)
     if stale: raise SystemExit('Regenerate pages: '+', '.join(stale))
+    indexed = ['india'] + [c['slug'] for c in COUNTRIES if (LOCAL_DIR / f"{c['slug']}.html").exists()]
     print(('Checked' if args.check else 'Generated') + ' 20 country pages and the country index.')
+    print('Indexable: ' + ', '.join(indexed))
 
 
 if __name__ == '__main__':
