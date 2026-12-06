@@ -36,15 +36,16 @@ jobs:
           python3 scripts/generate-price-index.py
           python3 scripts/generate-compare-pages.py
           python3 scripts/generate-country-pages.py
+          python3 scripts/generate-pricing-page.py
 
       - name: Commit when the list changed
         run: |
-          if git diff --quiet -- data/pricing.json compare country otp-price-index; then
+          if git diff --quiet -- data/pricing.json compare country otp-price-index pricing/index.html; then
             echo "pricing unchanged"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/pricing.json compare country otp-price-index
+          git add data/pricing.json compare country otp-price-index pricing/index.html
           git commit -m "Update pricing data"
           git push

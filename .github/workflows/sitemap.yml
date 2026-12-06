@@ -1,0 +1,47 @@
+name: Update sitemap
+
+# lastmod in sitemap.xml is the git commit date of each indexable page. Regenerating after
+# a push that touches HTML keeps those dates current without editing the file by hand.
+# The commit only changes sitemap.xml, which is not in the path filter, so it does not
+# run this workflow again. Noindex pages are left out by scripts/generate-sitemap.py.
+on:
+  schedule:
+    - cron: '41 4 * * *'   # daily, in case a commit landed outside the path filter
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.html'
+      - 'scripts/generate-sitemap.py'
+      - '.github/workflows/sitemap.yml'
+
+concurrency:
+  group: update-sitemap
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # lastmod comes from git log, which a shallow clone cannot answer
+
+      - name: Rebuild sitemap.xml
+        run: python3 scripts/generate-sitemap.py
+
+      - name: Commit when lastmod changed
+        run: |
+          if git diff --quiet -- sitemap.xml; then
+            echo "sitemap unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sitemap.xml
+          git commit -m "Update sitemap lastmod"
+          git pull --rebase
+          git push

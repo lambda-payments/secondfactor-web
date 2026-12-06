@@ -89,6 +89,10 @@ html body main > section.pr-save-link:not(#sf){padding-top:clamp(48px,5vw,72px)!
 @media (max-width:520px){.sv-costs{grid-template-columns:minmax(0,1fr)}}
 
 /* ---- comparison: two open columns split by a hairline ---- */
+html body main > section.pr-all:not(#sf){padding-top:clamp(8px,1vw,16px)!important;padding-bottom:clamp(56px,6vw,88px)!important}
+.pr-all .pr-field{margin:0 0 14px}
+.pr-all .pr-select{max-width:440px}
+.pr-all .sv-table{min-width:520px}
 html body main > section.pr-compare:not(#sf){padding-top:clamp(56px,6vw,88px)!important;padding-bottom:clamp(56px,6vw,88px)!important}
 .pr-h2{font:300 clamp(28px,3vw,38px)/1.15 Sora,system-ui,sans-serif!important;letter-spacing:-.025em;color:#1f2450;margin:0 0 12px}
 .pr-sub{font:300 17px/1.7 Sora,system-ui,sans-serif;color:var(--pr-ink);margin:0 0 clamp(32px,3.6vw,48px);max-width:64ch}

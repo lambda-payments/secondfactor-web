@@ -1,53 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://secondfactor.ai/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://secondfactor.ai/channels/</loc><lastmod>2026-09-20</lastmod></url>
-  <url><loc>https://secondfactor.ai/channels/sms/</loc><lastmod>2026-09-20</lastmod></url>
-  <url><loc>https://secondfactor.ai/channels/whatsapp/</loc><lastmod>2026-09-20</lastmod></url>
-  <url><loc>https://secondfactor.ai/blog/best-whatsapp-otp-providers/</loc><lastmod>2026-10-11</lastmod></url>
-  <url><loc>https://secondfactor.ai/channels/viber/</loc><lastmod>2026-09-20</lastmod></url>
-  <url><loc>https://secondfactor.ai/channels/rcs/</loc><lastmod>2026-09-20</lastmod></url>
-  <url><loc>https://secondfactor.ai/features/</loc><lastmod>2026-10-10</lastmod></url>
-  <url><loc>https://secondfactor.ai/features/otp-routing-fallback/</loc><lastmod>2026-10-10</lastmod></url>
-  <url><loc>https://secondfactor.ai/features/otp-delivery-logs/</loc><lastmod>2026-10-10</lastmod></url>
-  <url><loc>https://secondfactor.ai/features/otp-template-management/</loc><lastmod>2026-10-10</lastmod></url>
-  <url><loc>https://secondfactor.ai/features/pie-playground/</loc><lastmod>2026-10-10</lastmod></url>
-  <url><loc>https://secondfactor.ai/tools/carrier-check/</loc><lastmod>2026-10-10</lastmod></url>
-  <url><loc>https://secondfactor.ai/tools/phone-type-check/</loc><lastmod>2026-10-10</lastmod></url>
-  <url><loc>https://secondfactor.ai/tools/phone-number-validation/</loc><lastmod>2026-10-10</lastmod></url>
-  <url><loc>https://secondfactor.ai/tools/savings-calculator/</loc><lastmod>2026-10-12</lastmod></url>
-  <url><loc>https://secondfactor.ai/pricing/</loc><lastmod>2026-09-20</lastmod></url>
-  <url><loc>https://secondfactor.ai/about/</loc><lastmod>2026-11-13</lastmod></url>
-  <url><loc>https://secondfactor.ai/customers/lambda-payments/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://secondfactor.ai/compare/twilio-verify/</loc><lastmod>2026-11-13</lastmod></url>
-  <url><loc>https://secondfactor.ai/compare/sent/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://secondfactor.ai/compare/vonage-verify/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://secondfactor.ai/support/</loc><lastmod>2026-09-20</lastmod></url>
-  <url><loc>https://secondfactor.ai/privacy/</loc><lastmod>2026-10-06</lastmod></url>
-  <url><loc>https://secondfactor.ai/blog/best-sms-otp-providers/</loc><lastmod>2026-10-04</lastmod></url>
-  <url><loc>https://secondfactor.ai/terms/</loc><lastmod>2026-10-07</lastmod></url>
-  <url><loc>https://secondfactor.ai/blog/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://secondfactor.ai/author/naman-nepal/</loc><lastmod>2026-11-13</lastmod></url>
-  <url><loc>https://secondfactor.ai/author/diwash-agrawal/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://secondfactor.ai/author/aayushi-agrawal/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://secondfactor.ai/blog/nodejs-phone-verification/</loc><lastmod>2026-10-18</lastmod></url>
-  <url><loc>https://secondfactor.ai/blog/vonage-verify-alternatives/</loc><lastmod>2026-10-25</lastmod></url>
-  <url><loc>https://secondfactor.ai/blog/reduce-otp-verification-costs/</loc><lastmod>2026-11-01</lastmod></url>
-  <url><loc>https://secondfactor.ai/blog/otp-best-practices/</loc><lastmod>2026-11-15</lastmod></url>
-  <url><loc>https://secondfactor.ai/blog/whatsapp-otp-vs-sms-otp/</loc><lastmod>2026-11-22</lastmod></url>
-  <url><loc>https://secondfactor.ai/blog/sms-pumping-fraud/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://secondfactor.ai/blog/otp-authentication/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://secondfactor.ai/blog/sinch-verification-alternatives/</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://secondfactor.ai/blog/best-otp-service-providers/</loc><lastmod>2026-09-20</lastmod></url>
-  <url><loc>https://secondfactor.ai/blog/twilio-verify-alternatives/</loc><lastmod>2026-09-27</lastmod></url>
-  <url><loc>https://secondfactor.ai/otp-price-index/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://secondfactor.ai/compare/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://secondfactor.ai/compare/twilio-sms/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://secondfactor.ai/compare/vonage/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://secondfactor.ai/compare/plivo/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://secondfactor.ai/about/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://secondfactor.ai/blog/best-otp-service-providers/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://secondfactor.ai/blog/best-sms-otp-providers/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://secondfactor.ai/blog/best-whatsapp-otp-providers/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://secondfactor.ai/blog/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://secondfactor.ai/blog/nodejs-phone-verification/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://secondfactor.ai/blog/otp-authentication/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://secondfactor.ai/blog/otp-best-practices/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://secondfactor.ai/blog/reduce-otp-verification-costs/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://secondfactor.ai/blog/sinch-verification-alternatives/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://secondfactor.ai/blog/sms-pumping-fraud/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://secondfactor.ai/blog/twilio-verify-alternatives/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://secondfactor.ai/blog/vonage-verify-alternatives/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://secondfactor.ai/blog/whatsapp-otp-vs-sms-otp/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://secondfactor.ai/channels/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://secondfactor.ai/channels/rcs/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://secondfactor.ai/channels/sms/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://secondfactor.ai/channels/viber/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://secondfactor.ai/channels/whatsapp/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://secondfactor.ai/compare/aws-sns/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://secondfactor.ai/compare/firebase/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://secondfactor.ai/compare/bird/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://secondfactor.ai/compare/firebase/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://secondfactor.ai/compare/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://secondfactor.ai/compare/messagecentral/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://secondfactor.ai/country/india/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://secondfactor.ai/country/nepal/</loc><lastmod>2026-12-06</lastmod></url>

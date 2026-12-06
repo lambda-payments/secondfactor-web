@@ -163,6 +163,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div id="formNote" class="sf-fnote" role="status" aria-live="polite" hidden></div>
       </form>
     </div>
+  </section>
+
+  <section style="padding:0 40px 90px">
+    <div style="max-width:1120px;margin:0 auto">
+      <h2 style="font:300 clamp(28px,3.2vw,40px)/1.15 Sora,system-ui,sans-serif;letter-spacing:-.025em;margin:0 0 14px">What to include, and what you can check first</h2>
+      <p style="font:300 17px/1.7 Sora,system-ui,sans-serif;color:var(--mut);margin:0 0 28px;max-width:70ch">The form opens a ticket with the SecondFactor team. Name the destination countries, your expected monthly volume, and whether you are asking about integration, a sender approval, or a rate. You can also email <a href="mailto:support@secondfactor.ai">support@secondfactor.ai</a> or message the same number on WhatsApp.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
+        <div class="crd" style="padding:28px">
+          <h3 style="font:300 21px Sora,system-ui,sans-serif;margin:0 0 10px">Integration</h3>
+          <p style="font:300 15px/1.7 Sora,system-ui,sans-serif;color:var(--mut);margin:0">Your server posts the phone number to the Verifications endpoint. SecondFactor generates the code and returns a verification SID. A second call to VerificationCheck, with that SID and the code the user entered, returns the result. Send requests from your server with your API key. The request and response fields are in the <a href="https://docs.secondfactor.ai" target="_blank" rel="noopener">API documentation</a>.</p>
+        </div>
+        <div class="crd" style="padding:28px">
+          <h3 style="font:300 21px Sora,system-ui,sans-serif;margin:0 0 10px">Channel setup</h3>
+          <p style="font:300 15px/1.7 Sora,system-ui,sans-serif;color:var(--mut);margin:0">SMS, WhatsApp, Viber and RCS each need their own sender and template approval. WhatsApp uses a WhatsApp Business Account and an approved authentication template. Fallback only runs when at least two channels can reach that recipient, and it waits eight seconds for a delivery confirmation before trying the next one. Channel requirements are on the <a href="/channels/">channels pages</a>.</p>
+        </div>
+        <div class="crd" style="padding:28px">
+          <h3 style="font:300 21px Sora,system-ui,sans-serif;margin:0 0 10px">Pricing and volume</h3>
+          <p style="font:300 15px/1.7 Sora,system-ui,sans-serif;color:var(--mut);margin:0">The <a href="/pricing/">pricing page</a> lists one published USD rate per destination, per OTP sent, with delivery and verification included. Per-channel rates are not on the website; they are set on an account that asks for them. For a volume quote, send the countries and the monthly OTP count in the form.</p>
+        </div>
+        <div class="crd" style="padding:28px">
+          <h3 style="font:300 21px Sora,system-ui,sans-serif;margin:0 0 10px">Try it before you write</h3>
+          <p style="font:300 15px/1.7 Sora,system-ui,sans-serif;color:var(--mut);margin:0">New accounts get $5 of free credit. The <a href="/features/pie-playground/">PIE Playground</a> sends a real OTP to a number you control, shows the route, and lets you check the code. There is no separate sandbox: an accepted send uses a live channel and that credit. <a href="/features/otp-delivery-logs/">Delivery logs</a> then show the channel, status and cost of the request.</p>
+        </div>
+      </div>
+    </div>
   </section></main>
 <footer class="band">
   <div class="ft">
