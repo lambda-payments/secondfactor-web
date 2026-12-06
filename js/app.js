@@ -297,6 +297,25 @@
     });
     selCountry.addEventListener('change', function () { state.country = selCountry.value; render(); });
   }
+
+  /* The pricing page's country table is in the HTML. This only filters it. */
+  var priceSearch = document.getElementById('priceSearch');
+  var priceTable = document.getElementById('priceTable');
+  if (priceSearch && priceTable) {
+    var priceRows = priceTable.querySelectorAll('tr');
+    var priceCount = document.getElementById('priceCount');
+    var priceCountText = priceCount ? priceCount.textContent : '';
+    priceSearch.addEventListener('input', function () {
+      var q = priceSearch.value.trim().toLowerCase();
+      var n = 0;
+      Array.prototype.forEach.call(priceRows, function (tr) {
+        var show = !q || tr.textContent.toLowerCase().indexOf(q) !== -1;
+        tr.hidden = !show;
+        if (show) n++;
+      });
+      if (priceCount) priceCount.textContent = q ? (n + ' of ' + priceRows.length + ' countries match.') : priceCountText;
+    });
+  }
   /* ---------- article table of contents: highlight the section being read ----------
      The current section is the last heading that has scrolled past the top of the viewport,
      so the highlight stays correct inside long sections, when scrolling back up, and after
