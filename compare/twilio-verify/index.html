@@ -224,12 +224,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <section id="delivery" aria-labelledby="delivery-title">
     <div class="cv-wrap">
-      <div class="cv-section-head"><div><p class="cv-kicker">Delivery &amp; monitoring</p><h2 id="delivery-title">Automatic routing and fallback</h2></div></div>
+      <div class="cv-section-head"><div><p class="cv-kicker">Delivery &amp; monitoring</p><h2 id="delivery-title">One request price, or a channel fee plus $0.05</h2></div></div>
       <div class="cv-delivery-grid">
         <div class="cv-body-copy">
-          <h3>SecondFactor routes each OTP by destination cost</h3><p>SecondFactor checks destination pricing and the channels available to your account and the recipient. It sends through the lowest-cost eligible channel, then tries the next channel if delivery is not confirmed.</p>
-          <p>Fallback is included in the OTP request price. Resending a code creates a new request and a separate charge. To use fallback, you need at least two channels available for the recipient.</p>
-          <h3>Twilio routes between supported channels</h3><p>Twilio Verify uses the channel specified in your request. Its automatic routing options include upgrading SMS to RCS and falling back to SMS from supported channels. WhatsApp-first routing is available through configuration with Twilio.</p>
+          <h3>SecondFactor bills the accepted request, including a fallback</h3><p>The channel is not a field you have to send. SecondFactor tries the lowest-cost channel that is enabled, approved and able to reach that number, then another after eight seconds without a delivery confirmation. That second attempt stays inside the same OTP request and the same country rate. A new code is a new request.</p>
+          <p>At the published India list prices, 100,000 OTPs are $2,241 on SecondFactor and $13,320 on Twilio Verify, using Twilio’s SMS rate plus the $0.05 success fee and assuming one SMS and one completed check. A user who never enters the code still incurs Twilio’s SMS charge and not the $0.05. SecondFactor charges the accepted request either way. Viber is a SecondFactor channel; it is not listed on Twilio Verify. Twilio adds voice, email, TOTP, push and passkeys, which this API does not.</p>
+          <h3>Twilio routes between supported channels</h3><p>Twilio Verify uses the channel specified in your request. Its automatic routing options include upgrading SMS to RCS and falling back to SMS from supported channels. WhatsApp-first routing is available through configuration with Twilio. Those attempts are delivery charges. The $0.05 is only the successful verification.</p>
           
         </div>
         <figure class="cv-visual cv-delivery-visual">
@@ -237,7 +237,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <img class="cv-visual-dark" src="/assets/illustrations/otp/verify-delivery-dark.png" alt="Example verification: a WhatsApp attempt falls back to SMS, followed by a successful code check. Fallback is included in one OTP request." width="1254" height="1188" loading="lazy">
         </figure>
       </div>
-      <div class="cv-monitoring"><img src="/assets/illustrations/otp/delivery-logs.webp" alt="Illustration of delivery records" width="768" height="512" loading="lazy"><div><h3>Track delivery status and cost per request</h3><p>SecondFactor’s OTP logs show the destination, delivery channel, status and cost of each request. Use them to investigate failed deliveries and monitor spending. Signed webhooks send delivery and verification updates to your server.</p><p><a href="/features/otp-delivery-logs/">Delivery logs and webhooks →</a></p></div></div>
+      <div class="cv-monitoring"><img src="/assets/illustrations/otp/delivery-logs.webp" alt="Illustration of delivery records" width="768" height="512" loading="lazy"><div><h3>See which charge was the channel and which was the check</h3><p>Twilio can put an SMS charge and a $0.05 verification on the same user. SecondFactor’s log shows one cost on the OTP request, the channel that delivered it, and whether the code later matched. Signed webhooks carry the delivery and verification updates. Fraud Guard is Twilio’s control; SecondFactor’s are per-number limits, API rate limits and IP allowlists, as in the table above.</p><p><a href="/features/otp-delivery-logs/">Delivery logs and webhooks →</a></p></div></div>
     </div>
   </section>
 
@@ -261,8 +261,8 @@ To=%2B14155550123</code></pre></figure>
       </div>
       <div class="cv-migration-notes">
         <div><h3>1. Update the send call</h3><p>Replace your Twilio credentials with a SecondFactor API key and Service SID. Omit <code>Channel</code> to use automatic routing. Send API requests from your server.</p></div>
-        <div><h3>2. Handle code-check responses</h3><p>A correct code returns <code>200 VERIFIED</code>. A wrong code with attempts left returns <code>422</code>. Expired, locked or already-used codes return <code>409</code>.</p></div>
-        <div><h3>3. Test retries and delivery</h3><p>Use a new <code>Idempotency-Key</code> per send action and reuse it only when retrying that action. Test sends, checks and resends on a number you own before moving traffic.</p></div>
+        <div><h3>2. Map the check response you already branch on</h3><p>A correct code is <code>200 VERIFIED</code>, not Twilio’s approved status string. A wrong code with attempts left is <code>422</code>. Expired, locked or already-used codes are <code>409</code>. If your client treats any non-approved body as “try again”, update that branch before you switch the host.</p></div>
+        <div><h3>3. Test a real US number you own</h3><p>There is no sandbox. New accounts get $5 of free credit, and an accepted send uses a live channel. Use a new <code>Idempotency-Key</code> per send and reuse it only to retry that same send. If the SMS route is a US long code, confirm the brand and campaign registration before you judge delivery.</p></div>
       </div>
     </div>
   </section>
@@ -282,11 +282,11 @@ To=%2B14155550123</code></pre></figure>
 
   <section id="questions" aria-labelledby="questions-title">
     <div class="cv-wrap cv-faq"><div><p class="cv-kicker">Questions</p><h2 id="questions-title">Frequently asked questions</h2></div><div>
-      <details><summary>Do I need to connect every channel?</summary><p>No. Start with the channels you need. WhatsApp requires a WhatsApp Business Account and approved authentication templates; other channels have their own sender requirements. Fallback needs at least two channels that can reach the recipient. <a href="/channels/">Channel requirements →</a></p></details>
-      <details><summary>Can I keep generating my own codes?</summary><p>Yes. SecondFactor’s send endpoint accepts an optional <code>Code</code>. If you supply it, your application must check it. Omit it to let SecondFactor generate and verify the code.</p></details>
-      <details><summary>What happens if every delivery attempt fails?</summary><p>SecondFactor sends an <code>otp.failed</code> webhook. Review the request’s delivery status before sending another code. A new send is a separate request and charge.</p></details>
-      <details><summary>Is there a sandbox?</summary><p>No. Accepted sends use real delivery channels. New accounts get $5 of free credit for testing in the PIE Playground. Use a number you own, inspect the route and verify the code. Mock the API in automated tests.</p></details>
-      <details><summary>Are the calculator results a quote?</summary><p>No. They use published destination rates or the rates you enter. The estimate assumes one send and one completed verification per user. Retries, failed attempts, sender fees, negotiated rates and your mix of destinations can change the total. <a href="/support/">Contact us about your traffic →</a></p></details>
+      <details><summary>When does Twilio charge the $0.05?</summary><p>On a successful verification, on top of the channel rate. A user who never enters the code does not incur that fee; the delivery charge still applies. SecondFactor charges the accepted OTP request whether or not the user finishes. The published base fee is $0.05; a volume agreement can differ.</p></details>
+      <details><summary>Will my Twilio Verify paths still work?</summary><p>The send and check paths match Verify v2. You change the host, send <code>X-API-Key</code> instead of Basic auth, and drop <code>Channel</code> if you want cost-based routing. Response status values are not the same; see the migration section.</p></details>
+      <details><summary>Does SecondFactor replace Twilio’s voice, email, TOTP or passkeys?</summary><p>No. SecondFactor sends and checks OTPs on SMS, WhatsApp, Viber and RCS. Twilio Verify also lists voice, email, TOTP, push and passkeys. Viber is on SecondFactor and is not listed on Verify. Keep the channel you still need.</p></details>
+      <details><summary>Is fallback another $0.05?</summary><p>Not on SecondFactor: a fallback inside the eight-second window is the same request and the same country rate. On Twilio, a fallback is another channel delivery; the $0.05 is still once per successful verification, not once per attempt.</p></details>
+      <details><summary>Is the India example a quote?</summary><p>No. $2,241 and $13,320 are 100,000 times the published list prices for one OTP to India, assuming one Twilio SMS and one successful check. Retries, Fraud Guard, sender fees and a negotiated rate change it. <a href="/support/">Contact us about your traffic →</a></p></details>
     </div></div>
   </section>
 

@@ -155,7 +155,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </section>
 
-  <nav class="cv-chapter-nav" aria-label="Comparison sections"><div class="cv-wrap"><a href="#comparison">Overview</a><a href="#calculator">Savings calculator</a><a href="#country-prices">Country prices</a><a href="#delivery">Delivery</a><a href="#migration">Migration</a><a href="#customers">Customers</a></div></nav>
+  <nav class="cv-chapter-nav" aria-label="Comparison sections"><div class="cv-wrap"><a href="#comparison">Overview</a><a href="#calculator">Savings calculator</a><a href="#country-prices">Country prices</a><a href="#delivery">Delivery</a><a href="#migration">Migration</a><a href="#example">List-price example</a></div></nav>
 
   <section id="comparison" aria-labelledby="comparison-title">
     <div class="cv-wrap">
@@ -224,11 +224,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <section id="delivery" aria-labelledby="delivery-title">
     <div class="cv-wrap">
-      <div class="cv-section-head"><div><p class="cv-kicker">Delivery &amp; monitoring</p><h2 id="delivery-title">Automatic routing and fallback</h2></div></div>
+      <div class="cv-section-head"><div><p class="cv-kicker">Delivery &amp; monitoring</p><h2 id="delivery-title">You order the channels. Vonage bills each attempt.</h2></div></div>
       <div class="cv-delivery-grid">
         <div class="cv-body-copy">
-          <h3>SecondFactor routes each OTP by destination cost</h3><p>SecondFactor checks destination pricing and the channels available to your account and the recipient. It sends through the lowest-cost eligible channel, then tries the next channel if delivery is not confirmed within eight seconds.</p>
-          <p>Fallback is included in the OTP request price. Resending a code creates a new request and a separate charge. To use fallback, you need at least two channels available for the recipient.</p>
+          <h3>SecondFactor picks the cheap channel and does not rebill the fallback</h3><p>There is no workflow of steps to maintain. The request omits the channel. SecondFactor tries the lowest-cost eligible one and, eight seconds after a missing delivery confirmation, tries the next. Both sit on one country rate. Voice, email and silent authentication are on Vonage Verify and are not SecondFactor channels. If you need those, this is not a full replacement.</p>
+          <p>Viber is the other way around: SecondFactor lists it, Vonage Verify does not. WhatsApp on Vonage uses your own WhatsApp Business Account. RCS on Vonage uses its default sender agent on selected countries and networks, which is a narrower statement than “RCS everywhere”.</p>
           <h3>Vonage follows the workflow you set</h3><p>Vonage Verify sends through the channels listed in your request, in order, up to three steps. It moves to the next step when the user has not entered the code before the channel timeout ends. The timeout defaults to 180 seconds and can be set from 15 to 900 (it is fixed at 60 on Verify Success). If the recipient does not have WhatsApp, Verify detects it and moves on.</p><p>On the Verify Conversion plan, each channel attempt is charged, and the verification fee applies once the code is confirmed.</p>
           
         </div>
@@ -237,7 +237,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <img class="cv-visual-dark" src="/assets/illustrations/otp/verify-delivery-dark.png" alt="Example verification: a WhatsApp attempt falls back to SMS, followed by a successful code check. Fallback is included in one OTP request." width="1254" height="1188" loading="lazy">
         </figure>
       </div>
-      <div class="cv-monitoring"><img src="/assets/illustrations/otp/delivery-logs.webp" alt="Illustration of delivery records" width="768" height="512" loading="lazy"><div><h3>Track delivery status and cost per request</h3><p>SecondFactor’s OTP logs show the destination, delivery channel, status and cost of each request. Use them to investigate failed deliveries and monitor spending. Signed webhooks send delivery and verification updates to your server.</p><p><a href="/features/otp-delivery-logs/">Delivery logs and webhooks →</a></p></div></div>
+      <div class="cv-monitoring"><img src="/assets/illustrations/otp/delivery-logs.webp" alt="Illustration of delivery records" width="768" height="512" loading="lazy"><div><h3>Read a month of attempts, not a month of conversion fees</h3><p>On Verify Conversion the $0.06084 lands once, when the code is confirmed, and every channel attempt is its own message charge. A three-step workflow that times out can cost three deliveries and no conversion fee. SecondFactor’s log is one row per OTP request: destination, channel, delivery, whether the code matched, and one cost. Signed webhooks report those updates. The log does not reconstruct Vonage’s per-attempt invoices; it replaces that shape of bill.</p><p><a href="/features/otp-delivery-logs/">Delivery logs and webhooks →</a></p></div></div>
     </div>
   </section>
 
@@ -262,32 +262,31 @@ Content-Type: application/x-www-form-urlencoded</span>
       </div>
       <div class="cv-migration-notes">
         <div><h3>1. Update the send call</h3><p>Replace the JSON workflow with a form-encoded request to your Service’s Verifications path, using a SecondFactor API key instead of a JWT or API key and secret. Omit <code>Channel</code> to use automatic routing. Send API requests from your server.</p></div>
-        <div><h3>2. Handle code-check responses</h3><p>A correct code returns <code>200 VERIFIED</code>. A wrong code with attempts left returns <code>422</code>. Expired, locked or already-used codes return <code>409</code>.</p></div>
-        <div><h3>3. Test retries and delivery</h3><p>Use a new <code>Idempotency-Key</code> per send action and reuse it only when retrying that action. Test sends, checks and resends on a number you own before moving traffic.</p></div>
+        <div><h3>2. Stop reading Vonage’s status string</h3><p>Vonage’s check response is not what you will get back. A correct code is <code>200 VERIFIED</code>. A wrong code with attempts left is <code>422</code>. Expired, locked or already-used codes are <code>409</code>. Map those three explicitly. A timeout you used to set between 15 and 900 seconds is not a field on this request; the fallback wait is eight seconds without a delivery confirmation.</p></div>
+        <div><h3>3. Test the channels your workflow used to list</h3><p>If the Vonage workflow was SMS, then WhatsApp, then voice, voice will not run here. Test SMS and WhatsApp on a number you own, with a new <code>Idempotency-Key</code> per send. There is no sandbox. The $5 of free credit pays for live attempts.</p></div>
       </div>
     </div>
   </section>
 
-  <section id="customers" aria-labelledby="customers-title">
-    <div class="cv-wrap"><div class="cv-section-head"><div><p class="cv-kicker">SecondFactor customers</p><h2 id="customers-title">What our customers say</h2></div></div>
-      <div class="cv-testimonials"><figure class="cv-testimonial"><blockquote>&ldquo;Across ASEAN, every market has its own SMS rules and carriers. SecondFactor put routing, delivery and monitoring in one place &mdash; we don&rsquo;t manage any of it separately anymore.&rdquo;</blockquote>
-          <figcaption><span class="tname">Asish Kumar Sharma</span><span class="trole">Co-founder, Rara Global Ventures &middot; Singapore</span></figcaption></figure>
-<figure class="cv-testimonial"><blockquote>&ldquo;Our banks and merchants won&rsquo;t tolerate a failed OTP at checkout. SecondFactor has been the verification layer behind our fintech integrations through every rollout.&rdquo;</blockquote>
-          <figcaption><span class="tname">Manish Modi</span><span class="trole">Co-founder, Lambda Payments &middot; United States</span></figcaption></figure>
-<figure class="cv-testimonial"><blockquote>&ldquo;Reaching our clients&rsquo; end users internationally is the hard part &mdash; carriers, delivery rates, compliance. SecondFactor handles that, and delivery stays solid.&rdquo;</blockquote>
-          <figcaption><span class="tname">Manoj Thapa</span><span class="trole">CEO, Janaki Technology &middot; Nepal</span></figcaption></figure>
-<figure class="cv-testimonial"><blockquote>&ldquo;I didn&rsquo;t want to burn a week wiring up OTP for a side project. Plugged in SecondFactor, tested it and shipped the same day.&rdquo;</blockquote>
-          <figcaption><span class="tname">Anjal Bam</span><span class="trole">Founder, Eventra</span></figcaption></figure></div>
+  <section id="example" aria-labelledby="example-title">
+    <div class="cv-wrap">
+      <div class="cv-section-head"><div><p class="cv-kicker">List prices</p><h2 id="example-title">100,000 completed US verifications</h2></div></div>
+      <p class="cv-section-intro">These are published list prices for one OTP to a US number, not a quote and not your contract. Vonage’s figure is its published US SMS rate plus the $0.06084 Verify Conversion fee, and it assumes the code is confirmed on the first attempt. SecondFactor’s figure is the US rate per OTP sent, delivery and verification included, rounded up to four decimals.</p>
+      <div class="cv-migration-notes">
+        <div><h3>SecondFactor</h3><p>$0.0077 × 100,000 = $769. A fallback inside the request does not add a second country rate. Sending the code again does.</p></div>
+        <div><h3>Vonage Verify</h3><p>$0.0695 × 100,000 = $6,944. A second channel attempt adds another SMS charge. It does not add a second $0.06084 unless a second verification succeeds.</p></div>
+        <div><h3>What this leaves out</h3><p>Voice and silent authentication, which Vonage lists and SecondFactor does not. Also retries that never convert, sender fees, and any rate either side has negotiated. The calculator above is the same list, for a country you pick.</p></div>
+      </div>
     </div>
   </section>
 
   <section id="questions" aria-labelledby="questions-title">
     <div class="cv-wrap cv-faq"><div><p class="cv-kicker">Questions</p><h2 id="questions-title">Frequently asked questions</h2></div><div>
-      <details><summary>Do I need to connect every channel?</summary><p>No. Start with the channels you need. WhatsApp requires a WhatsApp Business Account and approved authentication templates; other channels have their own sender requirements. Fallback needs at least two channels that can reach the recipient. <a href="/channels/">Channel requirements →</a></p></details>
-      <details><summary>Can I keep generating my own codes?</summary><p>Yes. SecondFactor’s send endpoint accepts an optional <code>Code</code>. If you supply it, your application must check it. Omit it to let SecondFactor generate and verify the code.</p></details>
-      <details><summary>What happens if every delivery attempt fails?</summary><p>SecondFactor sends an <code>otp.failed</code> webhook. Review the request’s delivery status before sending another code. A new send is a separate request and charge.</p></details>
-      <details><summary>Is there a sandbox?</summary><p>No. Accepted sends use real delivery channels. New accounts get $5 of free credit for testing in the PIE Playground. Use a number you own, inspect the route and verify the code. Mock the API in automated tests.</p></details>
-      <details><summary>Are the calculator results a quote?</summary><p>No. They use published destination rates or the rates you enter. The estimate assumes one send and one completed verification per user. Retries, failed attempts, sender fees, negotiated rates and your mix of destinations can change the total. <a href="/support/">Contact us about your traffic →</a></p></details>
+      <details><summary>Is $0.06084 charged on every attempt?</summary><p>No. On the published Verify Conversion plan it is charged once per successful verification. Each channel attempt is still billed at that channel’s rate, including attempts in a workflow the user never completes. SecondFactor charges the accepted OTP request once, and a fallback inside that request is not a second fee.</p></details>
+      <details><summary>What happens to a three-step Vonage workflow?</summary><p>You do not port the workflow. SecondFactor orders channels by cost, not by the list in your request, and it waits eight seconds for a delivery confirmation rather than 15 to 900 seconds for the user to type the code. Voice and silent authentication are not available. Viber is.</p></details>
+      <details><summary>Does WhatsApp still need our WhatsApp Business Account?</summary><p>Yes. Vonage Verify’s WhatsApp step uses your own WhatsApp Business Account, and SecondFactor does too, plus an approved authentication template. Moving providers does not move that approval.</p></details>
+      <details><summary>Why is the US example so far apart?</summary><p>The published US SMS rates are both under a cent. Vonage then adds $0.06084 for a successful check, so 100,000 completed US verifications are $6,944 against $769 on SecondFactor. A second Vonage attempt adds another SMS charge and not another $0.06084. A second SecondFactor send is a new request. These are list prices. <a href="/support/">Ask about your volume →</a></p></details>
+      <details><summary>Can I keep Vonage for voice and use SecondFactor for SMS?</summary><p>Yes. Nothing here requires you to move every channel. If voice or silent authentication is part of the flow, leave that call on Vonage and send the messaging OTP through SecondFactor, or keep the whole flow where it is.</p></details>
     </div></div>
   </section>
 
