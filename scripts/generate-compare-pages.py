@@ -85,7 +85,7 @@ def page(p, top, foot):
   <p class="sv-note cmp-note" id="cmpStamp"></p>
   <p class="sv-note cmp-note">{name} figures are its published US-dollar list prices as described above; volume discounts, retries, failed attempts, sender registration and monthly fees are not included for either provider. SecondFactor prices are rounded up to four decimals. Countries not listed can still be sent to: <a href="/support/">contact us</a> for a rate.</p>
 
-  <div class="tool-cta"><div><h2>Ready to switch?</h2><p>Start with free credits, or talk to us about volume pricing for your markets.</p></div><a class="tool-button" href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener">Get started <span aria-hidden="true">&rarr;</span></a></div>
+  <div class="tool-cta"><div><h2>Ready to switch?</h2><p>Start with $5 of free credit, or talk to us about volume pricing for your markets.</p></div><a class="tool-button" href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener">Get started <span aria-hidden="true">&rarr;</span></a></div>
 </div>
 <noscript><p class="tool-error" style="padding:0 20px">Enable JavaScript to see the comparison.</p></noscript>
 </main>'''

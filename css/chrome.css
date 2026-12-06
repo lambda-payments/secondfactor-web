@@ -126,3 +126,23 @@ footer.band .ft-contact+.ft-contact{display:table;margin-top:4px}
 .sf-consent-ok{background:var(--fg);border-color:var(--fg);color:var(--pap)}
 .sf-consent a:focus-visible,.sf-consent-b:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 @media (max-width:600px){.sf-consent{padding:12px 16px;font-size:13px}.sf-consent-a{width:100%}.sf-consent-b{flex:1}}
+
+/* ---- "$5 of free credit" card (js/offer.js) ---- */
+.sf-offer{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:65;
+  box-sizing:border-box;width:min(340px,calc(100vw - 32px));padding:20px;background:var(--pap);border:1px solid var(--brd);
+  box-shadow:0 18px 44px rgba(16,24,40,.16);color:var(--mut);font:400 14px/1.55 Sora,system-ui,sans-serif;animation:sfOfferIn .35s ease-out both}
+.sf-offer p{margin:0}
+.sf-offer-e{font-size:11px!important;font-weight:500;line-height:1;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);margin-bottom:10px!important}
+.sf-offer-big{font-size:17px;font-weight:300;line-height:1.2;color:var(--fg);margin-bottom:8px!important}
+.sf-offer-big b{font-size:36px;font-weight:500;letter-spacing:-.02em;margin-right:4px}
+.sf-offer-t{margin-bottom:16px!important}
+.sf-offer-a{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.sf-offer-claim{padding:10px 18px;background:var(--ac);color:#fff!important;text-decoration:none!important;font-weight:500}
+.sf-offer-claim:hover{filter:brightness(1.08)}
+.sf-offer-b{padding:8px 0;border:0;background:none;color:var(--mut);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.sf-offer-b:hover{color:var(--fg)}
+.sf-offer a:focus-visible,.sf-offer-b:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+@keyframes sfOfferIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+html[data-theme="dark"] .sf-offer{background:var(--pap2);border-color:rgba(232,235,244,.16);box-shadow:0 18px 44px rgba(0,0,0,.55)}
+@media (prefers-reduced-motion:reduce){.sf-offer{animation:none}}
+@media (max-width:600px){.sf-offer{left:16px;right:16px;bottom:16px;width:auto;padding:16px}.sf-offer-big b{font-size:30px}}

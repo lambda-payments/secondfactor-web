@@ -42,6 +42,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="stylesheet" href="/css/compare-verify.css">
 <script src="/js/theme.js"></script>
 <script src="/js/analytics.js" defer></script>
+<script src="/js/offer.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -284,12 +285,12 @@ Content-Type: application/x-www-form-urlencoded</span>
       <details><summary>Do I need to connect every channel?</summary><p>No. Start with the channels you need. WhatsApp requires a WhatsApp Business Account and approved authentication templates; other channels have their own sender requirements. Fallback needs at least two channels that can reach the recipient. <a href="/channels/">Channel requirements →</a></p></details>
       <details><summary>Can I keep generating my own codes?</summary><p>Yes. SecondFactor’s send endpoint accepts an optional <code>Code</code>. If you supply it, your application must check it. Omit it to let SecondFactor generate and verify the code.</p></details>
       <details><summary>What happens if every delivery attempt fails?</summary><p>SecondFactor sends an <code>otp.failed</code> webhook. Review the request’s delivery status before sending another code. A new send is a separate request and charge.</p></details>
-      <details><summary>Is there a sandbox?</summary><p>No. Accepted sends use real delivery channels. New accounts receive free credits for testing in the PIE Playground. Use a number you own, inspect the route and verify the code. Mock the API in automated tests.</p></details>
+      <details><summary>Is there a sandbox?</summary><p>No. Accepted sends use real delivery channels. New accounts get $5 of free credit for testing in the PIE Playground. Use a number you own, inspect the route and verify the code. Mock the API in automated tests.</p></details>
       <details><summary>Are the calculator results a quote?</summary><p>No. They use published destination rates or the rates you enter. The estimate assumes one send and one completed verification per user. Retries, failed attempts, sender fees, negotiated rates and your mix of destinations can change the total. <a href="/support/">Contact us about your traffic →</a></p></details>
     </div></div>
   </section>
 
-  <section aria-labelledby="try-title"><div class="cv-wrap cv-closing"><div><h2 id="try-title">Send your first OTP with SecondFactor</h2><p>Start testing with free credits, or talk to our team about pricing for your destination markets and expected volume.</p></div><div class="cv-actions"><a class="pill pill-p" href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener">Create an account</a><a class="pill pill-s" href="/support/">Talk to sales</a></div></div><p class="cv-wrap cv-note">Sent is a trademark of its respective owner. This comparison is published by SecondFactor.</p></section>
+  <section aria-labelledby="try-title"><div class="cv-wrap cv-closing"><div><h2 id="try-title">Send your first OTP with SecondFactor</h2><p>Start testing with $5 of free credit, or talk to our team about pricing for your destination markets and expected volume.</p></div><div class="cv-actions"><a class="pill pill-p" href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener">Create an account</a><a class="pill pill-s" href="/support/">Talk to sales</a></div></div><p class="cv-wrap cv-note">Sent is a trademark of its respective owner. This comparison is published by SecondFactor.</p></section>
 </main>
 
 

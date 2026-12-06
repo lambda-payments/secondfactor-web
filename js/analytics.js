@@ -83,7 +83,8 @@
     if (!link) return;
     var href = link.getAttribute('href'), cta = null;
     if (href.indexOf(SIGNUP) === 0) {
-      cta = link.closest('header') ? 'header-get-started' : link.closest('footer') ? 'footer-get-started' : 'get-started';
+      cta = link.closest('.sf-offer') ? 'offer-claim' : link.closest('header') ? 'header-get-started'
+        : link.closest('footer') ? 'footer-get-started' : 'get-started';
     } else if (href === '/support/' && link.closest('main')) {
       cta = 'contact-sales';
     }
