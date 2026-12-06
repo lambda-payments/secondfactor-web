@@ -227,7 +227,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="cv-section-head"><div><p class="cv-kicker">Delivery &amp; monitoring</p><h2 id="delivery-title">Automatic routing and fallback</h2></div></div>
       <div class="cv-delivery-grid">
         <div class="cv-body-copy">
-          <h3>SecondFactor routes each OTP by destination cost</h3><p>SecondFactor checks destination pricing and the channels available to your account and the recipient. It sends through the lowest-cost eligible channel, then tries the next channel if delivery is not confirmed within 12 seconds.</p>
+          <h3>SecondFactor routes each OTP by destination cost</h3><p>SecondFactor checks destination pricing and the channels available to your account and the recipient. It sends through the lowest-cost eligible channel, then tries the next channel if delivery is not confirmed within eight seconds.</p>
           <p>Fallback is included in the OTP request price. Resending a code creates a new request and a separate charge. To use fallback, you need at least two channels available for the recipient.</p>
           <h3>Sent routes messages, your application verifies</h3><p>Sent picks the channel for each message when the request names none. If the provider rejects the message, or a delivery receipt reports a route failure, Sent tries another route, up to three in total. Pinning a channel turns fallback off.</p><p>Sent delivers the code your application created. Generating, expiring and checking that code stays in your authentication service.</p>
           

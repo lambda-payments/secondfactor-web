@@ -1,0 +1,51 @@
+name: IndexNow
+
+# After each GitHub Pages deployment, tell IndexNow (Bing, Yandex, Seznam, Naver) which pages
+# changed since the deployment before it, so they are recrawled soon. Only pages listed in
+# sitemap.xml are sent. The key is public by design (served at /<key>.txt), so no secret is used.
+# Run it by hand from the Actions tab to submit every page in sitemap.xml.
+on:
+  workflow_run:
+    workflows: ['pages-build-deployment']
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  submit:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 0   # the script compares two commits
+
+      - name: Submit every page (manual run)
+        if: github.event_name == 'workflow_dispatch'
+        run: python3 scripts/indexnow.py --all
+
+      - name: Submit the pages changed since the previous deployment
+        if: github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          DEPLOYED_AT: ${{ github.event.workflow_run.created_at }}
+        run: |
+          # The commit of the last successful deployment that started before this one.
+          previous=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow pages-build-deployment \
+            --status success --limit 30 --json headSha,createdAt \
+            --jq "[.[] | select(.createdAt < \"$DEPLOYED_AT\" and .headSha != \"$HEAD_SHA\")][0].headSha // empty")
+          if [ -z "$previous" ] || ! git cat-file -e "$previous^{commit}" 2>/dev/null; then
+            echo "No earlier deployment to compare with; comparing with the parent commit."
+            previous="$HEAD_SHA~1"
+          fi
+          echo "Comparing $previous with $HEAD_SHA"
+          python3 scripts/indexnow.py --since "$previous" --until "$HEAD_SHA"

@@ -227,7 +227,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="cv-section-head"><div><p class="cv-kicker">Delivery &amp; monitoring</p><h2 id="delivery-title">Automatic routing and fallback</h2></div></div>
       <div class="cv-delivery-grid">
         <div class="cv-body-copy">
-          <h3>SecondFactor routes each OTP by destination cost</h3><p>SecondFactor checks destination pricing and the channels available to your account and the recipient. It sends through the lowest-cost eligible channel, then tries the next channel if delivery is not confirmed within 12 seconds.</p>
+          <h3>SecondFactor routes each OTP by destination cost</h3><p>SecondFactor checks destination pricing and the channels available to your account and the recipient. It sends through the lowest-cost eligible channel, then tries the next channel if delivery is not confirmed within eight seconds.</p>
           <p>Fallback is included in the OTP request price. Resending a code creates a new request and a separate charge. To use fallback, you need at least two channels available for the recipient.</p>
           <h3>Vonage follows the workflow you set</h3><p>Vonage Verify sends through the channels listed in your request, in order, up to three steps. It moves to the next step when the user has not entered the code before the channel timeout ends. The timeout defaults to 180 seconds and can be set from 15 to 900 (it is fixed at 60 on Verify Success). If the recipient does not have WhatsApp, Verify detects it and moves on.</p><p>On the Verify Conversion plan, each channel attempt is charged, and the verification fee applies once the code is confirmed.</p>
           

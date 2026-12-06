@@ -385,6 +385,23 @@ same data as the table, so each page says something the others do not, including
 where the other provider costs less. They describe the table's default mode and do not change
 when a visitor switches to "SMS only".
 
+## IndexNow
+
+`.github/workflows/indexnow.yml` runs after every GitHub Pages deployment and sends IndexNow
+(Bing, Yandex, Seznam, Naver) the pages that changed since the deployment before it, so they
+are recrawled soon. Google does not use IndexNow; it reads `sitemap.xml`.
+
+```bash
+python3 scripts/indexnow.py --since <commit> --dry-run   # list what would be sent
+python3 scripts/indexnow.py --all                        # send every page in sitemap.xml
+```
+
+Only pages listed in `sitemap.xml` are sent, so noindex pages never are. The key in
+`scripts/indexnow.py` is also the name and content of the `.txt` file in the site root; that
+file is how IndexNow checks the sender controls the domain, so it is public by design. To
+change the key, rename the file, replace its content and update `KEY` in the script. To submit
+everything by hand, run the workflow from the Actions tab.
+
 In the index and the country tables, Twilio Verify and Vonage Verify are the SMS price plus
 the fee each charges per successful verification; every other provider is its SMS price.
 Sent's fee is per active contact per month, so it is left out and explained in a note.
