@@ -10,8 +10,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Viber OTP API | SecondFactor.ai</title>
-<meta name="description" content="Deliver Viber OTPs through an approved business sender in supported markets.">
+<title>Viber OTP API: Send Verification Codes | SecondFactor.ai</title>
+<meta name="description" content="Send Viber verification codes through an approved business sender in supported markets, with automatic fallback to another channel when a code isn’t delivered.">
 <link rel="canonical" href="https://secondfactor.ai/channels/viber/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#3078e8">
@@ -19,15 +19,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:site_name" content="SecondFactor.ai">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://secondfactor.ai/channels/viber/">
-<meta property="og:title" content="Viber OTP API">
-<meta property="og:description" content="Deliver Viber OTPs through an approved business sender in supported markets.">
+<meta property="og:title" content="Viber OTP API: Send Verification Codes">
+<meta property="og:description" content="Send Viber verification codes through an approved business sender in supported markets, with automatic fallback to another channel when a code isn’t delivered.">
 <meta property="og:image" content="https://secondfactor.ai/assets/og-default.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SecondFactor.ai — OTP delivery and verification API across SMS, WhatsApp, Viber and RCS">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Viber OTP API">
-<meta name="twitter:description" content="Deliver Viber OTPs through an approved business sender in supported markets.">
+<meta name="twitter:title" content="Viber OTP API: Send Verification Codes">
+<meta name="twitter:description" content="Send Viber verification codes through an approved business sender in supported markets, with automatic fallback to another channel when a code isn’t delivered.">
 <meta name="twitter:image" content="https://secondfactor.ai/assets/og-default.png">
 <link rel="icon" type="image/png" href="/assets/logo/secondfactor-icon.png">
 <link rel="apple-touch-icon" href="/assets/logo/secondfactor-icon.png">
@@ -35,6 +35,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css">
+<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
 <link rel="stylesheet" href="/css/motion.css">
 <link rel="stylesheet" href="/css/channels.css">
 <link rel="stylesheet" href="/css/logos.css">
@@ -78,7 +79,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
    "@id": "https://secondfactor.ai/channels/viber/#webpage",
    "url": "https://secondfactor.ai/channels/viber/",
    "name": "Viber OTP API | SecondFactor.ai",
-   "description": "Deliver Viber OTPs through an approved business sender in supported markets.",
+   "description": "Send Viber verification codes through an approved business sender in supported markets, with automatic fallback to another channel when a code isn’t delivered.",
    "isPartOf": {
     "@id": "https://secondfactor.ai/#website"
    },
@@ -158,8 +159,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="logos-marquee">
       <div class="logos-track">
         <ul class="logos-list">
-          <li class="logo-card"><img src="/assets/logos/stripe.svg" alt="Stripe" width="120" height="31" style="--h:31px" loading="lazy" decoding="async"></li>
-          <li class="logo-card"><img src="/assets/logos/qatar-airways.svg" alt="Qatar Airways" width="120" height="33" style="--h:33px" loading="lazy" decoding="async"></li>
           <li class="logo-card"><img src="/assets/logos/standard-chartered.svg" alt="Standard Chartered" width="120" height="35" style="--h:35px" loading="lazy" decoding="async"></li>
           <li class="logo-card"><img src="/assets/logos/metlife.svg" alt="MetLife" width="120" height="24" style="--h:24px" loading="lazy" decoding="async"></li>
           <li class="logo-card"><img src="/assets/logos/hyatt.svg" alt="Hyatt" width="120" height="28" style="--h:28px" loading="lazy" decoding="async"></li>
@@ -169,8 +168,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li class="logo-card"><img src="/assets/logos/ime-remit.svg" alt="IME Remit" width="120" height="31" style="--h:31px" loading="lazy" decoding="async"></li>
         </ul>
         <ul class="logos-list" aria-hidden="true">
-          <li class="logo-card"><img src="/assets/logos/stripe.svg" alt="" width="120" height="31" style="--h:31px" loading="lazy" decoding="async"></li>
-          <li class="logo-card"><img src="/assets/logos/qatar-airways.svg" alt="" width="120" height="33" style="--h:33px" loading="lazy" decoding="async"></li>
           <li class="logo-card"><img src="/assets/logos/standard-chartered.svg" alt="" width="120" height="35" style="--h:35px" loading="lazy" decoding="async"></li>
           <li class="logo-card"><img src="/assets/logos/metlife.svg" alt="" width="120" height="24" style="--h:24px" loading="lazy" decoding="async"></li>
           <li class="logo-card"><img src="/assets/logos/hyatt.svg" alt="" width="120" height="28" style="--h:28px" loading="lazy" decoding="async"></li>
@@ -303,6 +300,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <ul>
           <li><a href="/features/" class="nav-a">Features</a></li>
           <li><a href="/pricing/" class="nav-a">Pricing</a></li>
+          <li><a href="/compare/" class="nav-a">Compare providers</a></li>
           <li><a href="https://docs.secondfactor.ai" target="_blank" rel="noopener" class="nav-a">API documentation</a></li>
           <li><a href="/features/pie-playground/" class="nav-a">PIE Playground</a></li>
           <li><a href="/llms.txt" class="nav-a">llms.txt</a></li>
@@ -324,6 +322,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><a href="/tools/phone-type-check/" class="nav-a">Phone type checker</a></li>
           <li><a href="/tools/phone-number-validation/" class="nav-a">Number validation</a></li>
           <li><a href="/tools/savings-calculator/" class="nav-a">Savings calculator</a></li>
+          <li><a href="/otp-price-index/" class="nav-a">OTP price index</a></li>
         </ul>
       </div>
       <div class="ft-col">
@@ -331,6 +330,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <ul>
           <li><a href="/about/" class="nav-a">About us</a></li>
           <li><a href="/blog/" class="nav-a">Blog</a></li>
+          <li><a href="/customers/lambda-payments/" class="nav-a">Customer story</a></li>
           <li><a href="/support/" class="nav-a">Contact us</a></li>
           <li><a href="https://www.linkedin.com/company/secondfactorai/home" target="_blank" rel="noopener" class="nav-a">LinkedIn <span aria-hidden="true">&nearr;</span></a></li>
         </ul>

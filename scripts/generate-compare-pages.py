@@ -1,117 +1,191 @@
 #!/usr/bin/env python3
-"""Generate the direct-link comparison landing pages under /compare/.
+"""Generate the price comparison pages under /compare/ and the /compare/ directory.
 
 Each page compares SecondFactor's price per OTP sent with one competitor's published price,
-country by country. Pages are noindex and are not linked from the site; share them directly.
-The table is filled in the browser by js/compare.js from data/pricing.json and
-data/competitors/<slug>.json (scripts/competitors/fetch_<slug>.py).
+country by country. The pages are indexable, listed in sitemap.xml and linked from /compare/.
+The table is written into the HTML (sorted by biggest saving, at 100,000 OTPs a month) so it
+reads without JavaScript; js/compare.js then takes over for search, sorting and volume, from
+data/pricing.json and data/competitors/<slug>.json (scripts/competitors/fetch_<slug>.py).
 
     python3 scripts/generate-compare-pages.py            # write pages
     python3 scripts/generate-compare-pages.py --check    # fail if a page is out of date
 
-The page shell (head, header, footer) is taken from tools/savings-calculator/index.html so it
-stays identical to the rest of the site. Add a provider by adding an entry to PROVIDERS and a
-fetch script that writes data/competitors/<slug>.json.
+Run it again whenever the price data changes (the two price workflows do). The page shell comes
+from pricelib.shell. Add a provider by adding an entry to PROVIDERS and a fetch script that
+writes data/competitors/<slug>.json.
 """
 import argparse
 import html
+import math
 import re
-import sys
-from pathlib import Path
+from decimal import Decimal
 
-ROOT = Path(__file__).resolve().parent.parent
-SHELL = ROOT / 'tools' / 'savings-calculator' / 'index.html'
+import pricelib as pl
 
-# path: URL under /compare/; slug: data/competitors/<slug>.json; name: as shown in copy.
+ROOT = pl.ROOT
+VOLUME = 100000   # the monthly volume the static table and js/compare.js both start at
+
+# path: URL under /compare/; slug: data/competitors/<slug>.json; name: as shown in copy;
+# topic: what the page is about, used for its title, H1, breadcrumb and directory card. Each page
+# targets "<provider> SMS pricing by country", leaving "SecondFactor vs <provider>" to the
+# hand-written product comparisons so the two kinds of page do not compete for one search.
 PROVIDERS = [
     {'path': 'twilio-sms', 'slug': 'twilio', 'name': 'Twilio',
-     'h1': 'SecondFactor vs Twilio SMS, Country by Country',
-     'what': 'Twilio&rsquo;s published outbound SMS rate, and with Twilio Verify, which adds a $0.05 fee per successful verification on top of the SMS'},
+     'topic': 'Twilio SMS Pricing',
+     'what': 'Twilio&rsquo;s published outbound SMS rate, and with Twilio Verify, which adds a $0.05 fee per successful verification on top of the SMS',
+     'more': 'twilio-verify'},
     {'path': 'plivo', 'slug': 'plivo', 'name': 'Plivo',
-     'h1': 'SecondFactor vs Plivo, Country by Country',
+     'topic': 'Plivo SMS Pricing',
      'what': 'Plivo&rsquo;s published outbound SMS rate'},
     {'path': 'firebase', 'slug': 'firebase', 'name': 'Firebase Authentication',
-     'h1': 'SecondFactor vs Firebase Phone Auth, Country by Country',
+     'topic': 'Firebase Phone Auth SMS Pricing',
      'what': 'the per-SMS rate Google publishes for Firebase phone sign-in'},
     {'path': 'aws-sns', 'slug': 'aws-sns', 'name': 'AWS SNS',
-     'h1': 'SecondFactor vs AWS SNS, Country by Country',
+     'topic': 'AWS SNS SMS Pricing',
      'what': 'Amazon&rsquo;s published outbound SMS rate for SNS and End User Messaging'},
     {'path': 'vonage', 'slug': 'vonage', 'name': 'Vonage',
-     'h1': 'SecondFactor vs Vonage, Country by Country',
-     'what': 'Vonage&rsquo;s published outbound SMS rate, and with Vonage Verify, which adds a fee of about $0.06 per successful verification on top of the SMS'},
+     'topic': 'Vonage SMS Pricing',
+     'what': 'Vonage&rsquo;s published outbound SMS rate, and with Vonage Verify, which adds a fee of about $0.06 per successful verification on top of the SMS',
+     'more': 'vonage-verify'},
     {'path': 'bird', 'slug': 'bird', 'name': 'Bird',
-     'h1': 'SecondFactor vs Bird (MessageBird), Country by Country',
+     'topic': 'Bird (MessageBird) SMS Pricing',
      'what': 'Bird&rsquo;s published outbound SMS rate'},
     {'path': 'messagecentral', 'slug': 'messagecentral', 'name': 'Message Central',
-     'h1': 'SecondFactor vs Message Central, Country by Country',
+     'topic': 'Message Central OTP Pricing',
      'what': 'Message Central&rsquo;s published VerifyNow price'},
 ]
 
 
-def shell():
-    src = SHELL.read_text()
-    top = src[:src.index('<main id="main"')]
-    foot = src[src.index('</main>') + len('</main>'):]
-    top = re.sub(r'<script type="application/ld\+json">.*?</script>\n', '', top, flags=re.S)
-    top = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex, nofollow">', top)
-    foot = re.sub(r'<script src="/js/savings\.js"></script>', '<script src="/js/compare.js"></script>', foot)
-    return top, foot
+# Hand-written comparison pages that live beside the generated ones; listed on /compare/.
+HAND_WRITTEN = [
+    {'path': 'twilio-verify', 'h': 'SecondFactor vs Twilio Verify', 'p': 'Billing, channels, routing and migration compared.'},
+    {'path': 'vonage-verify', 'h': 'SecondFactor vs Vonage Verify', 'p': 'Billing, channels, routing and migration compared.'},
+    {'path': 'sent', 'h': 'SecondFactor vs Sent', 'p': 'Pricing model, channels and routing compared.'},
+]
 
 
-def page(p, top, foot):
-    url = f'https://secondfactor.ai/compare/{p["path"]}/'
-    title = html.unescape(re.sub('<[^>]+>', '', p['h1'])).replace(', Country by Country', ': OTP Price by Country')
-    desc = f'Country-by-country comparison of SecondFactor’s price per OTP sent with {p["name"]}’s published price.'
-    t = re.sub(r'<title>.*?</title>', f'<title>{html.escape(title)} | SecondFactor.ai</title>', top)
-    for pat in (r'(<meta name="description" content=")[^"]*', r'(<meta property="og:description" content=")[^"]*', r'(<meta name="twitter:description" content=")[^"]*'):
-        t = re.sub(pat, lambda m: m.group(1) + html.escape(desc, quote=True), t)
-    for pat in (r'(<meta property="og:title" content=")[^"]*', r'(<meta name="twitter:title" content=")[^"]*'):
-        t = re.sub(pat, lambda m: m.group(1) + html.escape(title, quote=True), t)
-    t = re.sub(r'https://secondfactor\.ai/tools/savings-calculator/', url, t)
+def table(p):
+    """-> (rows html, count line, stamp html, cheaper, compared) as js/compare.js first renders them."""
+    sf, fetched = pl.secondfactor()
+    comp = pl.competitor(p['slug'])
+    fee = comp['fee']
+    # js/compare.js re-renders this table on load, so order and the monthly figure follow its
+    # arithmetic exactly (floats, rows starting in country-code order) and nothing shifts.
+    rows = []
+    for r in sorted(sf, key=lambda r: r['country']):
+        their = comp['by'][r['country']] + fee if r['country'] in comp['by'] else None
+        gap = None if their is None else float(comp['by'][r['country']]) + float(fee) - float(r['price'])
+        rows.append((r, their, None if their is None else their - r['price'], gap))
+    rows.sort(key=lambda t: float('inf') if t[3] is None else -t[3])
+    out, cheaper, compared = [], 0, 0
+    for r, their, diff, gap in rows:
+        cells = [f'{html.escape(r["name"])} <span class="cmp-code">{r["country"]}</span>']
+        if their is None:
+            cells += ['<span class="cmp-muted">Not published</span>', pl.usd4(r['price']),
+                      '<span class="cmp-muted">&mdash;</span>', '<span class="cmp-muted">&mdash;</span>']
+        else:
+            compared += 1
+            cheaper += diff > 0
+            cls, sign = ('cmp-pos', '') if diff >= 0 else ('cmp-neg', '&minus;')
+            pct = abs(diff) / their * 100 if their else Decimal(0)
+            cells += [pl.usd4(their), pl.usd4(r['price']),
+                      f'<span class="{cls}">{sign}{pl.usd4(abs(diff))} <small>({pct:.0f}% {"less" if diff >= 0 else "more"})</small></span>',
+                      f'<span class="{cls}">{sign}${math.floor(abs(gap) * VOLUME + 0.5):,}</span>']
+        out.append('<tr><td>' + '</td><td class="num">'.join(cells) + '</td></tr>')
+    count = (f'{len(sf)} of {len(sf)} countries · SecondFactor is cheaper in {cheaper} of the {compared} '
+             f'where {comp["provider"]} publishes a price')
+    source = comp['source_page']
+    stamp = (f'SecondFactor prices from {pl.long_date(fetched)}. {html.escape(comp["provider"])} prices from its published '
+             f'price list ({pl.long_date(comp["fetched_at"])}): {html.escape(comp["basis"])} Source: '
+             f'<a href="{html.escape(source, quote=True)}" target="_blank" rel="noopener nofollow">'
+             f'{html.escape(re.sub(r"^https?://", "", source))}</a>.')
+    return '\n'.join(out), count, stamp, cheaper, compared
+
+
+def page(p):
+    path = f'/compare/{p["path"]}/'
+    url = pl.SITE + path
+    crumb = p['topic']
+    title = f'{crumb} by Country vs SecondFactor'
+    rows, count, stamp, cheaper, compared = table(p)
+    desc = (f'{p["name"]}’s published price for one OTP in every country, next to SecondFactor’s price per OTP sent. '
+            f'SecondFactor is cheaper in {cheaper} of {compared} countries.')
+    graph = [pl.breadcrumb(url, [('Home', '/'), ('Compare', '/compare/'), (crumb, path)]), pl.webpage(url, title, desc)]
+    top, foot = pl.shell(path, title, desc, graph, script='compare.js', brand=False)
     name = html.escape(p['name'])
-    main = f'''<main id="main" class="tools-page cmp-page" data-competitor="{p['slug']}">
+    more = (f' For billing, channels and migration, see <a href="/compare/{p["more"]}/">the full comparison</a>.' if p.get('more') else '')
+    main = f"""<main id="main" class="tools-page cmp-page" data-competitor="{p['slug']}">
 <div class="tool-frame">
-  <div class="tools-heading"><span class="tool-eyebrow">PRICE COMPARISON</span><h1>{p['h1']}</h1><p class="tool-lead">What one OTP costs with SecondFactor compared with {p['what']}. SecondFactor&rsquo;s price is per OTP sent, whichever channel delivers it (SMS, WhatsApp, Viber or RCS), with delivery and verification included.</p></div>
+  <nav class="tool-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/compare/">Compare</a><span aria-hidden="true">/</span><span aria-current="page">{html.escape(crumb)}</span></nav>
+  <div class="tools-heading"><span class="tool-eyebrow">PRICE COMPARISON</span><h1>{html.escape(crumb)} by Country, Compared with SecondFactor</h1><p class="tool-lead">What one OTP costs with SecondFactor compared with {p['what']}. SecondFactor&rsquo;s price is per OTP sent, whichever channel delivers it (WhatsApp, SMS, Viber or RCS), with delivery and verification included.{more}</p></div>
 
   <div class="cmp-controls">
     <div class="pr-field"><label for="cmpSearch">Find a country</label><input class="pr-select sv-num" id="cmpSearch" type="search" placeholder="Nepal, IN, United&hellip;" autocomplete="off"></div>
     <div class="pr-field"><label for="cmpMode">Compare against</label><select class="pr-select" id="cmpMode"><option value="verify">{name} with verification fee</option><option value="sms">{name} SMS only</option></select></div>
     <div class="pr-field"><label for="cmpSort">Sort by</label><select class="pr-select" id="cmpSort"><option value="saving">Biggest saving first</option><option value="name">Country name</option><option value="worst">Smallest saving first</option></select></div>
-    <div class="pr-field"><label for="cmpVolume">Monthly OTPs: <output id="cmpVolumeOut" for="cmpVolume">100,000</output></label><input type="range" id="cmpVolume" min="1000" max="1000000" step="1000" value="100000" class="cmp-range"></div>
+    <div class="pr-field"><label for="cmpVolume">Monthly OTPs: <output id="cmpVolumeOut" for="cmpVolume">{VOLUME:,}</output></label><input type="range" id="cmpVolume" min="1000" max="1000000" step="1000" value="{VOLUME}" class="cmp-range"></div>
   </div>
-  <p class="sv-help cmp-count" id="cmpCount" aria-live="polite"></p>
+  <p class="sv-help cmp-count" id="cmpCount" aria-live="polite">{html.escape(count)}</p>
 
-  <div class="sv-table-wrap"><table class="sv-table cmp-table"><thead><tr><th scope="col">Country</th><th scope="col" class="num"><span data-mode-label>{name}</span><br><small>per OTP</small></th><th scope="col" class="num">SecondFactor<br><small>per OTP sent</small></th><th scope="col" class="num">You save<br><small>per OTP</small></th><th scope="col" class="num">You save<br><small>per month</small></th></tr></thead><tbody id="cmpTable"></tbody></table></div>
-  <p class="sv-note cmp-note" id="cmpStamp"></p>
-  <p class="sv-note cmp-note">{name} figures are its published US-dollar list prices as described above; volume discounts, retries, failed attempts, sender registration and monthly fees are not included for either provider. SecondFactor prices are rounded up to four decimals. Countries not listed can still be sent to: <a href="/support/">contact us</a> for a rate.</p>
+  <div class="sv-table-wrap"><table class="sv-table cmp-table"><thead><tr><th scope="col">Country</th><th scope="col" class="num"><span data-mode-label>{name}</span><br><small>per OTP</small></th><th scope="col" class="num">SecondFactor<br><small>per OTP sent</small></th><th scope="col" class="num">You save<br><small>per OTP</small></th><th scope="col" class="num">You save<br><small>per month</small></th></tr></thead><tbody id="cmpTable">
+{rows}
+</tbody></table></div>
+  <p class="sv-note cmp-note" id="cmpStamp">{stamp}</p>
+  <p class="sv-note cmp-note">{name} figures are its published US-dollar list prices as described above; volume discounts, retries, failed attempts, sender registration and monthly fees are not included for either provider. SecondFactor prices are rounded up to four decimals. Countries not listed can still be sent to: <a href="/support/">contact us</a> for a rate. See every provider side by side in the <a href="/otp-price-index/">OTP price index</a>.</p>
 
   <div class="tool-cta"><div><h2>Ready to switch?</h2><p>Start with $5 of free credit, or talk to us about volume pricing for your markets.</p></div><a class="tool-button" href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener">Get started <span aria-hidden="true">&rarr;</span></a></div>
 </div>
-<noscript><p class="tool-error" style="padding:0 20px">Enable JavaScript to see the comparison.</p></noscript>
-</main>'''
-    return t + main + foot
+</main>"""
+    return top + main + foot, cheaper, compared
+
+
+def directory(stats):
+    """-> the /compare/ page: every comparison, generated and hand-written."""
+    path = '/compare/'
+    url = pl.SITE + path
+    title = 'Compare SecondFactor with Other OTP Providers'
+    desc = ('SecondFactor compared with Twilio, Vonage, Plivo, AWS SNS, Firebase, Bird, Message Central and Sent: '
+            'price per OTP by country, billing, channels and routing.')
+    graph = [pl.breadcrumb(url, [('Home', '/'), ('Compare', path)]), pl.webpage(url, title, desc, 'CollectionPage')]
+    top, foot = pl.shell(path, title, desc, graph, brand=False)
+    cards = []
+    for h in HAND_WRITTEN:
+        cards.append(f'<a class="cmp-card" href="/compare/{h["path"]}/"><h3>{h["h"]}</h3><p>{h["p"]}</p><span>Read the comparison &rarr;</span></a>')
+    prices = []
+    for p in PROVIDERS:
+        cheaper, compared = stats[p['path']]
+        prices.append(f'<a class="cmp-card" href="/compare/{p["path"]}/"><h3>{html.escape(p["topic"].replace("Pricing", "pricing"))} by country</h3>'
+                      f'<p>Price per OTP in every country. SecondFactor is cheaper in {cheaper} of {compared}.</p><span>See the prices &rarr;</span></a>')
+    main = f"""<main id="main" class="tools-page cmp-page">
+<div class="tool-frame">
+  <nav class="tool-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Compare</span></nav>
+  <div class="tools-heading"><span class="tool-eyebrow">COMPARE</span><h1>Compare SecondFactor with Other OTP Providers</h1><p class="tool-lead">How SecondFactor differs from the providers teams most often switch from, and what one OTP costs with each of them in every country. Prices come from each provider&rsquo;s own published list.</p></div>
+
+  <h2 class="pi-h2">Product comparisons</h2>
+  <div class="cmp-cards">{''.join(cards)}</div>
+
+  <h2 class="pi-h2">Price by country</h2>
+  <div class="cmp-cards">{''.join(prices)}</div>
+  <p class="sv-note cmp-note">Want every provider in one table? See the <a href="/otp-price-index/">OTP price index</a>, or estimate your own bill with the <a href="/tools/savings-calculator/">savings calculator</a>.</p>
+
+  <div class="tool-cta"><div><h2>Ready to switch?</h2><p>Start with $5 of free credit, or talk to us about volume pricing for your markets.</p></div><a class="tool-button" href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener">Get started <span aria-hidden="true">&rarr;</span></a></div>
+</div>
+</main>"""
+    return top + main + foot
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--check', action='store_true')
     args = ap.parse_args()
-    top, foot = shell()
-    stale = []
+    outputs, stats = {}, {}
     for p in PROVIDERS:
-        out = ROOT / 'compare' / p['path'] / 'index.html'
-        content = page(p, top, foot)
-        if args.check:
-            if not out.exists() or out.read_text() != content:
-                stale.append(str(out.relative_to(ROOT)))
-            continue
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(content)
-    if stale:
-        print('Out of date: ' + ', '.join(stale), file=sys.stderr)
-        sys.exit(1)
-    if not args.check:
-        print(f'Generated {len(PROVIDERS)} comparison pages.')
+        content, cheaper, compared = page(p)
+        outputs[ROOT / 'compare' / p['path'] / 'index.html'] = content
+        stats[p['path']] = (cheaper, compared)
+    outputs[ROOT / 'compare' / 'index.html'] = directory(stats)
+    pl.write_or_check(outputs, args.check)
+    print(('Checked ' if args.check else 'Generated ') + f'{len(PROVIDERS)} comparison pages and the directory.')
 
 
 if __name__ == '__main__':

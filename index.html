@@ -11,7 +11,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OTP Delivery &amp; Verification API | SecondFactor.ai</title>
-<meta name="description" content="Send and verify OTPs through the lowest-cost eligible channel across SMS, WhatsApp, Viber and RCS with one API.">
+<meta name="description" content="Send and verify OTPs with one API across WhatsApp, SMS, Viber and RCS. SecondFactor picks the lowest-cost eligible channel and falls back automatically.">
 <link rel="canonical" href="https://secondfactor.ai/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#3078e8">
@@ -20,14 +20,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://secondfactor.ai/">
 <meta property="og:title" content="SecondFactor.ai — OTP Delivery &amp; Verification API">
-<meta property="og:description" content="Send and verify OTPs through the lowest-cost eligible channel across SMS, WhatsApp, Viber and RCS with one API.">
+<meta property="og:description" content="Send and verify OTPs with one API across WhatsApp, SMS, Viber and RCS. SecondFactor picks the lowest-cost eligible channel and falls back automatically.">
 <meta property="og:image" content="https://secondfactor.ai/assets/og-default.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SecondFactor.ai — OTP delivery and verification API across SMS, WhatsApp, Viber and RCS">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SecondFactor.ai — OTP Delivery &amp; Verification API">
-<meta name="twitter:description" content="Send and verify OTPs through the lowest-cost eligible channel across SMS, WhatsApp, Viber and RCS with one API.">
+<meta name="twitter:description" content="Send and verify OTPs with one API across WhatsApp, SMS, Viber and RCS. SecondFactor picks the lowest-cost eligible channel and falls back automatically.">
 <meta name="twitter:image" content="https://secondfactor.ai/assets/og-default.png">
 <link rel="icon" type="image/png" href="/assets/logo/secondfactor-icon.png">
 <link rel="apple-touch-icon" href="/assets/logo/secondfactor-icon.png">
@@ -592,6 +592,7 @@ main section .crd p{font-size:13.5px!important;line-height:1.6!important}
 .home-guide .s{margin-bottom:4px}
 @media (max-width:720px){.home-guides .grid.g4{grid-template-columns:minmax(0,1fr)!important}}
 </style>
+<noscript><style>.rv,.up{opacity:1!important;transform:none!important}.wordline > span{transform:none!important}</style></noscript>
 <link rel="stylesheet" href="/css/logos.css">
 <link rel="stylesheet" href="/css/chrome.css">
 <link rel="stylesheet" href="/css/surface.css">
@@ -634,7 +635,7 @@ main section .crd p{font-size:13.5px!important;line-height:1.6!important}
    "@id": "https://secondfactor.ai/#website",
    "url": "https://secondfactor.ai/",
    "name": "SecondFactor.ai",
-   "description": "Send and verify OTPs through the lowest-cost eligible channel across SMS, WhatsApp, Viber and RCS with one API.",
+   "description": "Send and verify OTPs with one API across WhatsApp, SMS, Viber and RCS. SecondFactor picks the lowest-cost eligible channel and falls back automatically.",
    "publisher": {
     "@id": "https://secondfactor.ai/#organization"
    },
@@ -645,7 +646,7 @@ main section .crd p{font-size:13.5px!important;line-height:1.6!important}
    "@id": "https://secondfactor.ai/#webpage",
    "url": "https://secondfactor.ai/",
    "name": "OTP Delivery & Verification API | SecondFactor.ai",
-   "description": "Send and verify OTPs through the lowest-cost eligible channel across SMS, WhatsApp, Viber and RCS with one API.",
+   "description": "Send and verify OTPs with one API across WhatsApp, SMS, Viber and RCS. SecondFactor picks the lowest-cost eligible channel and falls back automatically.",
    "isPartOf": {
     "@id": "https://secondfactor.ai/#website"
    },
@@ -656,6 +657,76 @@ main section .crd p{font-size:13.5px!important;line-height:1.6!important}
     "width": 1200,
     "height": 630
    }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://secondfactor.ai/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How does SecondFactor choose a delivery channel?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Price Intelligence Engine checks the destination and eligible channels, then attempts delivery through the lowest-cost option. If delivery isn't confirmed within eight seconds, it tries the next eligible channel."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need to connect every channel?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You can start with the channels you need and add others later. SecondFactor routes requests through channels enabled for your account and available to the recipient."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need a WhatsApp Business Account to send WhatsApp OTPs?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. You need to connect a WhatsApp Business Account and complete the applicable setup and authentication template approvals before sending WhatsApp OTPs."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need to generate and store OTPs in my application?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. SecondFactor handles code generation and verification. Call the Verifications endpoint to send a code and VerificationCheck to check the code your user entered."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I test SecondFactor before going live?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "New accounts get $5 of free credit to test real OTP delivery in the PIE Playground, inspect the selected route and verify the code received."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does SecondFactor cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You pay one price per OTP sent to each country, in US dollars, with delivery and verification included. Credits are prepaid and there is no monthly fee. See pricing by country, or the OTP price index for the same OTP with eight other providers."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is SecondFactor different from Twilio Verify?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Twilio Verify charges the SMS or channel rate plus $0.05 for each successful verification. SecondFactor charges one price per OTP sent, whichever channel delivers it, with verification included. The API paths follow the Twilio Verify v2 shape, so moving over is a small change. See the full comparison and other providers."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I see whether an OTP was delivered?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Your dashboard includes OTP logs showing the destination, delivery channel, status and cost of each request."
+     }
+    }
+   ]
   }
  ]
 }
@@ -744,8 +815,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="logos-marquee">
       <div class="logos-track">
         <ul class="logos-list">
-          <li class="logo-card"><img src="/assets/logos/stripe.svg" alt="Stripe" width="120" height="31" style="--h:31px" loading="lazy" decoding="async"></li>
-          <li class="logo-card"><img src="/assets/logos/qatar-airways.svg" alt="Qatar Airways" width="120" height="33" style="--h:33px" loading="lazy" decoding="async"></li>
           <li class="logo-card"><img src="/assets/logos/standard-chartered.svg" alt="Standard Chartered" width="120" height="35" style="--h:35px" loading="lazy" decoding="async"></li>
           <li class="logo-card"><img src="/assets/logos/metlife.svg" alt="MetLife" width="120" height="24" style="--h:24px" loading="lazy" decoding="async"></li>
           <li class="logo-card"><img src="/assets/logos/hyatt.svg" alt="Hyatt" width="120" height="28" style="--h:28px" loading="lazy" decoding="async"></li>
@@ -755,8 +824,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li class="logo-card"><img src="/assets/logos/ime-remit.svg" alt="IME Remit" width="120" height="31" style="--h:31px" loading="lazy" decoding="async"></li>
         </ul>
         <ul class="logos-list" aria-hidden="true">
-          <li class="logo-card"><img src="/assets/logos/stripe.svg" alt="" width="120" height="31" style="--h:31px" loading="lazy" decoding="async"></li>
-          <li class="logo-card"><img src="/assets/logos/qatar-airways.svg" alt="" width="120" height="33" style="--h:33px" loading="lazy" decoding="async"></li>
           <li class="logo-card"><img src="/assets/logos/standard-chartered.svg" alt="" width="120" height="35" style="--h:35px" loading="lazy" decoding="async"></li>
           <li class="logo-card"><img src="/assets/logos/metlife.svg" alt="" width="120" height="24" style="--h:24px" loading="lazy" decoding="async"></li>
           <li class="logo-card"><img src="/assets/logos/hyatt.svg" alt="" width="120" height="28" style="--h:28px" loading="lazy" decoding="async"></li>
@@ -965,6 +1032,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <details class="q"><summary><span>Do I need a WhatsApp Business Account to send WhatsApp OTPs?</span><i>+</i></summary><p>Yes. You need to connect a WhatsApp Business Account and complete the applicable setup and authentication template approvals before sending WhatsApp OTPs.</p></details>
       <details class="q"><summary><span>Do I need to generate and store OTPs in my application?</span><i>+</i></summary><p>No. SecondFactor handles code generation and verification. Call the Verifications endpoint to send a code and VerificationCheck to check the code your user entered.</p></details>
       <details class="q"><summary><span>Can I test SecondFactor before going live?</span><i>+</i></summary><p>New accounts get $5 of free credit to test real OTP delivery in the PIE Playground, inspect the selected route and verify the code received.</p></details>
+      <details class="q"><summary><span>How much does SecondFactor cost?</span><i>+</i></summary><p>You pay one price per OTP sent to each country, in US dollars, with delivery and verification included. Credits are prepaid and there is no monthly fee. See <a href="/pricing/">pricing by country</a>, or the <a href="/otp-price-index/">OTP price index</a> for the same OTP with eight other providers.</p></details>
+      <details class="q"><summary><span>How is SecondFactor different from Twilio Verify?</span><i>+</i></summary><p>Twilio Verify charges the SMS or channel rate plus $0.05 for each successful verification. SecondFactor charges one price per OTP sent, whichever channel delivers it, with verification included. The API paths follow the Twilio Verify v2 shape, so moving over is a small change. See the <a href="/compare/twilio-verify/">full comparison</a> and <a href="/compare/">other providers</a>.</p></details>
       <details class="q" style="border-bottom:1px solid var(--brd)"><summary><span>Can I see whether an OTP was delivered?</span><i>+</i></summary><p>Your dashboard includes OTP logs showing the destination, delivery channel, status and cost of each request.</p></details>
     </div>
   </section>
@@ -1004,6 +1073,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <ul>
           <li><a href="/features/" class="nav-a">Features</a></li>
           <li><a href="/pricing/" class="nav-a">Pricing</a></li>
+          <li><a href="/compare/" class="nav-a">Compare providers</a></li>
           <li><a href="https://docs.secondfactor.ai" target="_blank" rel="noopener" class="nav-a">API documentation</a></li>
           <li><a href="/features/pie-playground/" class="nav-a">PIE Playground</a></li>
           <li><a href="/llms.txt" class="nav-a">llms.txt</a></li>
@@ -1025,6 +1095,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><a href="/tools/phone-type-check/" class="nav-a">Phone type checker</a></li>
           <li><a href="/tools/phone-number-validation/" class="nav-a">Number validation</a></li>
           <li><a href="/tools/savings-calculator/" class="nav-a">Savings calculator</a></li>
+          <li><a href="/otp-price-index/" class="nav-a">OTP price index</a></li>
         </ul>
       </div>
       <div class="ft-col">
@@ -1032,6 +1103,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <ul>
           <li><a href="/about/" class="nav-a">About us</a></li>
           <li><a href="/blog/" class="nav-a">Blog</a></li>
+          <li><a href="/customers/lambda-payments/" class="nav-a">Customer story</a></li>
           <li><a href="/support/" class="nav-a">Contact us</a></li>
           <li><a href="https://www.linkedin.com/company/secondfactorai/home" target="_blank" rel="noopener" class="nav-a">LinkedIn <span aria-hidden="true">&nearr;</span></a></li>
         </ul>

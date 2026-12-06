@@ -31,15 +31,21 @@ jobs:
             python3 "$f" || echo "::warning::$f failed; keeping its committed data file"
           done
 
+      - name: Rebuild the pages that show these prices
+        run: |
+          python3 scripts/generate-price-index.py
+          python3 scripts/generate-compare-pages.py
+          python3 scripts/generate-country-pages.py
+
       - name: Commit when a list changed
         run: |
-          if git diff --quiet -- data/competitors; then
+          if git diff --quiet -- data/competitors compare country otp-price-index; then
             echo "competitor prices unchanged"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/competitors
+          git add data/competitors compare country otp-price-index
           git commit -m "Update competitor price lists"
           git pull --rebase
           git push

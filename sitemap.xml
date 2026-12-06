@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://secondfactor.ai/</loc><lastmod>2026-09-20</lastmod></url>
+  <url><loc>https://secondfactor.ai/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://secondfactor.ai/channels/</loc><lastmod>2026-09-20</lastmod></url>
   <url><loc>https://secondfactor.ai/channels/sms/</loc><lastmod>2026-09-20</lastmod></url>
   <url><loc>https://secondfactor.ai/channels/whatsapp/</loc><lastmod>2026-09-20</lastmod></url>
@@ -40,4 +40,13 @@
   <url><loc>https://secondfactor.ai/blog/sinch-verification-alternatives/</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://secondfactor.ai/blog/best-otp-service-providers/</loc><lastmod>2026-09-20</lastmod></url>
   <url><loc>https://secondfactor.ai/blog/twilio-verify-alternatives/</loc><lastmod>2026-09-27</lastmod></url>
+  <url><loc>https://secondfactor.ai/otp-price-index/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://secondfactor.ai/compare/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://secondfactor.ai/compare/twilio-sms/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://secondfactor.ai/compare/vonage/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://secondfactor.ai/compare/plivo/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://secondfactor.ai/compare/aws-sns/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://secondfactor.ai/compare/firebase/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://secondfactor.ai/compare/bird/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://secondfactor.ai/compare/messagecentral/</loc><lastmod>2026-12-06</lastmod></url>
 </urlset>

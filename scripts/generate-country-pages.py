@@ -1,20 +1,83 @@
 #!/usr/bin/env python3
-"""Render static country drafts from the approved India layout. No build needed to serve."""
+"""Render the country landing pages from the approved India layout. No build needed to serve.
+
+Every page, India included, also gets a "What one OTP costs in <country>, by provider" table
+built from data/pricing.json and data/competitors/*.json. It sits between the
+PRICE-COMPARISON markers in country/india/index.html and is what makes each page's content its
+own, so run this again whenever the price data changes (the two price workflows do).
+"""
 import argparse
 import html
 import json
 from pathlib import Path
 import re
 
+import pricelib as pl
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'country/india/index.html'
 COUNTRIES = json.loads((ROOT / 'country/countries.json').read_text())
+SLOT = '<!-- price-comparison-slot -->'
+_rows, _fetched = pl.secondfactor()
+DATA = (_rows, _fetched, pl.providers())
 
 
 def replace_once(source, old, new):
     if source.count(old) != 1:
         raise ValueError(f'Expected one template fragment: {old[:90]}')
     return source.replace(old, new, 1)
+
+
+BLOCK = re.compile(r'<!-- PRICE-COMPARISON:START -->.*?<!-- PRICE-COMPARISON:END -->', re.S)
+VOLUME = 100000
+
+
+def price_block(prose, iso, data):
+    """-> the provider price table for one country, wrapped in its markers."""
+    rows, fetched, provs = data
+    price = next(r['price'] for r in rows if r['country'] == iso)
+    ranked = pl.ranking(iso, price, provs)
+    place = [label for label, _ in ranked].index('SecondFactor') + 1
+    # The ranking is stated only when SecondFactor is lowest; the table below shows every price.
+    lead = f'SecondFactor charges {pl.usd4(price)} per OTP sent to {prose}'
+    lead += f', the lowest of the {len(ranked)} published prices below.' if place == 1 else '.'
+    twilio = provs[0]['cost'](iso)
+    if twilio is not None and twilio != price:
+        pct = abs(twilio - price) / twilio * 100
+        lead += (f' At {VOLUME:,} OTPs a month that is {pl.usd_int(price * VOLUME)}, against '
+                 f'{pl.usd_int(twilio * VOLUME)} with Twilio Verify ({pct:.0f}% {"less" if price < twilio else "more"}).')
+    basis = {p['label']: p['short'] for p in provs}
+    body = []
+    for label, cost in ranked:
+        ours = label == 'SecondFactor'
+        note = 'per OTP sent, verification included' if ours else basis[label]
+        if ours:
+            diff = '&mdash;'
+        elif cost == price:
+            diff = 'Same price'
+        else:
+            diff = f'{pl.usd4(abs(cost - price))} {"more" if cost > price else "less"}'
+        row = '<tr class="cp-us">' if ours else '<tr>'
+        body.append(f'          {row}<td>{html.escape(label)}<small>{html.escape(note)}</small></td>'
+                    f'<td class="num">{pl.usd4(cost)}</td><td class="num">{pl.usd_int(cost * VOLUME)}</td><td class="num">{diff}</td></tr>')
+    dates = sorted(p['data']['fetched_at'] for p in provs)
+    quote = '' if place == 1 else (f' Sending high volume to {prose}? <a href="/support/">Tell us your current rate</a> '
+                                   'and ask for a custom quote.')
+    return f'''<!-- PRICE-COMPARISON:START -->
+  <section class="country-content country-prices" aria-labelledby="country-prices-title" style="padding:0 40px 76px">
+    <div style="max-width:1120px;margin:0 auto">
+      <h2 id="country-prices-title" style="font:300 clamp(26px,3vw,36px)/1.14 Sora,system-ui,sans-serif;letter-spacing:-.025em;margin:0 0 16px;max-width:26ch">What One OTP Costs in {prose}, by Provider</h2>
+      <p class="cp-lead">{lead}</p>
+      <div class="cp-wrap"><table class="cp-table">
+        <thead><tr><th scope="col">Provider</th><th scope="col" class="num">Price per OTP</th><th scope="col" class="num">{VOLUME:,} OTPs a month</th><th scope="col" class="num">Against SecondFactor</th></tr></thead>
+        <tbody>
+{chr(10).join(body)}
+        </tbody>
+      </table></div>
+      <p class="cp-note">Published US-dollar list prices, cheapest first. SecondFactor&rsquo;s is from {pl.long_date(fetched)}; the others were read from each provider&rsquo;s public price list between {pl.long_date(dates[0])} and {pl.long_date(dates[-1])}. Twilio Verify and Vonage Verify are the SMS price plus their fee for each successful verification. Volume discounts, retries, sender registration and monthly fees are not included for any provider.{quote} See every country in the <a href="/otp-price-index/">OTP price index</a>.</p>
+    </div>
+  </section>
+<!-- PRICE-COMPARISON:END -->'''
 
 
 def render_country(template, country):
@@ -63,7 +126,7 @@ def render_country(template, country):
     page = page.replace('india', slug).replace('India', name).replace('+91', dial)
     if re.search(r'\bIndia\b|\bIndian\b|\bDLT\b|\bTRAI\b|\+91', page):
         raise ValueError(f'India content remains in {slug}')
-    return page
+    return page.replace(SLOT, price_block(prose, country['iso'], DATA), 1)
 
 
 def render_index(template):
@@ -111,8 +174,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='Check generated HTML without writing files')
     args = parser.parse_args()
-    template = SOURCE.read_text()
-    outputs = {}
+    # India is hand-written apart from its price table, which is refreshed in place. The other
+    # pages are rendered from India with the table taken out, then get their own.
+    india = BLOCK.sub(lambda m: price_block('India', 'IN', DATA), SOURCE.read_text(), count=1)
+    template = BLOCK.sub(SLOT, india, count=1)
+    outputs = {SOURCE: india}
     for c in COUNTRIES:
         outputs[ROOT/'country'/c['slug']/'index.html'] = render_country(template,c)
     outputs[ROOT/'country/index.html'] = render_index(template)
@@ -124,7 +190,7 @@ def main():
             path.parent.mkdir(parents=True,exist_ok=True)
             path.write_text(content)
     if stale: raise SystemExit('Regenerate pages: '+', '.join(stale))
-    print(('Checked' if args.check else 'Generated') + ' 19 country pages and the country index.')
+    print(('Checked' if args.check else 'Generated') + ' 20 country pages and the country index.')
 
 
 if __name__ == '__main__':

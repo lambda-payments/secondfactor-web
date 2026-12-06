@@ -19,3 +19,21 @@
 .country-routing .channel-feature-art,.country-setup .channel-feature-art{margin:-12px -12px 24px}
 @media (max-width:1100px){.country-routing .country-steps,.country-setup .country-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.country-routing .country-steps,.country-setup .country-steps{grid-template-columns:minmax(0,1fr)}}
+
+/* "What one OTP costs in <country>, by provider" (written by scripts/generate-country-pages.py). */
+.cp-lead{font:300 16px/1.7 var(--disp);color:var(--mut);margin:0 0 26px;max-width:74ch}
+.cp-wrap{overflow-x:auto;border:1px solid var(--brd);background:rgba(255,255,255,.55);-webkit-overflow-scrolling:touch}
+.cp-table{width:100%;min-width:600px;border-collapse:collapse;font:300 15px/1.5 var(--disp);color:var(--mut)}
+.cp-table th{text-align:left;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);padding:14px 18px;border-bottom:1px solid var(--brd)}
+.cp-table td{padding:12px 18px;border-bottom:1px solid var(--brd);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cp-table tr:last-child td{border-bottom:0}
+.cp-table .num{text-align:right}
+.cp-table td:first-child{color:var(--fg);font-weight:400}
+.cp-table small{display:block;font-size:12px;font-weight:300;color:var(--mut)}
+/* motion.css clears every table background with !important, so the highlight needs it too. */
+.cp-table tr.cp-us td{background:rgba(48,120,232,.08)!important;color:var(--fg)}
+.cp-note{font:300 13px/1.65 var(--disp);color:var(--mut);margin:18px 0 0;max-width:96ch}
+.cp-note a{color:var(--ac)}
+html[data-theme="dark"] .cp-wrap{background:rgba(255,255,255,.03)}
+html[data-theme="dark"] .cp-table tr.cp-us td{background:rgba(91,155,255,.14)!important}
+@media (max-width:700px){.country-prices{padding-left:20px!important;padding-right:20px!important}}

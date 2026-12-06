@@ -146,4 +146,28 @@ html body main > section.pr-compare:not(#sf){padding-top:clamp(56px,6vw,88px)!im
 .cmp-note{margin:18px 0 0;padding-top:0;border-top:0}
 .cmp-page .tool-cta{margin-top:40px}
 @media (max-width:1000px){.cmp-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---- /otp-price-index/ and the /compare/ directory (.pi-*, .cmp-cards) ---- */
+.pi-facts{list-style:none;margin:0 0 30px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pi-facts li{border:1px solid var(--pr-line);background:#fff;padding:22px}
+.pi-facts b{display:block;font:300 34px/1.1 Sora,system-ui,sans-serif;letter-spacing:-.025em;color:#1f2450;margin-bottom:8px}
+.pi-facts span{font:300 14px/1.55 Sora,system-ui,sans-serif;color:var(--pr-ink)}
+.pi-controls{grid-template-columns:minmax(0,340px)}
+.pi-table{min-width:1120px;font-size:13.5px}
+.pi-table th,.pi-table td{padding:10px 12px}
+.pi-table td:first-child a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(31,36,80,.3)}
+.pi-low{color:#17804d;font-weight:500}
+.tools-page h2.pi-h2{font-size:clamp(22px,2.2vw,28px);margin:44px 0 16px}
+.pi-method{margin:14px 0 0;padding:0 0 0 18px;font:300 12.5px/1.65 Sora,system-ui,sans-serif;color:rgba(31,36,80,.6)}
+.pi-method li{margin-bottom:8px}
+.pi-method b{font-weight:500;color:#1f2450}
+.pi-method a,.cmp-note a{color:#2461c9}
+.cmp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.cmp-card{display:block;border:1px solid var(--pr-line);background:#fff;padding:24px;color:var(--pr-ink);text-decoration:none;transition:border-color .2s}
+.cmp-card:hover{border-color:#3078e8}
+.cmp-card h3{font:400 18px/1.3 Sora,system-ui,sans-serif;color:#1f2450;margin:0 0 8px}
+.cmp-card p{font:300 14.5px/1.6 Sora,system-ui,sans-serif;margin:0 0 16px}
+.cmp-card span{font:400 14px Sora,system-ui,sans-serif;color:#2461c9}
+@media (max-width:800px){.pi-facts{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.cmp-card{transition:none}}
 @media (max-width:560px){.cmp-controls{grid-template-columns:minmax(0,1fr)}}

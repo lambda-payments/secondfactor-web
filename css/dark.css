@@ -209,6 +209,13 @@ html[data-theme="dark"] main .cmp-controls .pr-field label output:not(#sf):not(#
 html[data-theme="dark"] main .cmp-range::-webkit-slider-runnable-track{background:rgba(232,235,244,.18)}
 html[data-theme="dark"] main .cmp-range::-moz-range-track{background:rgba(232,235,244,.18)}
 html[data-theme="dark"] main .cmp-range::-webkit-slider-thumb{background:#e8ebf4;border-color:rgba(232,235,244,.3)}
+/* ---- /otp-price-index/ and the /compare/ directory ---- */
+html[data-theme="dark"] main :is(.pi-facts li,.cmp-card):not(#sf):not(#sf){background:var(--d-surface)!important;border-color:var(--d-line)!important;color:var(--d-mut)!important}
+html[data-theme="dark"] main :is(.pi-facts b,.cmp-card h3,.pi-method b):not(#sf):not(#sf){color:var(--d-text)!important}
+html[data-theme="dark"] main :is(.pi-facts span,.pi-method,.cmp-card p):not(#sf):not(#sf){color:var(--d-mut)!important}
+html[data-theme="dark"] main .pi-table td.pi-low:not(#sf):not(#sf){color:#4cd08a!important}
+html[data-theme="dark"] main :is(.pi-method a,.cmp-note a,.cmp-card span):not(#sf):not(#sf){color:var(--d-blue)!important}
+html[data-theme="dark"] main .cmp-card:hover:not(#sf):not(#sf){border-color:var(--d-blue)!important}
 
 /* ---- support form states ---- */
 html[data-theme="dark"] .sf-ferr{color:#ff9b94}

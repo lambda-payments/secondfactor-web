@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/fetch-pricing.py', '.github/workflows/pricing.yml']
+    paths: ['scripts/fetch-pricing.py', 'scripts/pricelib.py', 'scripts/generate-*.py', '.github/workflows/pricing.yml']
 
 concurrency:
   group: sync-pricing
@@ -31,14 +31,20 @@ jobs:
         # A failure here stops the job before the commit step, so the previously
         # committed data/pricing.json keeps being served.
 
+      - name: Rebuild the pages that show these prices
+        run: |
+          python3 scripts/generate-price-index.py
+          python3 scripts/generate-compare-pages.py
+          python3 scripts/generate-country-pages.py
+
       - name: Commit when the list changed
         run: |
-          if git diff --quiet -- data/pricing.json; then
+          if git diff --quiet -- data/pricing.json compare country otp-price-index; then
             echo "pricing unchanged"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/pricing.json
+          git add data/pricing.json compare country otp-price-index
           git commit -m "Update pricing data"
           git push
