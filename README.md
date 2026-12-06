@@ -56,7 +56,9 @@ Clean URLs, one directory per page (each holds an `index.html`):
                                                          core-assets/customer-logos/t-z/twilio.svg.
                                                          Indexable and in sitemap.xml; not managed by the generator.
     /author/naman-nepal/  author/naman-nepal/index.html Author profile: photo, role, bio, website/LinkedIn/X links and a
-                                                         .blog-card for each of his articles (keep in sync with /blog/)
+                                                         .blog-card for each of his articles (keep in sync with /blog/).
+                                                         Author pages are noindex: the unique text is a short role or bio,
+                                                         and each article is already indexed on /blog/ and its own URL.
     /blog/                blog/index.html               Blog listing: compact intro, then one `.blog-card` link per published article
     (not published)       blog/_template/index.html     Article template. Copy it to blog/<slug>/ to write a post (see below)
 
