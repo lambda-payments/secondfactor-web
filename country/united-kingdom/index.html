@@ -99,52 +99,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     "width": 1200,
     "height": 630
    }
-  },
-  {
-   "@type": "FAQPage",
-   "@id": "https://secondfactor.ai/country/united-kingdom/#faqpage",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "Can I show my brand name on a UK OTP?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "UK SMS commonly uses an alphanumeric sender ID, and Ofcom expects operators to check who is using it, with tighter controls on protected names. The sender string has to be registered on the route. Confirm the current steps during onboarding rather than pasting a name into the first API call."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Which UK networks does this matter for?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "EE, O2, Vodafone and Three are the main mobile networks. A sender accepted on one is not a guarantee on the others. Ask which registrations your SecondFactor UK SMS route already covers."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "How do I format a UK mobile number?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Drop the domestic leading zero and prefix +44. 07400 123456 becomes +447400123456, with no spaces."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "What is the list price for a UK OTP?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "$0.0506 per OTP sent, list dated 5 November 2026, delivery and verification included. Sender-ID registration is not a line item in that figure. The comparison table uses published list prices."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Does fallback change the sender-ID requirement?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "No. If SMS is the channel tried after eight seconds, that attempt still needs an approved UK sender. WhatsApp fallback does not borrow the SMS sender name; it uses your WhatsApp template."
-     }
-    }
-   ]
   }
  ]
 }
