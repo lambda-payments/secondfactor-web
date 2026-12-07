@@ -85,6 +85,52 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         "width": 1200,
         "height": 630
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://secondfactor.ai/compare/twilio-verify/#faqpage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "When does Twilio charge the $0.05?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On a successful verification, on top of the channel rate. A user who never enters the code does not incur that fee; the delivery charge still applies. SecondFactor charges the accepted OTP request whether or not the user finishes. The published base fee is $0.05; a volume agreement can differ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will my Twilio Verify paths still work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The send and check paths match Verify v2. You change the host, send X-API-Key instead of Basic auth, and drop Channel if you want cost-based routing. Response status values are not the same; see the migration section."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does SecondFactor replace Twilio’s voice, email, TOTP or passkeys?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. SecondFactor sends and checks OTPs on SMS, WhatsApp, Viber and RCS. Twilio Verify also lists voice, email, TOTP, push and passkeys. Viber is on SecondFactor and is not listed on Verify. Keep the channel you still need."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is fallback another $0.05?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not on SecondFactor: a fallback inside the eight-second window is the same request and the same country rate. On Twilio, a fallback is another channel delivery; the $0.05 is still once per successful verification, not once per attempt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the India example a quote?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. $2,241 and $13,320 are 100,000 times the published list prices for one OTP to India, assuming one Twilio SMS and one successful check. Retries, Fraud Guard, sender fees and a negotiated rate change it. Contact us about your traffic →"
+          }
+        }
+      ]
     }
   ]
 }
