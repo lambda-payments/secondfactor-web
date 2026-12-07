@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5KHCJLB6');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supabase Phone Auth Without Twilio</title>
+<meta name="description" content="Supabase phone auth without Twilio: send a Supabase OTP with SecondFactor from a Lovable or Supabase app using the Send SMS hook.">
+<link rel="canonical" href="https://secondfactor.ai/blog/supabase-phone-auth-without-twilio/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#3078e8">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SecondFactor.ai">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://secondfactor.ai/blog/supabase-phone-auth-without-twilio/">
+<meta property="og:title" content="Supabase Phone Auth Without Twilio">
+<meta property="og:description" content="Supabase phone auth without Twilio: send a Supabase OTP with SecondFactor from a Lovable or Supabase app using the Send SMS hook.">
+<meta property="og:image" content="https://secondfactor.ai/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SecondFactor.ai — OTP delivery and verification API across SMS, WhatsApp, Viber and RCS">
+<meta property="article:published_time" content="2026-12-07T09:00:00+00:00">
+<meta property="article:modified_time" content="2026-12-07T09:00:00+00:00">
+<meta property="article:section" content="Guide">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Supabase Phone Auth Without Twilio">
+<meta name="twitter:description" content="Supabase phone auth without Twilio: send a Supabase OTP with SecondFactor from a Lovable or Supabase app using the Send SMS hook.">
+<meta name="twitter:image" content="https://secondfactor.ai/assets/og-default.png">
+<link rel="apple-touch-icon" href="/assets/logo/secondfactor-icon.png">
+<link rel="icon" type="image/png" href="/assets/logo/secondfactor-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+<link rel="stylesheet" href="/css/motion.css">
+<link rel="stylesheet" href="/css/article.css">
+<link rel="stylesheet" href="/css/chrome.css">
+<link rel="stylesheet" href="/css/surface.css">
+<link rel="stylesheet" href="/css/dark.css">
+<script src="/js/theme.js"></script>
+<script src="/js/analytics.js" defer></script>
+<script src="/js/offer.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://secondfactor.ai/blog/supabase-phone-auth-without-twilio/#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://secondfactor.ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://secondfactor.ai/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Supabase Phone Auth Without Twilio",
+     "item": "https://secondfactor.ai/blog/supabase-phone-auth-without-twilio/"
+    }
+   ]
+  },
+  {
+   "@type": ["TechArticle", "BlogPosting"],
+   "@id": "https://secondfactor.ai/blog/supabase-phone-auth-without-twilio/#article",
+   "mainEntityOfPage": {
+    "@id": "https://secondfactor.ai/blog/supabase-phone-auth-without-twilio/#webpage"
+   },
+   "headline": "Supabase Phone Auth Without Twilio",
+   "description": "Supabase phone auth without Twilio: send a Supabase OTP with SecondFactor from a Lovable or Supabase app using the Send SMS hook.",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://secondfactor.ai/assets/og-default.png",
+    "width": 1200,
+    "height": 630
+   },
+   "datePublished": "2026-12-07T09:00:00+00:00",
+   "dateModified": "2026-12-07T09:00:00+00:00",
+   "author": {
+    "@type": "Person",
+    "name": "Naman Nepal",
+    "url": "https://secondfactor.ai/author/naman-nepal/",
+    "image": "https://secondfactor.ai/assets/authors/naman-nepal.webp",
+    "jobTitle": "Fractional Director of Growth",
+    "sameAs": [
+     "https://namannepal.com/",
+     "https://www.linkedin.com/in/namannepal/",
+     "https://x.com/growthpolice"
+    ]
+   },
+   "publisher": {
+    "@id": "https://secondfactor.ai/#organization"
+   },
+   "articleSection": "Guide",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://secondfactor.ai/blog/supabase-phone-auth-without-twilio/#webpage",
+   "url": "https://secondfactor.ai/blog/supabase-phone-auth-without-twilio/",
+   "name": "Supabase Phone Auth Without Twilio",
+   "description": "Supabase phone auth without Twilio: send a Supabase OTP with SecondFactor from a Lovable or Supabase app using the Send SMS hook.",
+   "isPartOf": {
+    "@id": "https://secondfactor.ai/#website"
+   },
+   "breadcrumb": {
+    "@id": "https://secondfactor.ai/blog/supabase-phone-auth-without-twilio/#breadcrumb"
+   },
+   "inLanguage": "en",
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://secondfactor.ai/assets/og-default.png",
+    "width": 1200,
+    "height": 630
+   }
+  },
+  {
+   "@type": "HowTo",
+   "@id": "https://secondfactor.ai/blog/supabase-phone-auth-without-twilio/#howto",
+   "name": "Send a Supabase OTP with SecondFactor",
+   "description": "Deliver the OTP Supabase generates for phone sign-in by calling SecondFactor from a Send SMS hook.",
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "Create a SecondFactor API key and Service SID",
+     "text": "Create a SecondFactor API key and Service SID, and set a default OTP template."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "Add an Edge Function that sends the code",
+     "text": "Add a Supabase Edge Function that verifies the Send SMS hook and posts the phone number and OTP to SecondFactor."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "Store the secrets on the function",
+     "text": "Store the API key, Service SID, and hook secret as function secrets, not in the app."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "name": "Enable the Send SMS hook",
+     "text": "Enable the Send SMS hook under Authentication, Hooks and point it at that function."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 5,
+     "name": "Sign in with signInWithOtp and verifyOtp",
+     "text": "Call signInWithOtp, then verifyOtp with type sms so Supabase can check the code and return the session."
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://secondfactor.ai/blog/supabase-phone-auth-without-twilio/#faqpage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can I use Supabase phone auth without Twilio?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Built-in senders are MessageBird, Twilio, Vonage, and community-supported Textlocal. The Send SMS hook replaces that sender. Your function delivers the OTP Supabase generated, and verifyOtp still returns the session."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the Send SMS hook replace verifyOtp?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The hook only replaces sending. Supabase still creates the six-digit code and still expects verifyOtp with type sms. An empty HTTP 200 means the send was accepted, not that the user is signed in."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why should the hook not call VerificationCheck?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "sms.otp was created by Supabase. SecondFactor delivers that value as Code and does not check it. VerificationCheck returns HTTP 409 with code client_code. Check it with supabase.auth.verifyOtp."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I limit SMS pumping on a Supabase signup form?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Use Supabase’s auth rate limits and CAPTCHA. SecondFactor also refuses a fourth send to the same number within five minutes, and more than ten sends to that number in an hour. Keep the API key on the server."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can Lovable add this if my project uses Supabase?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, when the Lovable project is connected to a Supabase project you own. Lovable can add the Edge Function. You still enable the Send SMS hook and store the SecondFactor key as a function secret. Lovable’s built-in backend is separate."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5KHCJLB6"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div style="min-height:100vh;display:flex;flex-direction:column">
+
+<header class="band">
+  <div class="hd">
+    <a href="/" class="brand"><img class="brand-logo" src="/assets/logo/secondFactor-full.png" alt="SecondFactor" width="2924" height="772"></a>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="navlinks" aria-label="Main">
+      <a href="/" class="nav-a">Home</a>
+      <span class="chdd">
+        <a href="/channels/" class="nav-a chdd-a">Channels<span class="caret">&#9662;</span></a>
+        <span class="chmenu">
+          <a href="/channels/sms/" class="chitem">SMS</a>
+          <a href="/channels/whatsapp/" class="chitem">WhatsApp</a>
+          <a href="/channels/viber/" class="chitem">Viber</a>
+          <a href="/channels/rcs/" class="chitem">RCS</a>
+        </span>
+      </span>
+      <span class="chdd">
+        <a href="/features/" class="nav-a chdd-a">Features<span class="caret">&#9662;</span></a>
+        <span class="chmenu">
+          <a href="/features/otp-routing-fallback/" class="chitem">OTP Routing and Fallback</a>
+          <a href="/features/otp-delivery-logs/" class="chitem">Delivery Logs and Costs</a>
+          <a href="/features/otp-template-management/" class="chitem">Template Management</a>
+          <a href="/features/pie-playground/" class="chitem">PIE Playground</a>
+        </span>
+      </span>
+      <a href="/pricing/" class="nav-a">Pricing</a>
+      <a href="https://docs.secondfactor.ai" target="_blank" rel="noopener" class="nav-a">Docs</a>
+      <a href="/support/" class="nav-a">Support</a>
+      <a href="/blog/" class="nav-a on">Blog</a>
+    </nav>
+    <a href="https://app.secondfactor.ai/login" target="_blank" rel="noopener" class="nav-a signin">Sign in</a>
+    <a href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener" class="hdcta">Get started</a>
+  </div>
+</header>
+<main style="flex:1">
+<div class="post-wrap">
+
+  <header class="post-head">
+    <div class="post-head-copy">
+      <nav aria-label="Breadcrumb">
+        <ol class="post-crumbs">
+          <li><a href="/">Home</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><span aria-current="page">Supabase Phone Auth Without Twilio</span></li>
+        </ol>
+      </nav>
+      <h1>Supabase Phone Auth Without Twilio</h1>
+      <div class="post-meta">
+        <span class="post-avatar" aria-hidden="true"><img src="/assets/authors/naman-nepal.webp" alt="" width="36" height="36" loading="lazy" decoding="async"></span>
+        <span>By <a href="/author/naman-nepal/" rel="author"><b>Naman Nepal</b></a></span>
+        <span class="dotsep" aria-hidden="true"></span>
+        <span>Last updated <time datetime="2026-12-07">7 December 2026</time></span>
+      </div>
+    </div>
+    <figure class="post-hero">
+      <img src="/assets/blog/supabase-phone-auth-without-twilio/featured.webp" srcset="/assets/blog/supabase-phone-auth-without-twilio/featured-800.webp 800w, /assets/blog/supabase-phone-auth-without-twilio/featured.webp 1600w" sizes="(max-width:960px) 100vw, 50vw" alt="Illustration of a code editor sending a one-time code to a phone, with a checkmark on the screen" width="1600" height="900" fetchpriority="high" decoding="async">
+    </figure>
+  </header>
+
+  <div class="post-grid">
+
+    <aside class="post-side">
+      <nav class="post-toc-box" aria-label="On this page">
+        <p class="post-side-lbl">On this page</p>
+        <div class="post-toc">
+          <a href="#how-supabase-phone-auth-works">How Supabase phone auth works</a>
+          <a href="#built-in-sms-providers">Built-in SMS providers and the hook</a>
+          <a href="#send-the-otp-with-secondfactor">Send the OTP with SecondFactor</a>
+          <a href="#edge-function-that-checks-the-code">When SecondFactor should check the code</a>
+          <a href="#rate-limits-and-sms-pumping">Rate limits and SMS pumping</a>
+          <a href="#lovable-prompt">A prompt for Lovable</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </nav>
+      <div class="post-sidecta">
+        <p class="post-side-lbl">Try SecondFactor</p>
+        <p>Send and verify OTPs across SMS, WhatsApp, Viber and RCS through one API.</p>
+        <a href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener">Start with $5 of free credit &rarr;</a>
+      </div>
+    </aside>
+
+    <article class="post-body">
+
+      <div class="post-tldr">
+        <p class="post-tldr-t">Key takeaways</p>
+        <ul>
+          <li>Supabase creates a six-digit OTP and the session. Built-in senders are MessageBird, Twilio, Vonage, and community-supported Textlocal.</li>
+          <li>The Send SMS hook replaces that sender. Pass the OTP as <code>Code</code>. Do not ask SecondFactor to check it.</li>
+          <li>Call VerificationCheck only when SecondFactor generated the code. That path does not sign the browser into Supabase.</li>
+          <li>Keep Supabase’s request spacing and SecondFactor’s per-number limits. A public phone field is an <a href="/blog/sms-pumping-fraud/">SMS pumping</a> target.</li>
+        </ul>
+      </div>
+
+      <p>A Lovable or Supabase app often grows a phone field before anyone has picked an SMS vendor. Supabase phone auth then asks for a provider, and Twilio is the name most examples use. You can leave Twilio out. Supabase still creates the OTP and the session. A <a href="https://supabase.com/docs/guides/auth/auth-hooks/send-sms-hook" target="_blank" rel="noopener">Send SMS hook</a> delivers the code, and <a href="https://docs.secondfactor.ai/send-otp" target="_blank" rel="noopener">SecondFactor’s send endpoint</a> can carry a code you already have.</p>
+      <p>Below: how phone login works, the built-in providers, the hook that keeps <code>signInWithOtp</code> and <code>verifyOtp</code>, and an Edge Function where SecondFactor generates and checks the code. A send is one USD rate per destination country, on the <a href="/pricing/">pricing page</a>. Sources: Supabase’s phone login guide (16 November 2026), the auth hooks guide (20 November 2026), and the SecondFactor API reference. SecondFactor is our product and is not in Supabase’s provider list.</p>
+
+      <h2 id="how-supabase-phone-auth-works">How Supabase phone auth works</h2>
+      <p>Phone sign-in returns a session after a one-time code. Turn it on from Auth Providers, or with <code>auth.sms</code> when self-hosting. The <a href="https://supabase.com/docs/guides/auth/phone-login" target="_blank" rel="noopener">phone login guide</a> documents the two calls: <code>signInWithOtp</code>, then <code>verifyOtp</code> with <code>type: 'sms'</code>.</p>
+      <figure class="post-code" data-lang="js">
+        <figcaption><span class="post-code-n">Browser</span><button type="button" class="post-code-copy" aria-label="Copy code">Copy</button></figcaption>
+        <pre><code>const { error: sendError } = await supabase.auth.signInWithOtp({
+  phone: '+13334445555'
+})
+if (sendError) throw sendError
+
+const { data, error: verifyError } = await supabase.auth.verifyOtp({
+  phone: '+13334445555',
+  token: codeFromUser,
+  type: 'sms'
+})
+if (verifyError) throw verifyError
+// data.session.access_token is the Supabase session</code></pre>
+      </figure>
+      <p>Use the same E.164 number on both calls. A successful verify returns an access token and a refresh token. To change a signed-in number, call <code>updateUser({ phone })</code> and verify with type <code>phone_change</code>.</p>
+      <p>The guide says the pin is six digits. It also says a user can request an OTP once every 60 seconds and that codes expire after one hour, and the same page says the pin must be verified within 60 seconds. Confirm the window in the project before you hard-code a countdown. Supabase can <a href="https://supabase.com/docs/guides/auth/testing-auth-flows#test-phone-sign-in-with-test-numbers" target="_blank" rel="noopener">use test numbers and fixed codes</a> so local builds do not send real SMS.</p>
+      <p>WhatsApp in Supabase phone login is only for the Twilio and Twilio Verify providers. A SecondFactor hook ignores that flag. It sends on the cheapest enabled channel that can reach the number, and moves on if delivery is not confirmed within eight seconds. WhatsApp, Viber, and RCS need sender approval first.</p>
+
+      <h2 id="built-in-sms-providers">Built-in SMS providers and the hook</h2>
+      <p>Phone sign-in still needs a sender. Supabase’s built-in list is MessageBird, Twilio, Vonage, and Textlocal (community-supported). Each has its own credentials, which is why examples assume Twilio.</p>
+      <p>The Send SMS hook replaces that sender. Auth still creates the OTP and calls your hook with the user and <code>sms.otp</code>. An empty HTTP 200 means success. Use an Edge Function for the HTTPS hook. A Postgres hook has two seconds inside the database transaction, and an HTTP hook should finish within five seconds including retries, so the SMS call belongs in the Edge Function.</p>
+      <div class="post-table">
+        <table>
+          <thead><tr><th>Path</th><th>Who creates the OTP</th><th>Who checks it</th><th>Who sends it</th></tr></thead>
+          <tbody>
+            <tr><td>Built-in provider</td><td>Supabase</td><td><code>verifyOtp</code></td><td>MessageBird, Twilio, Vonage, or Textlocal</td></tr>
+            <tr class="is-us"><td>Send SMS hook plus SecondFactor</td><td>Supabase</td><td><code>verifyOtp</code></td><td>SecondFactor, with your <code>Code</code></td></tr>
+            <tr><td>Edge Function that owns the code</td><td>SecondFactor</td><td>VerificationCheck, HTTP 200 only</td><td>SecondFactor</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Use the hook when you need a Supabase session. The third row matches the <a href="/blog/nodejs-phone-verification/">Node.js phone verification</a> tutorial: your function owns the code. It does not replace <code>verifyOtp</code>.</p>
+      <p>HTTP hooks follow Standard Webhooks. Supabase sends <code>webhook-id</code>, <code>webhook-timestamp</code>, and <code>webhook-signature</code>. The secret is <code>v1,whsec_</code> plus base64. Verify it before reading the phone or the OTP. The hook is on the Free and Pro plans, under Authentication, then Hooks, or <code>auth.hook.send_sms</code> locally.</p>
+
+      <h2 id="send-the-otp-with-secondfactor">Send the OTP with SecondFactor</h2>
+      <p>SecondFactor’s send API accepts an optional <code>Code</code>. Leave it out and SecondFactor generates a six-digit code and will check it later. Pass <code>Code</code> when the hook already has Supabase’s OTP. The value must be 4 to 10 letters or digits, so the six-digit pin fits. SecondFactor delivers it as given and does not verify it. VerificationCheck then answers HTTP 409 with <code>client_code</code>. Check the code with <code>verifyOtp</code>.</p>
+      <p>Every accepted send returns HTTP 201 and is charged. 201 means accepted, not delivered. You need a default template, or a <code>TemplateSid</code>, or the API returns <code>no_default_template</code>. The template should include the code placeholder the channel requires. See <a href="/features/otp-template-management/">template management</a>.</p>
+      <p>Do these five steps in order:</p>
+      <ol>
+        <li>Create a SecondFactor API key and Service SID, and set a default OTP template.</li>
+        <li>Add a Supabase Edge Function that verifies the Send SMS hook and posts the phone number and OTP to SecondFactor.</li>
+        <li>Store the API key, Service SID, and hook secret as function secrets, not in the app.</li>
+        <li>Enable the Send SMS hook under Authentication, Hooks and point it at that function.</li>
+        <li>Call signInWithOtp, then verifyOtp with type sms so Supabase can check the code and return the session.</li>
+      </ol>
+      <h3>Credentials and the function</h3>
+      <p><a href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener">Create a SecondFactor account</a>. Copy the API key (shown once) and the Service SID from Settings. The SID starts with <code>VA</code>. Store both with <code>SEND_SMS_HOOK_SECRET</code>, and strip the <code>v1,whsec_</code> prefix for the Standard Webhooks library. The function posts <code>To</code> and <code>Code</code> to <code>POST /v2/Services/{ServiceSid}/Verifications</code> with header <code>X-API-Key</code>. There is no channel argument.</p>
+      <figure class="post-code" data-lang="js">
+        <figcaption><span class="post-code-n">supabase/functions/send-sms/index.ts</span><button type="button" class="post-code-copy" aria-label="Copy code">Copy</button></figcaption>
+        <pre><code>import { Webhook } from 'https://esm.sh/standardwebhooks@1.0.0'
+
+const json = (body, status) =&gt;
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { 'Content-Type': 'application/json' }
+  })
+
+Deno.serve(async (req) =&gt; {
+  const payload = await req.text()
+  const headers = Object.fromEntries(req.headers)
+  const hookSecret = Deno.env.get('SEND_SMS_HOOK_SECRET')?.replace('v1,whsec_', '')
+  const apiKey = Deno.env.get('SECONDFACTOR_API_KEY')
+  const serviceSid = Deno.env.get('SECONDFACTOR_SERVICE_SID')
+
+  if (!hookSecret || !apiKey || !serviceSid) {
+    return json({ error: { http_code: 500, message: 'SMS hook is not configured.' } }, 500)
+  }
+
+  try {
+    const { user, sms } = new Webhook(hookSecret).verify(payload, headers)
+    const phone = user?.phone
+    const otp = sms?.otp
+    if (typeof phone !== 'string' || !/^\+[1-9]\d{1,14}$/.test(phone)) {
+      return json({ error: { http_code: 500, message: 'Phone number must be E.164.' } }, 500)
+    }
+    if (typeof otp !== 'string' || !/^[A-Za-z0-9]{4,10}$/.test(otp)) {
+      return json({ error: { http_code: 500, message: 'OTP is not 4 to 10 letters or digits.' } }, 500)
+    }
+
+    const webhookId = headers['webhook-id']
+    const sent = await fetch(
+      `https://api.secondfactor.ai/v2/Services/${serviceSid}/Verifications`,
+      {
+        method: 'POST',
+        headers: {
+          'X-API-Key': apiKey,
+          'Content-Type': 'application/json',
+          'Idempotency-Key': webhookId || crypto.randomUUID()
+        },
+        body: JSON.stringify({ To: phone, Code: otp })
+      }
+    )
+
+    if (sent.status !== 201) {
+      return json({ error: { http_code: 500, message: 'Could not send the verification code.' } }, 500)
+    }
+    return json({}, 200)
+  } catch (_error) {
+    return json({ error: { http_code: 500, message: 'Failed to send SMS.' } }, 500)
+  }
+})</code></pre>
+      </figure>
+      <p>The sample payload’s phone is already E.164, with the plus. Do not add another. Use <code>webhook-id</code> as <code>Idempotency-Key</code>: a repeated key from an accepted send does not send or charge again. Never use the phone number or the user id as the key. On failure return HTTP 500 with <code>error.http_code</code> and <code>message</code>. Supabase turns 400 and 403 into an internal error, and retries 429 and 503 inside a five-second budget, so do not answer 429 for a per-number burst. Do not log <code>sms.otp</code>.</p>
+      <p>The Edge Functions quickstart now expects a publishable or secret key (<code>withSupabase</code> from <code>npm:@supabase/server</code>). This hook runs before a user JWT exists. The auth hooks guide still shows <code>Deno.serve</code> and:</p>
+      <figure class="post-code" data-lang="bash">
+        <figcaption><span class="post-code-n">Terminal</span><button type="button" class="post-code-copy" aria-label="Copy code">Copy</button></figcaption>
+        <pre><code>supabase functions serve send-sms --no-verify-jwt</code></pre>
+      </figure>
+      <p><code>--no-verify-jwt</code> does not make the request trusted. The Standard Webhooks headers are the check. If the CLI emits <code>export default { fetch }</code>, keep the same logic and still disable JWT verification, or Auth’s call is rejected. Point the hook at the deployed function. Locally:</p>
+      <figure class="post-code">
+        <figcaption><span class="post-code-n">supabase/config.toml</span><button type="button" class="post-code-copy" aria-label="Copy code">Copy</button></figcaption>
+        <pre><code>[auth.hook.send_sms]
+enabled = true
+uri = "http://host.docker.internal:54321/functions/v1/send-sms"
+secrets = "env(SEND_SMS_HOOK_SECRET)"</code></pre>
+      </figure>
+      <div class="post-cta">
+        <p class="post-cta-t">See what an OTP costs in your markets</p>
+        <p>One routed rate per destination country, charged when a send is accepted. Checking a code SecondFactor generated is free.</p>
+        <div class="post-cta-btns"><a href="/pricing/" class="pill pill-p">View pricing</a><a href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener" class="pill pill-s">Start free</a></div>
+      </div>
+
+      <h2 id="edge-function-that-checks-the-code">When SecondFactor should check the code</h2>
+      <p>Skip the hook when SecondFactor should generate the code and say whether it was correct. Omit <code>Code</code>. Store the <code>sid</code> from the 201 on the server. The browser submits the digits the person typed.</p>
+      <figure class="post-code" data-lang="js">
+        <figcaption><span class="post-code-n">Send, inside an Edge Function</span><button type="button" class="post-code-copy" aria-label="Copy code">Copy</button></figcaption>
+        <pre><code>const sent = await fetch(
+  `https://api.secondfactor.ai/v2/Services/${serviceSid}/Verifications`,
+  {
+    method: 'POST',
+    headers: {
+      'X-API-Key': apiKey,
+      'Content-Type': 'application/json',
+      'Idempotency-Key': crypto.randomUUID()
+    },
+    body: JSON.stringify({ To: phone })
+  }
+)
+const verification = await sent.json()
+if (sent.status !== 201) {
+  throw new Error(verification.code || 'send_failed')
+}
+// Store verification.sid server-side. Do not send the code to the client.</code></pre>
+      </figure>
+      <p>The check is <code>POST /v2/Services/{ServiceSid}/VerificationCheck</code> with <code>VerificationSid</code> and <code>Code</code>. Strip spaces first. HTTP 200 and <code>status: "VERIFIED"</code> is the only success. Trust <code>to</code> on that body, not a number the browser sends with the code. SIDs are not secret. The matrix is in the <a href="https://docs.secondfactor.ai/check-otp" target="_blank" rel="noopener">verify OTP reference</a>.</p>
+      <figure class="post-code" data-lang="js">
+        <figcaption><span class="post-code-n">Check, inside an Edge Function</span><button type="button" class="post-code-copy" aria-label="Copy code">Copy</button></figcaption>
+        <pre><code>const checked = await fetch(
+  `https://api.secondfactor.ai/v2/Services/${serviceSid}/VerificationCheck`,
+  {
+    method: 'POST',
+    headers: {
+      'X-API-Key': apiKey,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      VerificationSid: storedSid,
+      Code: codeFromUser.replace(/\D/g, '')
+    })
+  }
+)
+const body = await checked.json()
+if (checked.status === 200) {
+  const verifiedPhone = body.to
+  // Record verifiedPhone with the service role. Do not trust the browser's number.
+} else if (checked.status === 422) {
+  // Wrong code. body.attempts_remaining is how many tries are left.
+} else if (checked.status === 409) {
+  // Expired, locked, or already verified. Do not start a session on 409.
+}</code></pre>
+      </figure>
+      <p>Each 200 or 422 uses one of five attempts. A 409 uses none. <code>LOCKED</code> means the tries are gone. <code>EXPIRED</code> means the code is finished. A 409 with <code>status: "VERIFIED"</code> is an earlier success, such as a double submit: do not start a session on it. Sending again creates a new <code>sid</code>, charges again, and leaves the old code valid until it expires.</p>
+      <p>HTTP 200 does not create a Supabase session. Only then may <code>auth.admin.createUser</code> set <code>phone</code> to <code>body.to</code> and <code>phone_confirm</code> to true. The service-role key stays on the server. The call sends no SMS and attaches no browser session. <code>updateUserById</code> updates an existing user without a confirmation flow and does not notify the client. See the <a href="https://supabase.com/docs/reference/javascript/auth-admin-createuser" target="_blank" rel="noopener">admin createUser reference</a>. For a session from the SMS code, use the hook.</p>
+
+      <h2 id="rate-limits-and-sms-pumping">Rate limits and SMS pumping</h2>
+      <p>A public phone form spends money on every accepted send. <a href="/blog/sms-pumping-fraud/">SMS pumping</a> is traffic that requests codes and never finishes sign-in. Adjust Supabase’s rate limits and <a href="https://supabase.com/docs/guides/auth/auth-captcha" target="_blank" rel="noopener">add CAPTCHA</a> before production. The hook runs after Auth has already decided to send.</p>
+      <p>SecondFactor also caps the number. More than three sends in five minutes is <code>burst</code>. More than ten in an hour is <code>rate_limited</code>. A refused send is not charged. Each API key may make 120 requests a minute. See the <a href="https://docs.secondfactor.ai/send-otp" target="_blank" rel="noopener">send reference</a>. Those caps do not replace CAPTCHA, because a script can rotate numbers. Keep both keys in function secrets. A delivery rule that blocks a destination returns <code>blocked_by_policy</code>. Supabase cites India’s TRAI DLT rules as one case of consumer-SMS regulation. Compare the built-in Twilio path on <a href="/compare/twilio-verify/">Twilio Verify compared with SecondFactor</a>, and set cooldown and copy with <a href="/blog/otp-best-practices/">OTP length, expiry, and resend limits</a>. There is no SecondFactor sandbox: an accepted send is a real, charged message.</p>
+
+      <h2 id="lovable-prompt">A prompt for Lovable</h2>
+      <p>Connected to a Supabase project you own, Lovable’s chat can change the schema, run migrations, deploy Edge Functions, and wire the UI (<a href="https://docs.lovable.dev/integrations/supabase" target="_blank" rel="noopener">Supabase integration</a>). The built-in Lovable backend is a different product and is on by default. Paste this only for Supabase Auth. You still create the key, set the secrets, and enable the hook.</p>
+      <figure class="post-code">
+        <figcaption><span class="post-code-n">Prompt</span><button type="button" class="post-code-copy" aria-label="Copy code">Copy</button></figcaption>
+        <pre><code>Add phone sign-in without Twilio.
+
+Use supabase.auth.signInWithOtp({ phone }) and supabase.auth.verifyOtp({ phone, token, type: 'sms' }) with the same E.164 number. Do not add Twilio, MessageBird, Vonage, or Textlocal credentials.
+
+Add an Edge Function named send-sms:
+- Verify the body with standardwebhooks and SEND_SMS_HOOK_SECRET, after removing the v1,whsec_ prefix.
+- Read user.phone and sms.otp from the verified payload.
+- POST https://api.secondfactor.ai/v2/Services/{SERVICE_SID}/Verifications
+  with header X-API-Key, header Idempotency-Key set to the webhook-id,
+  and JSON { "To": phone, "Code": otp }.
+- Do not call VerificationCheck. Supabase checks this OTP.
+- On HTTP 201 from SecondFactor, return HTTP 200 and {}.
+  On failure, return JSON { "error": { "http_code": 500, "message": "Could not send the verification code." } }
+  with Content-Type application/json.
+- Read SECONDFACTOR_API_KEY, SECONDFACTOR_SERVICE_SID, and SEND_SMS_HOOK_SECRET from function secrets. Never put them in client code.
+- Serve this function with JWT verification off. The hook is signed with Standard Webhooks and runs before a user JWT exists.
+
+Add a phone form and a six-digit code form. Disable the resend button until Supabase allows another OTP request. Do not loop on signInWithOtp.
+
+Then tell me to enable phone sign-in, set the Send SMS hook to this function under Authentication, Hooks, and confirm a default SecondFactor template exists before I test with a real number.</code></pre>
+      </figure>
+      <p>Read the function before you enable the hook. Confirm it verifies the webhook, sends Supabase’s OTP as <code>Code</code>, and leaves the API key out of the client.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="post-faq">
+        <details>
+          <summary>Can I use Supabase phone auth without Twilio?</summary>
+          <p>Yes. Built-in senders are MessageBird, Twilio, Vonage, and community-supported Textlocal. The Send SMS hook replaces that sender. Your function delivers the OTP Supabase generated, and verifyOtp still returns the session.</p>
+        </details>
+        <details>
+          <summary>Does the Send SMS hook replace verifyOtp?</summary>
+          <p>No. The hook only replaces sending. Supabase still creates the six-digit code and still expects verifyOtp with type sms. An empty HTTP 200 means the send was accepted, not that the user is signed in.</p>
+        </details>
+        <details>
+          <summary>Why should the hook not call VerificationCheck?</summary>
+          <p>sms.otp was created by Supabase. SecondFactor delivers that value as Code and does not check it. VerificationCheck returns HTTP 409 with code client_code. Check it with supabase.auth.verifyOtp.</p>
+        </details>
+        <details>
+          <summary>How do I limit SMS pumping on a Supabase signup form?</summary>
+          <p>Use Supabase’s auth rate limits and CAPTCHA. SecondFactor also refuses a fourth send to the same number within five minutes, and more than ten sends to that number in an hour. Keep the API key on the server.</p>
+        </details>
+        <details>
+          <summary>Can Lovable add this if my project uses Supabase?</summary>
+          <p>Yes, when the Lovable project is connected to a Supabase project you own. Lovable can add the Edge Function. You still enable the Send SMS hook and store the SecondFactor key as a function secret. Lovable’s built-in backend is separate.</p>
+        </details>
+      </div>
+
+      <div class="post-author">
+        <span class="post-avatar" aria-hidden="true"><img src="/assets/authors/naman-nepal.webp" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
+        <div>
+          <p class="post-author-n"><a href="/author/naman-nepal/" rel="author">Naman Nepal</a></p>
+          <p class="post-author-r">Fractional Director of Growth</p>
+          <p class="post-author-b">Naman has over a decade of experience in content marketing and SEO. He advises B2B and SaaS companies on search and content strategy, helping them drive organic growth and qualified pipeline.</p>
+        </div>
+      </div>
+
+    </article>
+  </div>
+
+  <aside class="post-related" aria-label="Related articles">
+    <p class="post-related-t">Keep reading</p>
+    <div class="post-cards">
+      <a class="post-card" href="/blog/nodejs-phone-verification/"><span class="post-card-media"><img src="/assets/blog/nodejs-phone-verification/featured-800.webp" srcset="/assets/blog/nodejs-phone-verification/featured-800.webp 800w, /assets/blog/nodejs-phone-verification/featured.webp 1600w" sizes="(max-width:760px) 100vw, 360px" alt="" width="800" height="450" loading="lazy" decoding="async"></span><span class="post-cat">Tutorial</span><p class="post-card-t">How to Add Phone Verification to a Node.js App</p><p class="post-card-d">Send and verify one-time passwords from an Express backend, step by step.</p></a>
+      <a class="post-card" href="/blog/sms-pumping-fraud/"><span class="post-card-media"><img src="/assets/blog/sms-pumping-fraud/featured-800.webp" srcset="/assets/blog/sms-pumping-fraud/featured-800.webp 800w, /assets/blog/sms-pumping-fraud/featured.webp 1600w" sizes="(max-width:760px) 100vw, 360px" alt="" width="800" height="450" loading="lazy" decoding="async"></span><span class="post-cat">Guide</span><p class="post-card-t">What Is SMS Pumping Fraud? (And 7 Ways to Prevent It)</p><p class="post-card-d">How SMS pumping works, the signs to watch for, what to do during an attack, and seven ways to prevent it.</p></a>
+      <a class="post-card" href="/blog/otp-best-practices/"><span class="post-card-media"><img src="/assets/blog/otp-best-practices/featured-800.webp" srcset="/assets/blog/otp-best-practices/featured-800.webp 800w, /assets/blog/otp-best-practices/featured.webp 1600w" sizes="(max-width:760px) 100vw, 360px" alt="" width="800" height="450" loading="lazy" decoding="async"></span><span class="post-cat">Guide</span><p class="post-card-t">9 OTP Best Practices for Code Length, Expiry &amp; Resend Limits</p><p class="post-card-d">Recommended OTP length, expiry, attempt and resend limits, message templates, and the metrics to track.</p></a>
+    </div>
+  </aside>
+
+</div>
+</main>
+<footer class="band">
+  <div class="ft">
+    <div class="ft-brand">
+      <a href="/" class="brand" aria-label="SecondFactor home"><img class="brand-logo brand-logo-ft" src="/assets/logo/secondFactor-full.png" alt="SecondFactor" width="2924" height="772"></a>
+      <p>Send and verify OTPs across SMS, WhatsApp, Viber and RCS through one API.</p>
+      <a href="mailto:support@secondfactor.ai" class="ft-contact">support@secondfactor.ai</a>
+      <a href="https://wa.me/15799985605" class="ft-contact" target="_blank" rel="noopener" aria-label="WhatsApp +1 (579) 998-5605">WhatsApp +1 (579) 998-5605</a>
+    </div>
+    <nav class="ft-nav" aria-label="Footer">
+      <div class="ft-col">
+        <h2>Product</h2>
+        <ul>
+          <li><a href="/features/" class="nav-a">Features</a></li>
+          <li><a href="/pricing/" class="nav-a">Pricing</a></li>
+          <li><a href="/compare/" class="nav-a">Compare providers</a></li>
+          <li><a href="https://docs.secondfactor.ai" target="_blank" rel="noopener" class="nav-a">API documentation</a></li>
+          <li><a href="/features/pie-playground/" class="nav-a">PIE Playground</a></li>
+          <li><a href="/llms.txt" class="nav-a">llms.txt</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h2>Channels</h2>
+        <ul>
+          <li><a href="/channels/sms/" class="nav-a">SMS</a></li>
+          <li><a href="/channels/whatsapp/" class="nav-a">WhatsApp</a></li>
+          <li><a href="/channels/viber/" class="nav-a">Viber</a></li>
+          <li><a href="/channels/rcs/" class="nav-a">RCS</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="/tools/carrier-check/" class="nav-a">Carrier checker</a></li>
+          <li><a href="/tools/phone-type-check/" class="nav-a">Phone type checker</a></li>
+          <li><a href="/tools/phone-number-validation/" class="nav-a">Number validation</a></li>
+          <li><a href="/tools/savings-calculator/" class="nav-a">Savings calculator</a></li>
+          <li><a href="/otp-price-index/" class="nav-a">OTP price index</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about/" class="nav-a">About us</a></li>
+          <li><a href="/blog/" class="nav-a">Blog</a></li>
+          <li><a href="/customers/lambda-payments/" class="nav-a">Customer story</a></li>
+          <li><a href="/support/" class="nav-a">Contact us</a></li>
+          <li><a href="https://www.linkedin.com/company/secondfactorai/home" target="_blank" rel="noopener" class="nav-a">LinkedIn <span aria-hidden="true">&nearr;</span></a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="ftb">
+    <span>&copy; 2026 SecondFactor.ai. All rights reserved.</span>
+    <nav class="ft-legal" aria-label="Legal"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms and Conditions</a></nav>
+  </div>
+</footer>
+</div>
+<script src="/js/data.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

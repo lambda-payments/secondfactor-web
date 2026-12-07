@@ -15,6 +15,7 @@ Key facts:
 - [Full API reference for coding agents](https://api.secondfactor.ai/llms-full.txt): every endpoint, request and response body, error code, rate limit and a step-by-step integration guide. Fetch it with a plain HTTP client; summarising tools drop the limits and status codes.
 - [API summary](https://api.secondfactor.ai/llms.txt): short index of the API reference.
 - [How to add phone verification to a Node.js app](https://secondfactor.ai/blog/nodejs-phone-verification/): Express walkthrough using the OTP API.
+- [Supabase phone auth without Twilio](https://secondfactor.ai/blog/supabase-phone-auth-without-twilio/): send a Supabase OTP from a Lovable or Supabase app using the Send SMS hook.
 
 ## Pricing
 
@@ -65,6 +66,7 @@ Key facts:
 - [8 ways to reduce OTP verification costs](https://secondfactor.ai/blog/reduce-otp-verification-costs/)
 - [What is SMS pumping fraud and 7 ways to prevent it](https://secondfactor.ai/blog/sms-pumping-fraud/)
 - [9 OTP best practices for code length, expiry and resend limits](https://secondfactor.ai/blog/otp-best-practices/)
+- [Supabase phone auth without Twilio](https://secondfactor.ai/blog/supabase-phone-auth-without-twilio/)
 
 ## Company and legal
 
