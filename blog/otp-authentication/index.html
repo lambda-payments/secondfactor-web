@@ -343,6 +343,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <img src="/assets/blog/otp-authentication/verification-sequence.svg" alt="In this sign-in flow, the app requests an OTP and stores the verification SID. SecondFactor delivers the code to the user. The app submits the entered code with the SID and starts the session once SecondFactor returns VERIFIED." width="860" height="652" loading="lazy" decoding="async" style="display:block;width:100%;height:auto">
       </figure>
       <p>For example, here’s how you can implement <a href="/blog/nodejs-phone-verification/">phone verification in a Node.js application</a> using SecondFactor.ai.</p>
+      <p>The same two calls, wired through Route Handlers, are in <a href="/blog/nextjs-phone-verification/">Next.js phone authentication with a server-only API key</a>.</p>
       <p>If the app uses Supabase phone sign-in, including a project edited in Lovable, Supabase already creates the code. <a href="/blog/supabase-phone-auth-without-twilio/">Add Supabase phone auth without Twilio</a> shows how to deliver that code and still call verifyOtp.</p>
       <h3 id="send-an-otp">1. Send an OTP</h3>
       <p>When a user enters their phone number during registration, your application sends a request to our <a href="https://docs.secondfactor.ai" target="_blank" rel="noopener"><code>/Verifications</code></a> endpoint.</p>

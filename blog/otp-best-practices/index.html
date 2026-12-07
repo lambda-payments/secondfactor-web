@@ -275,6 +275,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p>Another consideration is whether to resend the same OTP or generate a new one. Resending the same code within its original validity period can help prevent confusion when messages arrive out of order.</p>
       <p>If you generate a new OTP with each request, invalidate the previous code immediately and let users know they should enter the most recently requested code.</p>
       <p>Regardless of which approach you choose, limit the total number of OTP requests a user can make within a given period to prevent abuse and control messaging costs.</p>
+      <p>For where to put that cooldown in a Next.js app, see <a href="/blog/nextjs-phone-verification/">Next.js OTP verification with Route Handlers</a>, including the per-number limits the API already enforces.</p>
       <p>Supabase phone login spaces OTP requests on its own, once every 60 seconds by default. If another sender delivers those codes, keep that spacing and the sender’s limits as well. <a href="/blog/supabase-phone-auth-without-twilio/">Supabase phone auth without Twilio</a> puts the two limits side by side.</p>
       <h2 id="write-clear-and-concise-otp-messages">5. Write Clear and Concise OTP Messages</h2>
       <p>Your OTP message should make it easy for users to identify who sent the code, what it’s for, and how long they have to use it.</p>
