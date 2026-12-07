@@ -87,6 +87,68 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "breadcrumb": {
         "@id": "https://secondfactor.ai/compare/firebase/#breadcrumb"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://secondfactor.ai/compare/firebase/#faqpage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a Firebase phone authentication alternative?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SecondFactor is an OTP API. Your server asks it to send a code, then checks the code the user typed. It does not create a Firebase user. Firebase phone authentication sends an SMS and, when the code is right, signs the user into Firebase Authentication. Use SecondFactor when you already have a session. Stay with Firebase when that SMS check has to produce a Firebase user."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Firebase phone authentication free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not for ongoing traffic. On the Firebase pricing page, Phone Auth is not applicable on the no-cost Spark plan. On the Blaze plan it is billed per SMS sent. The Identity Platform rate table that page links to says the first ten SMS that you send per day are not billed. The country table on this page does not subtract that allowance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does Firebase phone auth cost a different amount in each country?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Identity Platform price list charges per SMS, and the amount depends on the destination. On the list read for this page (30 November 2026), the United States is $0.01 per SMS and India is $0.07. SecondFactor also publishes a different USD rate per country, per OTP sent, dated 5 November 2026. The table above is the two lists side by side."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I keep Firebase and only swap the SMS provider?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The JavaScript phone-auth guide sends the SMS from Firebase, then signs the user in with confirm. It does not document a hook that hands that SMS to another provider. To use SecondFactor you stop calling signInWithPhoneNumber for that flow. If the rest of the app still needs a Firebase ID token, Firebase documents custom tokens: your server mints one after you have decided the phone is verified, and that path is separate from phone authentication."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do Firebase and SecondFactor limit SMS pumping?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On the web, Firebase sends the SMS only after its reCAPTCHA verifier passes, and only from an authorized domain. You also set an SMS region policy. New projects allow no regions until you change that. The Identity Platform pricing page says that allow or deny list is how you respond when verification rates are low, and it lists a Blocked SMS metric. SecondFactor refuses the fourth send to the same number within five minutes and more than ten sends to that number in an hour, and a refused send is not charged. Each API key may make 120 requests a minute. Those per-number caps do not stop a script that rotates numbers, so a public form still needs a bot check of your own."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When is Firebase phone auth the better choice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Stay when the SMS check has to create the same Firebase user as your other sign-in methods, when you want the client SDKs and the console’s fictional test numbers, or when your volume stays inside the ten unbilled SMS per day. Also stay for a country where Firebase’s published SMS price is lower. This page’s table shows that in 33 of 144 countries, including China, Viet Nam and Namibia."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I add phone verification in Next.js without Firebase?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keep the API key on the server, send with the Verifications endpoint, and check with VerificationCheck. Only a successful check should start your own session. The Next.js phone verification guide is that flow in the App Router. A Supabase project that already creates the OTP should use the Send SMS hook, not VerificationCheck."
+          }
+        }
+      ]
     }
   ]
 }
@@ -302,6 +364,60 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <ul class="cmp-findings"><li>SecondFactor costs less than Firebase Authentication in 111 of the 144 countries where both publish a price. The median difference in those countries is 58%.</li><li>The largest differences per OTP are in Burundi ($0.4500 against $0.1307), Myanmar ($0.4000 against $0.0966) and Libya ($0.3700 against $0.0850). In each pair the first price is Firebase Authentication&rsquo;s and the second is SecondFactor&rsquo;s.</li><li>Firebase Authentication costs less in 33 countries, including China ($0.0100 against $0.1955), Viet Nam ($0.1300 against $0.3135) and Namibia ($0.0200 against $0.0770). If you send high volume to one of them, <a href="/support/">tell us your current rate</a> and ask for a custom quote.</li><li>The lowest Firebase Authentication price on the list is $0.0100 (Canada) and the highest is $0.4500 (Burundi).</li></ul>
   <p class="sv-note cmp-note">Related reading: <a href="/blog/reduce-otp-verification-costs/">8 ways to reduce OTP verification costs</a>.</p>
   <p class="sv-note cmp-note">Other price lists compared with SecondFactor: <a href="/compare/twilio-sms/">Twilio</a>, <a href="/compare/plivo/">Plivo</a>, <a href="/compare/aws-sns/">AWS SNS</a>, <a href="/compare/vonage/">Vonage</a>, <a href="/compare/bird/">Bird</a>, <a href="/compare/messagecentral/">Message Central</a>.</p>
+
+  <h2 class="pi-h2" id="how-each-works">How Each One Works</h2>
+  <p class="cmp-prose">Firebase phone authentication is a sign-in method. On the web, the app calls <code>signInWithPhoneNumber</code> with a reCAPTCHA verifier. Firebase sends an SMS. The user types the code, <code>confirm</code> checks it, and Firebase Authentication signs that person in. The <a href="https://firebase.google.com/docs/auth/web/phone-auth" target="_blank" rel="noopener nofollow">JavaScript phone-auth guide</a> (updated 3 December 2026) says a successful confirm returns the Firebase user. The same guide says phone-number sign-in is weaker than other methods, because a phone number can move between people, and that you should offer it alongside a stronger method.</p>
+  <p class="cmp-prose">SecondFactor does not sign anyone in. Your server posts the phone number to <code>/Verifications</code>. SecondFactor generates the code, or sends a code you already have, and returns a verification id. Your server posts that id and the code the user typed to <code>/VerificationCheck</code>. Your app then creates the session. The channel can be SMS, WhatsApp, Viber or RCS. The web phone-auth guide linked above describes SMS only.</p>
+  <p class="cmp-prose">Firebase also lists a separate product, Phone Number Verification, with its own price page. This comparison is Phone Auth, the SMS sign-in provider, not that product.</p>
+
+  <h2 class="pi-h2" id="pricing-model">Pricing Model</h2>
+  <p class="cmp-prose">On the <a href="https://firebase.google.com/pricing" target="_blank" rel="noopener nofollow">Firebase pricing page</a>, Phone Auth for all regions is marked not applicable on the no-cost Spark plan. On the pay-as-you-go Blaze plan it is billed per SMS sent. That page links to the <a href="https://cloud.google.com/identity-platform/pricing" target="_blank" rel="noopener nofollow">Identity Platform price list</a> for the country rates. The list says the first ten SMS that you send per day are not billed. The Firebase pricing page does not list a second verification fee next to that SMS.</p>
+  <p class="cmp-prose">The Identity Platform page is also the price list for Identity Platform, the upgraded auth product. It charges monthly active users for most other sign-in methods. The published tier is $0 from 0 to 50,000 monthly active users, then $0.0055, and the page says phone and multi-factor users are charged per message sent. The Firebase pricing page does not show a monthly active user charge for Phone Auth. If the project has not been upgraded to Identity Platform, do not assume that monthly schedule applies. Check which product the project is on before you compare a bill.</p>
+  <p class="cmp-prose">SecondFactor publishes one USD rate per destination, per OTP sent. The list on this site is dated 5 November 2026. Delivery and verification are included, whichever channel delivers the code. There is no monthly fee. Credits are prepaid. New accounts get $5 of free credit. Per-channel rates are not published on this website.</p>
+  <p class="cmp-prose">In the table above, a US OTP is $0.0077 on SecondFactor and $0.0100 on Firebase. An India OTP is $0.0225 against $0.0700. A UK OTP is $0.0506 against $0.0400, so Firebase&rsquo;s list is lower there. The country table is the comparison. It does not subtract Firebase&rsquo;s ten-a-day allowance, and it does not add a monthly active user fee for either side. Volume discounts, retries, failed attempts, sender registration and monthly fees are left out for both, as the note under the table says.</p>
+
+  <h2 class="pi-h2" id="setup-effort">Setup Effort</h2>
+  <p class="cmp-prose">The JavaScript guide&rsquo;s setup is: add Firebase to the project, enable the Phone sign-in provider, set an SMS region policy, and authorize the app domain. For a new project the default region policy allows no regions, so no SMS goes out until you allow the countries you serve. Localhost is not an allowed hosted domain for phone auth. You then add a reCAPTCHA verifier, invisible or visible, and call <code>signInWithPhoneNumber</code>. FirebaseUI is the drop-in widget that guide points to if you do not want to build the screen yourself.</p>
+  <p class="cmp-prose">For development, the guide says you can add up to ten fictional phone numbers in the console. Those do not send an SMS and do not use the SMS quota. A real send does.</p>
+  <p class="cmp-prose">SecondFactor setup is an account, an API key, a Service SID, and a default OTP template. Without a template the send returns <code>no_default_template</code>. The key stays on your server. WhatsApp, Viber, RCS and some SMS routes also need sender or template approval before live traffic, which is separate from the two API calls. There is no sandbox. An accepted send is a real message and is charged. New accounts start with $5 of credit, including sends from the PIE Playground.</p>
+
+  <h2 class="pi-h2" id="platform-support">Platform and Framework Support</h2>
+  <p class="cmp-prose">Firebase publishes a phone-auth guide for the <a href="https://firebase.google.com/docs/auth/web/phone-auth" target="_blank" rel="noopener nofollow">web JavaScript SDK</a>, <a href="https://firebase.google.com/docs/auth/android/phone-auth" target="_blank" rel="noopener nofollow">Android</a>, <a href="https://firebase.google.com/docs/auth/ios/phone-auth" target="_blank" rel="noopener nofollow">Apple platforms</a>, <a href="https://firebase.google.com/docs/auth/flutter/phone-auth" target="_blank" rel="noopener nofollow">Flutter</a>, <a href="https://firebase.google.com/docs/auth/unity/phone-auth" target="_blank" rel="noopener nofollow">Unity</a> and <a href="https://firebase.google.com/docs/auth/cpp/phone-auth" target="_blank" rel="noopener nofollow">C++</a>. The client SDK sends the challenge and signs the user into Firebase. The web guide is the flow summarized above. The other guides are the platform versions of the same sign-in.</p>
+  <p class="cmp-prose">SecondFactor is an HTTP API. Any server that can POST can call it, and the API key stays there. This site&rsquo;s worked examples are <a href="/blog/nextjs-phone-verification/">Next.js phone verification in the App Router</a>, <a href="/blog/nodejs-phone-verification/">phone verification in a Node.js app</a>, and <a href="/blog/supabase-phone-auth-without-twilio/">Supabase phone auth without Twilio</a>. This site does not publish a client SDK that signs the user in.</p>
+
+  <h2 class="pi-h2" id="rate-limits">Rate Limiting and SMS-Pumping Protection</h2>
+  <p class="cmp-prose">On the web, Firebase sends the SMS only after the reCAPTCHA verifier passes, and the request has to come from an authorized domain. The phone-auth guide also tells you to set an SMS region policy, and a new project allows no regions until you change it. The Identity Platform pricing page says you can use that <a href="https://cloud.google.com/identity-platform/docs/admin/sms-regions" target="_blank" rel="noopener nofollow">allow or deny list</a> when verification rates are low, and it lists a Blocked SMS metric next to sent and verified SMS. The guide gives &ldquo;without getting throttled&rdquo; as a reason to use fictional numbers for repeated tests. It does not publish the numeric throttle on that page.</p>
+  <p class="cmp-prose">SecondFactor refuses the fourth send to the same number within five minutes (<code>burst</code>) and more than ten sends to that number in an hour (<code>rate_limited</code>). A refused send is not charged. Each API key may make 120 requests a minute. A destination blocked by a delivery rule returns <code>blocked_by_policy</code>. Those are the limits stated on the <a href="/blog/supabase-phone-auth-without-twilio/">Supabase phone auth guide</a>, which points at the <a href="https://docs.secondfactor.ai/send-otp" target="_blank" rel="noopener">send reference</a>. They do not stop a script that rotates numbers. A public form still needs a bot check of your own. <a href="/blog/sms-pumping-fraud/">What SMS pumping is, and seven ways to prevent it</a>, is the longer treatment.</p>
+
+  <h2 class="pi-h2" id="when-firebase-fits">When Firebase Is the Better Choice</h2>
+  <ul class="cmp-findings">
+    <li>The SMS check has to create the same Firebase user as email, social or anonymous sign-in, so security rules and the rest of the project see one user. SecondFactor returns a verification result. It does not create that user.</li>
+    <li>You want the client SDKs or FirebaseUI, and you do not want to hold an API key on a server you operate.</li>
+    <li>Volume stays inside the ten SMS per day that the Identity Platform list does not bill, or you are still on the console&rsquo;s fictional numbers (up to ten), which do not send an SMS.</li>
+    <li>The destination is one of the 33 countries where Firebase&rsquo;s published SMS price is lower. The largest gaps on this page are China ($0.0100 against $0.1955), Viet Nam ($0.1300 against $0.3135) and Namibia ($0.0200 against $0.0770). In each pair the first price is Firebase&rsquo;s. Read the row before you move a market.</li>
+  </ul>
+  <p class="cmp-prose">SecondFactor fits the other shape of app: you already issue the session, or Supabase does, and you need the code delivered. The price is one request across SMS, WhatsApp, Viber and RCS, with fallback inside that request. The table shows SecondFactor&rsquo;s list lower in 111 of 144 countries. The median difference in those countries is 58%. That is the figure already calculated for this table, not a separate study.</p>
+
+  <h2 class="pi-h2" id="migration">Moving Off Firebase Phone Auth</h2>
+  <ol class="cmp-steps">
+    <li>Stop calling <code>signInWithPhoneNumber</code> for the flow you are moving. Firebase will no longer send that SMS or create the phone-auth session.</li>
+    <li>From your server, send and check with SecondFactor. <a href="/blog/nextjs-phone-verification/">Next.js phone verification in the App Router</a> is the worked example. Only a successful check should start the session your app already uses.</li>
+    <li>If the app is Supabase, do not check a code Supabase created with VerificationCheck. Use <a href="/blog/supabase-phone-auth-without-twilio/">Supabase phone auth without Twilio</a> and <code>verifyOtp</code>.</li>
+    <li>If other Firebase products still need an ID token, the <a href="https://firebase.google.com/docs/auth/admin/create-custom-tokens" target="_blank" rel="noopener nofollow">custom token guide</a> is the documented way for your server to mint one after you have decided the phone is verified. That replaces phone auth. It does not call it.</li>
+    <li>People who already signed in with a phone number stay Firebase users. A SecondFactor check does not look them up. Map the number in your own user store, or keep Firebase phone auth for those accounts until you have moved them.</li>
+    <li>Firebase&rsquo;s fictional numbers do not work here. An accepted SecondFactor send is a real message and is charged. New accounts start with $5 of credit. SecondFactor does not copy Firebase&rsquo;s SMS region policy. Use the per-number limits above, and keep your own bot check on a public form.</li>
+  </ol>
+
+  <h2 class="pi-h2" id="faq">Firebase Phone Auth Questions</h2>
+  <div class="tool-faq cmp-faq">
+    <details><summary>What is a Firebase phone authentication alternative?<span>+</span></summary><p>SecondFactor is an OTP API. Your server asks it to send a code, then checks the code the user typed. It does not create a Firebase user. Firebase phone authentication sends an SMS and, when the code is right, signs the user into Firebase Authentication. Use SecondFactor when you already have a session. Stay with Firebase when that SMS check has to produce a Firebase user.</p></details>
+    <details><summary>Is Firebase phone authentication free?<span>+</span></summary><p>Not for ongoing traffic. On the Firebase pricing page, Phone Auth is not applicable on the no-cost Spark plan. On the Blaze plan it is billed per SMS sent. The Identity Platform rate table that page links to says the first ten SMS that you send per day are not billed. The country table on this page does not subtract that allowance.</p></details>
+    <details><summary>Why does Firebase phone auth cost a different amount in each country?<span>+</span></summary><p>The Identity Platform price list charges per SMS, and the amount depends on the destination. On the list read for this page (30 November 2026), the United States is $0.01 per SMS and India is $0.07. SecondFactor also publishes a different USD rate per country, per OTP sent, dated 5 November 2026. The table above is the two lists side by side.</p></details>
+    <details><summary>Can I keep Firebase and only swap the SMS provider?<span>+</span></summary><p>The JavaScript phone-auth guide sends the SMS from Firebase, then signs the user in with confirm. It does not document a hook that hands that SMS to another provider. To use SecondFactor you stop calling signInWithPhoneNumber for that flow. If the rest of the app still needs a Firebase ID token, Firebase documents custom tokens: your server mints one after you have decided the phone is verified, and that path is separate from phone authentication.</p></details>
+    <details><summary>How do Firebase and SecondFactor limit SMS pumping?<span>+</span></summary><p>On the web, Firebase sends the SMS only after its reCAPTCHA verifier passes, and only from an authorized domain. You also set an SMS region policy. New projects allow no regions until you change that. The Identity Platform pricing page says that allow or deny list is how you respond when verification rates are low, and it lists a Blocked SMS metric. SecondFactor refuses the fourth send to the same number within five minutes and more than ten sends to that number in an hour, and a refused send is not charged. Each API key may make 120 requests a minute. Those per-number caps do not stop a script that rotates numbers, so a public form still needs a bot check of your own.</p></details>
+    <details><summary>When is Firebase phone auth the better choice?<span>+</span></summary><p>Stay when the SMS check has to create the same Firebase user as your other sign-in methods, when you want the client SDKs and the console&rsquo;s fictional test numbers, or when your volume stays inside the ten unbilled SMS per day. Also stay for a country where Firebase&rsquo;s published SMS price is lower. This page&rsquo;s table shows that in 33 of 144 countries, including China, Viet Nam and Namibia.</p></details>
+    <details><summary>How do I add phone verification in Next.js without Firebase?<span>+</span></summary><p>Keep the API key on the server, send with the Verifications endpoint, and check with VerificationCheck. Only a successful check should start your own session. The <a href="/blog/nextjs-phone-verification/">Next.js phone verification guide</a> is that flow in the App Router. A Supabase project that already creates the OTP should use the <a href="/blog/supabase-phone-auth-without-twilio/">Send SMS hook</a>, not VerificationCheck.</p></details>
+  </div>
 
   <div class="tool-cta"><div><h2>Ready to switch?</h2><p>Start with $5 of free credit, or talk to us about volume pricing for your markets.</p></div><a class="tool-button" href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener">Get started <span aria-hidden="true">&rarr;</span></a></div>
 </div>

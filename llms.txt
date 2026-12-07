@@ -57,7 +57,7 @@ Key facts:
 
 - [Blog](https://secondfactor.ai/blog/)
 - [Best OTP service providers for apps and websites](https://secondfactor.ai/blog/best-otp-service-providers/)
-- [Best Twilio Verify alternatives](https://secondfactor.ai/blog/twilio-verify-alternatives/)
+- [Best Twilio Verify alternatives (list)](https://secondfactor.ai/blog/twilio-verify-alternatives/)
 - [Best Vonage Verify alternatives](https://secondfactor.ai/blog/vonage-verify-alternatives/)
 - [Best Sinch Verification alternatives](https://secondfactor.ai/blog/sinch-verification-alternatives/)
 - [Best SMS OTP service providers](https://secondfactor.ai/blog/best-sms-otp-providers/)

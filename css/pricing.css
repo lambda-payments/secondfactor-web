@@ -167,6 +167,11 @@ html body main > section.pr-compare:not(#sf){padding-top:clamp(56px,6vw,88px)!im
 .cmp-findings{margin:0 0 18px;padding:0 0 0 20px;max-width:78ch;font:300 15px/1.7 Sora,system-ui,sans-serif;color:var(--pr-ink)}
 .cmp-findings li{margin-bottom:10px}
 .cmp-findings a{color:#2461c9}
+.cmp-prose{max-width:78ch;font:300 15.5px/1.75 Sora,system-ui,sans-serif;color:var(--pr-ink);margin:0 0 14px}
+.cmp-prose a,.cmp-steps a{color:#2461c9}
+.cmp-steps{margin:0 0 18px;padding:0 0 0 20px;max-width:78ch;font:300 15.5px/1.75 Sora,system-ui,sans-serif;color:var(--pr-ink)}
+.cmp-steps li{margin:0 0 10px}
+.tools-page .cmp-faq.tool-faq{max-width:78ch;margin:0 0 8px}
 .pi-method b{font-weight:500;color:#1f2450}
 .pi-method a,.cmp-note a{color:#2461c9}
 .cmp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
