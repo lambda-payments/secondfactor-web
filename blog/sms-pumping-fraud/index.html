@@ -287,6 +287,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p>Allowing users to request unlimited verification codes can increase your exposure to fraudulent traffic and unnecessary messaging costs.</p>
       <p>Set <a href="/blog/otp-best-practices/">limits on how frequently users can request OTPs</a> and introduce a waiting period before they can request another code.</p>
       <p>Ensure these restrictions apply consistently across all verification flows in your application, including account registration, login, password resets, and phone number changes.</p>
+      <p>In a Next.js app those limits belong on the server, next to the API key. The <a href="/blog/nextjs-phone-verification/">Next.js phone authentication tutorial</a> puts a cooldown in the Route Handler that sends the code.</p>
       <h3 id="protect-your-verification-forms-from-automated-abuse">5. Protect Your Verification Forms From Automated Abuse</h3>
       <p>If your application allows users to request verification codes through publicly accessible forms, consider implementing bot protection services such as <a href="https://developers.google.com/recaptcha" target="_blank" rel="noopener">Google reCAPTCHA</a> or <a href="https://developers.cloudflare.com/turnstile/" target="_blank" rel="noopener">Cloudflare Turnstile</a>.</p>
       <p>These services can help reduce automated verification requests before your application incurs messaging charges.</p>

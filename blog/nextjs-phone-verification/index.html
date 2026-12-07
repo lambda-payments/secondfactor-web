@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5KHCJLB6');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next.js Phone Authentication in the App Router</title>
+<meta name="description" content="Add Next.js phone authentication in the App Router. Send and check an OTP on the server, keep the API key private, and mark the phone verified.">
+<link rel="canonical" href="https://secondfactor.ai/blog/nextjs-phone-verification/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#3078e8">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SecondFactor.ai">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://secondfactor.ai/blog/nextjs-phone-verification/">
+<meta property="og:title" content="Next.js Phone Authentication in the App Router">
+<meta property="og:description" content="Add Next.js phone authentication in the App Router. Send and check an OTP on the server, keep the API key private, and mark the phone verified.">
+<meta property="og:image" content="https://secondfactor.ai/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SecondFactor.ai — OTP delivery and verification API across SMS, WhatsApp, Viber and RCS">
+<meta property="article:published_time" content="2026-12-07T09:00:00+00:00">
+<meta property="article:modified_time" content="2026-12-07T09:00:00+00:00">
+<meta property="article:section" content="Tutorial">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Next.js Phone Authentication in the App Router">
+<meta name="twitter:description" content="Add Next.js phone authentication in the App Router. Send and check an OTP on the server, keep the API key private, and mark the phone verified.">
+<meta name="twitter:image" content="https://secondfactor.ai/assets/og-default.png">
+<link rel="apple-touch-icon" href="/assets/logo/secondfactor-icon.png">
+<link rel="icon" type="image/png" href="/assets/logo/secondfactor-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+<link rel="stylesheet" href="/css/motion.css">
+<link rel="stylesheet" href="/css/article.css">
+<link rel="stylesheet" href="/css/chrome.css">
+<link rel="stylesheet" href="/css/surface.css">
+<link rel="stylesheet" href="/css/dark.css">
+<script src="/js/theme.js"></script>
+<script src="/js/analytics.js" defer></script>
+<script src="/js/offer.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://secondfactor.ai/blog/nextjs-phone-verification/#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://secondfactor.ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://secondfactor.ai/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Next.js Phone Authentication in the App Router",
+     "item": "https://secondfactor.ai/blog/nextjs-phone-verification/"
+    }
+   ]
+  },
+  {
+   "@type": "TechArticle",
+   "@id": "https://secondfactor.ai/blog/nextjs-phone-verification/#article",
+   "mainEntityOfPage": {
+    "@id": "https://secondfactor.ai/blog/nextjs-phone-verification/#webpage"
+   },
+   "headline": "Next.js Phone Authentication in the App Router",
+   "description": "Add Next.js phone authentication in the App Router. Send and check an OTP on the server, keep the API key private, and mark the phone verified.",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://secondfactor.ai/assets/og-default.png",
+    "width": 1200,
+    "height": 630
+   },
+   "datePublished": "2026-12-07T09:00:00+00:00",
+   "dateModified": "2026-12-07T09:00:00+00:00",
+   "author": {
+    "@type": "Person",
+    "name": "Naman Nepal",
+    "url": "https://secondfactor.ai/author/naman-nepal/",
+    "image": "https://secondfactor.ai/assets/authors/naman-nepal.webp",
+    "jobTitle": "Fractional Director of Growth",
+    "sameAs": [
+     "https://namannepal.com/",
+     "https://www.linkedin.com/in/namannepal/",
+     "https://x.com/growthpolice"
+    ]
+   },
+   "publisher": {
+    "@id": "https://secondfactor.ai/#organization"
+   },
+   "articleSection": "Tutorial",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "HowTo",
+   "@id": "https://secondfactor.ai/blog/nextjs-phone-verification/#howto",
+   "name": "Add Next.js phone authentication in the App Router",
+   "description": "Send and check a one-time code from Next.js Route Handlers, keep the API key on the server, and mark the phone verified in your own session.",
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "Keep the API key on the server",
+     "text": "Put SF_API_KEY and SERVICE_SID in .env.local with no NEXT_PUBLIC_ prefix, and read them only from a Route Handler or Server Action.",
+     "url": "https://secondfactor.ai/blog/nextjs-phone-verification/#keep-the-api-key-on-the-server"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "Send a code from a Route Handler",
+     "text": "POST the phone number to /v2/Services/{ServiceSid}/Verifications with an X-API-Key header, then store the returned sid in an httpOnly cookie.",
+     "url": "https://secondfactor.ai/blog/nextjs-phone-verification/#send-a-code-from-a-route-handler"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "Verify the code",
+     "text": "POST the cookie's sid and the code the user typed to /v2/Services/{ServiceSid}/VerificationCheck, and treat only HTTP 200 as success.",
+     "url": "https://secondfactor.ai/blog/nextjs-phone-verification/#verify-the-code"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "name": "Add a client form",
+     "text": "A Client Component collects the phone number and the code and calls your two Route Handlers. It never sees the API key.",
+     "url": "https://secondfactor.ai/blog/nextjs-phone-verification/#add-a-client-form"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 5,
+     "name": "Mark the phone verified in your session",
+     "text": "On HTTP 200, save the to field from the response on your user or session. Do not start a session from any other status.",
+     "url": "https://secondfactor.ai/blog/nextjs-phone-verification/#mark-the-phone-verified"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://secondfactor.ai/blog/nextjs-phone-verification/#faqpage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can the browser call the SecondFactor API directly?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The API key in the X-API-Key header bills your account, and SecondFactor's docs say not to put that key in a browser bundle. Next.js keeps environment variables off the client unless the name starts with NEXT_PUBLIC_, so the send and check calls belong in a Route Handler or a Server Action."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which response means the code was correct?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only HTTP 200, with status VERIFIED. HTTP 422 means the code was wrong, and attempts_remaining says how many checks are left. HTTP 409 means the code can no longer be used, including when status is already VERIFIED. Do not log the user in on a 409."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do resends work?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "There is no resend endpoint. Calling send again creates a new verification, with a new sid and a new code, and HTTP 201 is charged again. The previous code stays valid until it expires, so check the sid from the latest send. SecondFactor refuses the fourth send to the same number within five minutes with error code burst, and more than ten sends to that number in an hour with rate_limited."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does this replace the session or auth library I already use?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. SecondFactor proves the phone number. Your app still creates the session. On HTTP 200, save the to field from the response on your user, then start the session your app already issues. The Node.js guide on this site is the same API from a standalone Express server. This guide is the App Router version."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I have to use Route Handlers?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. A Server Action, an async function marked with the use server directive, can make the same two requests and set the same httpOnly cookies. Route Handlers are easy to call with fetch or curl. Server Actions fit a React form's action prop. Either way the API key stays on the server. A Server Action can also be posted to directly, so the validation has to live inside the function."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://secondfactor.ai/blog/nextjs-phone-verification/#webpage",
+   "url": "https://secondfactor.ai/blog/nextjs-phone-verification/",
+   "name": "Next.js Phone Authentication in the App Router",
+   "description": "Add Next.js phone authentication in the App Router. Send and check an OTP on the server, keep the API key private, and mark the phone verified.",
+   "isPartOf": {
+    "@id": "https://secondfactor.ai/#website"
+   },
+   "breadcrumb": {
+    "@id": "https://secondfactor.ai/blog/nextjs-phone-verification/#breadcrumb"
+   },
+   "inLanguage": "en",
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://secondfactor.ai/assets/og-default.png",
+    "width": 1200,
+    "height": 630
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5KHCJLB6"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div style="min-height:100vh;display:flex;flex-direction:column">
+
+<header class="band">
+  <div class="hd">
+    <a href="/" class="brand"><img class="brand-logo" src="/assets/logo/secondFactor-full.png" alt="SecondFactor" width="2924" height="772"></a>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="navlinks" aria-label="Main">
+      <a href="/" class="nav-a">Home</a>
+      <span class="chdd">
+        <a href="/channels/" class="nav-a chdd-a">Channels<span class="caret">&#9662;</span></a>
+        <span class="chmenu">
+          <a href="/channels/sms/" class="chitem">SMS</a>
+          <a href="/channels/whatsapp/" class="chitem">WhatsApp</a>
+          <a href="/channels/viber/" class="chitem">Viber</a>
+          <a href="/channels/rcs/" class="chitem">RCS</a>
+        </span>
+      </span>
+      <span class="chdd">
+        <a href="/features/" class="nav-a chdd-a">Features<span class="caret">&#9662;</span></a>
+        <span class="chmenu">
+          <a href="/features/otp-routing-fallback/" class="chitem">OTP Routing and Fallback</a>
+          <a href="/features/otp-delivery-logs/" class="chitem">Delivery Logs and Costs</a>
+          <a href="/features/otp-template-management/" class="chitem">Template Management</a>
+          <a href="/features/pie-playground/" class="chitem">PIE Playground</a>
+        </span>
+      </span>
+      <a href="/pricing/" class="nav-a">Pricing</a>
+      <a href="https://docs.secondfactor.ai" target="_blank" rel="noopener" class="nav-a">Docs</a>
+      <a href="/support/" class="nav-a">Support</a>
+      <a href="/blog/" class="nav-a on">Blog</a>
+    </nav>
+    <a href="https://app.secondfactor.ai/login" target="_blank" rel="noopener" class="nav-a signin">Sign in</a>
+    <a href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener" class="hdcta">Get started</a>
+  </div>
+</header>
+<main style="flex:1">
+<div class="post-wrap">
+
+  <header class="post-head">
+    <div class="post-head-copy">
+      <nav aria-label="Breadcrumb">
+        <ol class="post-crumbs">
+          <li><a href="/">Home</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><span aria-current="page">Next.js Phone Authentication in the App Router</span></li>
+        </ol>
+      </nav>
+      <h1>Next.js Phone Authentication in the App Router</h1>
+      <div class="post-meta">
+        <span class="post-avatar" aria-hidden="true"><img src="/assets/authors/naman-nepal.webp" alt="" width="36" height="36" loading="lazy" decoding="async"></span>
+        <span>By <a href="/author/naman-nepal/" rel="author"><b>Naman Nepal</b></a></span>
+        <span class="dotsep" aria-hidden="true"></span>
+        <span>Last updated <time datetime="2026-12-07">7 December 2026</time></span>
+      </div>
+    </div>
+    <figure class="post-hero">
+      <img src="/assets/blog/nextjs-phone-verification/featured.webp" srcset="/assets/blog/nextjs-phone-verification/featured-800.webp 800w, /assets/blog/nextjs-phone-verification/featured.webp 1600w" sizes="(max-width:960px) 100vw, 50vw" alt="Illustration of a browser window sending a verification code to a phone" width="1600" height="900" fetchpriority="high" decoding="async">
+    </figure>
+  </header>
+
+  <div class="post-grid">
+
+    <aside class="post-side">
+      <nav class="post-toc-box" aria-label="On this page">
+        <p class="post-side-lbl">On this page</p>
+        <div class="post-toc">
+          <a href="#keep-the-api-key-on-the-server">Keep the API key on the server</a>
+          <a href="#send-a-code-from-a-route-handler">Send a code from a Route Handler</a>
+          <a href="#verify-the-code">Verify the code</a>
+          <a href="#add-a-client-form">Add a client form</a>
+          <a href="#use-a-server-action-instead">Use a Server Action instead</a>
+          <a href="#errors-resends-and-rate-limits">Errors, resends and rate limits</a>
+          <a href="#mark-the-phone-verified">Mark the phone verified</a>
+          <a href="#cursor-prompt">A Cursor prompt</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </nav>
+      <div class="post-sidecta">
+        <p class="post-side-lbl">Try SecondFactor</p>
+        <p>Send and verify OTPs across SMS, WhatsApp, Viber and RCS through one API.</p>
+        <a href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener">Start with $5 of free credit &rarr;</a>
+      </div>
+    </aside>
+
+    <article class="post-body">
+
+      <div class="post-tldr">
+        <p class="post-tldr-t">Key takeaways</p>
+        <ul>
+          <li>The API key stays in server-only environment variables. A Client Component never sees it.</li>
+          <li>Two calls do the work: send a code, then check it. Only HTTP 200 means the code was right.</li>
+          <li>Store the verification sid in an httpOnly cookie. On that 200, save <code>to</code> on your own user.</li>
+          <li>There is no resend endpoint. Each accepted send is charged, and the fourth send to a number within five minutes is refused.</li>
+        </ul>
+      </div>
+
+      <p>Phone verification in Next.js (App Router) is two server calls and a small form. A Route Handler asks SecondFactor to send the code, then a second handler checks what the user typed. Next.js phone authentication fails when the API key, or that check, is compiled into a Client Component.</p>
+      <p>This guide is for an app you are building in Cursor, v0 or Bolt. <a href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener">Sign up</a>, create an API key, and copy the Service SID from Settings. Set a default OTP template first, or the send returns <code>no_default_template</code>. A standalone Express server should follow <a href="/blog/nodejs-phone-verification/">phone verification in a Node.js app</a> instead. If you were going to use <a href="https://firebase.google.com/docs/auth/web/phone-auth" target="_blank" rel="noopener">Firebase phone sign-in</a>, compare <a href="/compare/firebase/">Firebase phone authentication prices by country</a>.</p>
+
+      <h2 id="keep-the-api-key-on-the-server">Keep the API key on the server</h2>
+      <p>Put SF_API_KEY and SERVICE_SID in .env.local with no NEXT_PUBLIC_ prefix, and read them only from a Route Handler or Server Action.</p>
+      <p>Every request sends the key in the <code>X-API-Key</code> header. The <a href="https://docs.secondfactor.ai/authentication" target="_blank" rel="noopener">authentication docs</a> say not to put that key in a browser bundle. Next.js copies a variable into the client only when the name starts with <code>NEXT_PUBLIC_</code>. The <a href="https://nextjs.org/docs/app/guides/environment-variables" target="_blank" rel="noopener">environment variable guide</a> covers load order. The default <code>create-next-app</code> template gitignores <code>.env</code> files.</p>
+
+      <figure class="post-code" data-lang="env">
+        <figcaption><span class="post-code-n">.env.local</span><button type="button" class="post-code-copy" aria-label="Copy code">Copy</button></figcaption>
+        <pre><code>SF_API_KEY=your_api_key
+SERVICE_SID=your_service_sid</code></pre>
+      </figure>
+
+      <p>The Service SID starts with <code>VA</code> and is on the Settings page. The full API key is shown once, on the API keys page. Reject any edit that renames the key to <code>NEXT_PUBLIC_SF_API_KEY</code>.</p>
+
+      <h2 id="send-a-code-from-a-route-handler">Send a code from a Route Handler</h2>
+      <p>POST the phone number to /v2/Services/{ServiceSid}/Verifications with an X-API-Key header, then store the returned sid in an httpOnly cookie.</p>
+      <p>Create <code>app/api/otp/send/route.js</code>. A <code>route.js</code> file cannot share a folder with <code>page.js</code>, so the handler lives under <code>app/api/</code>. <a href="https://nextjs.org/docs/app/getting-started/route-handlers" target="_blank" rel="noopener">POST handlers are not cached</a>. The handler requires E.164, such as <code>+14155552671</code>, and refuses another send to that number for 30 seconds. That pause is the cooldown from <a href="/blog/otp-best-practices/">OTP resend limits and cooldowns</a>, not an API setting.</p>
+
+      <figure class="post-code" data-lang="js">
+        <figcaption><span class="post-code-n">app/api/otp/send/route.js</span><button type="button" class="post-code-copy" aria-label="Copy code">Copy</button></figcaption>
+        <pre><code>import { cookies } from 'next/headers'
+
+const recentSends = new Map()
+
+export async function POST(request) {
+  let body
+  try {
+    body = await request.json()
+  } catch (error) {
+    return Response.json({ error: 'Expected a JSON body.' }, { status: 400 })
+  }
+
+  const phoneNumber = body.phoneNumber
+  if (typeof phoneNumber !== 'string' ||
+      !/^\+[1-9]\d{1,14}$/.test(phoneNumber)) {
+    return Response.json(
+      { error: 'Enter a phone number in E.164 format.' },
+      { status: 400 }
+    )
+  }
+
+  const lastSentAt = recentSends.get(phoneNumber) || 0
+  if (Date.now() - lastSentAt &lt; 30_000) {
+    return Response.json(
+      { error: 'Wait a few seconds before requesting another code.' },
+      { status: 429 }
+    )
+  }
+
+  if (!process.env.SERVICE_SID || !process.env.SF_API_KEY) {
+    return Response.json(
+      { error: 'Verification is not configured.' },
+      { status: 500 }
+    )
+  }
+
+  try {
+    const response = await fetch(
+      `https://api.secondfactor.ai/v2/Services/${process.env.SERVICE_SID}/Verifications`,
+      {
+        method: 'POST',
+        headers: {
+          'X-API-Key': process.env.SF_API_KEY,
+          'Idempotency-Key': crypto.randomUUID(),
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ To: phoneNumber })
+      }
+    )
+    const data = await response.json()
+
+    if (response.status !== 201 || !data.sid) {
+      console.error('secondfactor send', response.status, data.code)
+      const status = response.status === 429 ? 429 : 502
+      return Response.json(
+        { error: 'Could not send a verification code.' },
+        { status }
+      )
+    }
+
+    recentSends.set(phoneNumber, Date.now())
+    const cookieStore = await cookies()
+    const expiresMs = Date.parse(data.expires_at)
+    const maxAge = Number.isFinite(expiresMs)
+      ? Math.max(60, Math.floor((expiresMs - Date.now()) / 1000))
+      : 600
+
+    cookieStore.set('sf_verification_sid', data.sid, {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production',
+      path: '/',
+      maxAge
+    })
+
+    return Response.json({ message: 'Verification code requested.' })
+  } catch (error) {
+    return Response.json(
+      { error: 'Verification service unavailable.' },
+      { status: 502 }
+    )
+  }
+}</code></pre>
+      </figure>
+
+      <p><code>cookies()</code> is async. Await it, and set <code>httpOnly</code>, <code>sameSite</code> and <code>secure</code> as in the <a href="https://nextjs.org/docs/app/api-reference/functions/cookies" target="_blank" rel="noopener">cookies reference</a>. Do not return the verification object. <code>price</code> and <code>channel</code> belong in server logs.</p>
+      <p>HTTP 201 means accepted, not delivered. You get <code>sid</code> (<code>VE</code>…), <code>to</code> (normalized E.164), <code>status</code> <code>PENDING</code>, <code>attempts_remaining</code> and <code>expires_at</code>. Omit <code>Code</code> and the API generates six digits. There is no channel argument. The cheapest enabled channel is used, switching if delivery is not confirmed within eight seconds. <code>channel</code> can be <code>sms</code>, <code>whatsapp</code>, <code>viber</code>, <code>rcs</code> or <code>sna</code>. A 201 is charged. See <a href="/pricing/">pricing per OTP sent</a>. A refused send is not.</p>
+      <p><code>Idempotency-Key</code> is a new random string for each code you mean to send. Reuse it only to retry a timeout. Never use the phone number as the key, or later sends return the first verification. The <code>Map</code> is one process, so store the timestamp in your database before you run more than one instance. The <a href="https://docs.secondfactor.ai/sdk-node" target="_blank" rel="noopener"><code>secondfactor</code> package</a> can make these calls from this handler, and it must stay on the server.</p>
+
+      <h2 id="verify-the-code">Verify the code</h2>
+      <p>POST the cookie's sid and the code the user typed to /v2/Services/{ServiceSid}/VerificationCheck, and treat only HTTP 200 as success.</p>
+      <p>Add <code>app/api/otp/check/route.js</code>. Read the sid from the cookie, not from the JSON body. Sids are not secret. The number that was proved is <code>to</code> on HTTP 200. Strip spaces and dashes before you send <code>Code</code>. The API compares it exactly. Six digits matches the code generated when you do not pass your own.</p>
+
+      <figure class="post-code" data-lang="js">
+        <figcaption><span class="post-code-n">app/api/otp/check/route.js</span><button type="button" class="post-code-copy" aria-label="Copy code">Copy</button></figcaption>
+        <pre><code>import { cookies } from 'next/headers'
+
+export async function POST(request) {
+  let body
+  try {
+    body = await request.json()
+  } catch (error) {
+    return Response.json({ error: 'Expected a JSON body.' }, { status: 400 })
+  }
+
+  const cookieStore = await cookies()
+  const verificationSid = cookieStore.get('sf_verification_sid')?.value
+  if (!verificationSid) {
+    return Response.json(
+      { error: 'Request a new code first.' },
+      { status: 400 }
+    )
+  }
+
+  const normalized = typeof body.code === 'string'
+    ? body.code.replace(/\D/g, '')
+    : ''
+  if (!/^\d{6}$/.test(normalized)) {
+    return Response.json(
+      { error: 'Enter the six-digit code.' },
+      { status: 400 }
+    )
+  }
+
+  try {
+    const response = await fetch(
+      `https://api.secondfactor.ai/v2/Services/${process.env.SERVICE_SID}/VerificationCheck`,
+      {
+        method: 'POST',
+        headers: {
+          'X-API-Key': process.env.SF_API_KEY,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          VerificationSid: verificationSid,
+          Code: normalized
+        })
+      }
+    )
+    const data = await response.json()
+
+    if (response.status === 200 &amp;&amp; data.status === 'VERIFIED') {
+      cookieStore.set('sf_verified_phone', data.to, {
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: process.env.NODE_ENV === 'production',
+        path: '/',
+        maxAge: 60 * 60 * 24 * 7
+      })
+      cookieStore.delete('sf_verification_sid')
+      return Response.json({ verified: true })
+    }
+
+    if (response.status === 422 &amp;&amp; data.status === 'PENDING') {
+      return Response.json(
+        {
+          error: 'That code is incorrect.',
+          attemptsRemaining: data.attempts_remaining
+        },
+        { status: 422 }
+      )
+    }
+
+    if (response.status === 409) {
+      cookieStore.delete('sf_verification_sid')
+      return Response.json(
+        { error: 'This code can no longer be used. Request a new one.' },
+        { status: 409 }
+      )
+    }
+
+    console.error('secondfactor check', response.status, data.code)
+    return Response.json(
+      { error: 'Could not verify that code.' },
+      { status: 502 }
+    )
+  } catch (error) {
+    return Response.json(
+      { error: 'Verification service unavailable.' },
+      { status: 502 }
+    )
+  }
+}</code></pre>
+      </figure>
+
+      <p>Checking a code is free. Branch on the HTTP status. A body with a <code>code</code> field is an error. Log <code>code</code>, and do not show <code>message</code> to the user. Its wording can change.</p>
+      <div class="post-table">
+        <table>
+          <thead><tr><th>HTTP</th><th><code>status</code></th><th>What to do</th></tr></thead>
+          <tbody>
+            <tr><td>200</td><td><code>VERIFIED</code></td><td>The code is correct. Save <code>to</code>. This is the only success.</td></tr>
+            <tr><td>422</td><td><code>PENDING</code></td><td>Wrong code, tries left. Show <code>attempts_remaining</code>.</td></tr>
+            <tr><td>409</td><td><code>LOCKED</code> or <code>EXPIRED</code></td><td>Send a new code.</td></tr>
+            <tr><td>409</td><td><code>VERIFIED</code></td><td>Already verified. Do not log the user in on this response.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A code accepts five checks. Each HTTP 200 or 422 uses one. A 409 uses none. <code>LOCKED</code>, or HTTP 404 <code>not_found</code>, means clear the cookie and send again. The seven-day <code>maxAge</code> is this sample's choice, not an API limit. The code stops at <code>expires_at</code>. <code>sf_verified_phone</code> is not a signed login.</p>
+
+      <h2 id="add-a-client-form">Add a client form</h2>
+      <p>A Client Component collects the phone number and the code and calls your two Route Handlers. It never sees the API key.</p>
+      <p>Put the form in <code>app/verify/phone-form.js</code> and render it from <code>app/verify/page.js</code>. Same-origin <code>fetch</code> sends the httpOnly cookie, so the check does not include the sid. A 201 does not mean the handset already has the message.</p>
+
+      <figure class="post-code" data-lang="js">
+        <figcaption><span class="post-code-n">app/verify/phone-form.js</span><button type="button" class="post-code-copy" aria-label="Copy code">Copy</button></figcaption>
+        <pre><code>'use client'
+
+import { useState } from 'react'
+
+export function PhoneForm() {
+  const [phoneNumber, setPhoneNumber] = useState('')
+  const [code, setCode] = useState('')
+  const [message, setMessage] = useState('')
+  const [sent, setSent] = useState(false)
+  const [busy, setBusy] = useState(false)
+
+  async function onSend(event) {
+    event.preventDefault()
+    setBusy(true)
+    setMessage('')
+    const response = await fetch('/api/otp/send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ phoneNumber })
+    })
+    const data = await response.json()
+    setBusy(false)
+    if (!response.ok) {
+      setMessage(data.error || 'Could not send a code.')
+      return
+    }
+    setSent(true)
+    setMessage('Code requested. It can take a few seconds to arrive.')
+  }
+
+  async function onCheck(event) {
+    event.preventDefault()
+    setBusy(true)
+    setMessage('')
+    const response = await fetch('/api/otp/check', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code })
+    })
+    const data = await response.json()
+    setBusy(false)
+    if (!response.ok) {
+      const left = data.attemptsRemaining
+      setMessage(left === undefined ? data.error : `${data.error} ${left} left.`)
+      return
+    }
+    setMessage('Phone number verified.')
+  }
+
+  if (!sent) {
+    return (
+      &lt;form onSubmit={onSend}&gt;
+        &lt;label htmlFor="phone"&gt;Mobile number&lt;/label&gt;
+        &lt;input id="phone" value={phoneNumber} onChange={(event) =&gt; setPhoneNumber(event.target.value)} placeholder="+14155552671" autoComplete="tel" required /&gt;
+        &lt;button type="submit" disabled={busy}&gt;Send code&lt;/button&gt;
+        &lt;p role="status"&gt;{message}&lt;/p&gt;
+      &lt;/form&gt;
+    )
+  }
+
+  return (
+    &lt;form onSubmit={onCheck}&gt;
+      &lt;label htmlFor="code"&gt;Verification code&lt;/label&gt;
+      &lt;input id="code" value={code} onChange={(event) =&gt; setCode(event.target.value)} inputMode="numeric" autoComplete="one-time-code" required /&gt;
+      &lt;button type="submit" disabled={busy}&gt;Verify&lt;/button&gt;
+      &lt;p role="status"&gt;{message}&lt;/p&gt;
+    &lt;/form&gt;
+  )
+}</code></pre>
+      </figure>
+
+      <p><code>data.error</code> is a sentence you wrote, not the API <code>message</code>. <code>autoComplete="one-time-code"</code> lets the browser offer the code when the platform supports it. A send-again button calls the same send route. Tell the user to enter the newest code, because the previous one stays valid until it expires.</p>
+
+      <div class="post-cta">
+        <p class="post-cta-t">See what an OTP costs before you send one</p>
+        <p>One rate per destination country, for each OTP accepted, whichever channel delivers it.</p>
+        <div class="post-cta-btns"><a href="/pricing/" class="pill pill-p">View pricing</a><a href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener" class="pill pill-s">Start free</a></div>
+      </div>
+
+      <h2 id="use-a-server-action-instead">Use a Server Action instead</h2>
+      <p>A <a href="https://nextjs.org/docs/app/getting-started/mutating-data" target="_blank" rel="noopener">Server Action</a> is an async function with <code>'use server'</code>, defined outside any Client Component and passed to a form <code>action</code>. It receives <code>FormData</code>. The call is the same: <code>X-API-Key</code>, a new <code>Idempotency-Key</code> and <code>To</code>, then <code>await cookies()</code> to store the sid.</p>
+
+      <figure class="post-code" data-lang="js">
+        <figcaption><span class="post-code-n">app/verify/actions.js</span><button type="button" class="post-code-copy" aria-label="Copy code">Copy</button></figcaption>
+        <pre><code>'use server'
+
+import { cookies } from 'next/headers'
+
+export async function sendCode(formData) {
+  const phoneNumber = String(formData.get('phoneNumber') || '')
+  if (!/^\+[1-9]\d{1,14}$/.test(phoneNumber)) {
+    return { error: 'Enter a phone number in E.164 format.' }
+  }
+
+  const response = await fetch(
+    `https://api.secondfactor.ai/v2/Services/${process.env.SERVICE_SID}/Verifications`,
+    {
+      method: 'POST',
+      headers: {
+        'X-API-Key': process.env.SF_API_KEY,
+        'Idempotency-Key': crypto.randomUUID(),
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ To: phoneNumber })
+    }
+  )
+  const data = await response.json()
+  if (response.status !== 201 || !data.sid) {
+    return { error: 'Could not send a verification code.' }
+  }
+
+  const cookieStore = await cookies()
+  cookieStore.set('sf_verification_sid', data.sid, {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+    path: '/'
+  })
+  return { ok: true }
+}</code></pre>
+      </figure>
+
+      <p>The check action reads <code>code</code> from <code>FormData</code> and the sid from the cookie, then POSTs <code>/VerificationCheck</code> with the same status handling. Keep the cooldown inside the function. A Server Action can be posted to directly, so the button is not the boundary. Use handlers or actions for both steps, not one of each.</p>
+
+      <h2 id="errors-resends-and-rate-limits">Errors, resends and rate limits</h2>
+      <p>There is no resend endpoint. Calling send again creates a new <code>sid</code> and a new code, and HTTP 201 is charged again. The previous code stays valid until it expires, so check the latest sid. The sample overwrites the cookie.</p>
+      <p>The fourth send to a number within five minutes is refused with <code>burst</code>. More than ten sends to that number in an hour is <code>rate_limited</code> with no <code>Retry-After</code>. A key is also limited to 120 requests a minute, and that response does include <code>Retry-After</code>. Keep the 30 second cooldown in shared storage, not only in the <code>Map</code>. <a href="/blog/otp-best-practices/">OTP resend limits</a> cover the button. <a href="/blog/sms-pumping-fraud/">SMS pumping</a> is why the cap sits in front of the send: you pay whether or not the code is entered.</p>
+      <p>Other uncharged refusals: <code>unroutable</code>, <code>no_default_template</code>, <code>no_eligible_channel</code>, <code>insufficient_funds</code>, and <code>unauthorized</code> (HTTP 401) for a bad key or an IP outside the allowlist. Branch on <code>code</code>. Retry a timeout only with the same <code>Idempotency-Key</code>. Do not auto-send a new code on <code>LOCKED</code>. <code>attempts_remaining</code> on a 422 is the tries left for this code. The fields are on the <a href="https://docs.secondfactor.ai/send-otp" target="_blank" rel="noopener">send</a> and <a href="https://docs.secondfactor.ai/check-otp" target="_blank" rel="noopener">verify</a> pages.</p>
+
+      <h2 id="mark-the-phone-verified">Mark the phone verified in your session</h2>
+      <p>On HTTP 200, save the to field from the response on your user or session. Do not start a session from any other status.</p>
+      <p>SecondFactor does not issue a Next.js session. On HTTP 200, write <code>data.to</code> onto the user and create the session your app already uses. On signup, create the user with that phone first. Ignore a phone posted with the code. Replace <code>sf_verified_phone</code>: an unsigned cookie can be replayed.</p>
+      <p>HTTP 422 changes nothing. A 409 with <code>VERIFIED</code> must not create another session. If the earlier 200 already logged them in, stop. If that response was lost, send a new code. Store the pending sid on your server session if you have one, as the Express guide does with <code>req.session</code>. Do not call VerificationCheck again after success.</p>
+
+      <h2 id="cursor-prompt">A Cursor prompt for this flow</h2>
+      <p>Paste this into an existing App Router app. Read the diff before you run it: no key in a <code>'use client'</code> file, success only on HTTP 200, and the stored phone is <code>to</code>. Then try a real code, a wrong code, and a resend inside 30 seconds.</p>
+
+      <figure class="post-code">
+        <figcaption><span class="post-code-n">Prompt</span><button type="button" class="post-code-copy" aria-label="Copy code">Copy</button></figcaption>
+        <pre><code>Add phone verification to this Next.js App Router app.
+
+Keep SF_API_KEY and SERVICE_SID in server-only env vars. Do not prefix them with NEXT_PUBLIC_ and do not import them from a Client Component.
+
+Add POST app/api/otp/send/route.js. Validate the phone as E.164. POST https://api.secondfactor.ai/v2/Services/{SERVICE_SID}/Verifications with header X-API-Key, a new Idempotency-Key from crypto.randomUUID(), and JSON body { To }. On HTTP 201, store data.sid in an httpOnly cookie. Do not return the sid, the price, or the API key.
+
+Add POST app/api/otp/check/route.js. Read the sid from that cookie. POST .../VerificationCheck with VerificationSid and Code. Treat only HTTP 200 and status VERIFIED as success, and save the phone from the response field "to" on my user, then issue my existing session. HTTP 422 is a wrong code: show attempts_remaining. Any HTTP 409 means the code can no longer be used, including status VERIFIED: do not start a session on 409.
+
+Add a client form with a phone step and a code step that calls those routes. No secrets in the form. Disable the submit button while the request is in flight. Before calling send, refuse a repeat for the same number inside 30 seconds.
+
+Follow https://docs.secondfactor.ai/send-otp and https://docs.secondfactor.ai/check-otp. Do not invent endpoints or response fields.</code></pre>
+      </figure>
+
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="post-faq">
+        <details>
+          <summary>Can the browser call the SecondFactor API directly?</summary>
+          <p>No. The API key in the X-API-Key header bills your account, and SecondFactor's docs say not to put that key in a browser bundle. Next.js keeps environment variables off the client unless the name starts with NEXT_PUBLIC_, so the send and check calls belong in a Route Handler or a Server Action.</p>
+        </details>
+        <details>
+          <summary>Which response means the code was correct?</summary>
+          <p>Only HTTP 200, with status VERIFIED. HTTP 422 means the code was wrong, and attempts_remaining says how many checks are left. HTTP 409 means the code can no longer be used, including when status is already VERIFIED. Do not log the user in on a 409.</p>
+        </details>
+        <details>
+          <summary>How do resends work?</summary>
+          <p>There is no resend endpoint. Calling send again creates a new verification, with a new sid and a new code, and HTTP 201 is charged again. The previous code stays valid until it expires, so check the sid from the latest send. SecondFactor refuses the fourth send to the same number within five minutes with error code burst, and more than ten sends to that number in an hour with rate_limited.</p>
+        </details>
+        <details>
+          <summary>Does this replace the session or auth library I already use?</summary>
+          <p>No. SecondFactor proves the phone number. Your app still creates the session. On HTTP 200, save the to field from the response on your user, then start the session your app already issues. The Node.js guide on this site is the same API from a standalone Express server. This guide is the App Router version.</p>
+        </details>
+        <details>
+          <summary>Do I have to use Route Handlers?</summary>
+          <p>No. A Server Action, an async function marked with the use server directive, can make the same two requests and set the same httpOnly cookies. Route Handlers are easy to call with fetch or curl. Server Actions fit a React form's action prop. Either way the API key stays on the server. A Server Action can also be posted to directly, so the validation has to live inside the function.</p>
+        </details>
+      </div>
+
+      <div class="post-author">
+        <span class="post-avatar" aria-hidden="true"><img src="/assets/authors/naman-nepal.webp" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
+        <div>
+          <p class="post-author-n"><a href="/author/naman-nepal/" rel="author">Naman Nepal</a></p>
+          <p class="post-author-r">Fractional Director of Growth</p>
+          <p class="post-author-b">Naman has over a decade of experience in content marketing and SEO. He advises B2B and SaaS companies on search and content strategy, helping them drive organic growth and qualified pipeline.</p>
+        </div>
+      </div>
+
+    </article>
+  </div>
+
+  <aside class="post-related" aria-label="Related articles">
+    <p class="post-related-t">Keep reading</p>
+    <div class="post-cards">
+      <a class="post-card" href="/blog/nodejs-phone-verification/"><span class="post-card-media"><img src="/assets/blog/nodejs-phone-verification/featured-800.webp" srcset="/assets/blog/nodejs-phone-verification/featured-800.webp 800w, /assets/blog/nodejs-phone-verification/featured.webp 1600w" sizes="(max-width:760px) 100vw, 360px" alt="" width="800" height="450" loading="lazy" decoding="async"></span><span class="post-cat">Tutorial</span><p class="post-card-t">How to Add Phone Verification to a Node.js App</p><p class="post-card-d">The same send and check API from a standalone Express server, tested with curl.</p></a>
+      <a class="post-card" href="/blog/otp-best-practices/"><span class="post-card-media"><img src="/assets/blog/otp-best-practices/featured-800.webp" srcset="/assets/blog/otp-best-practices/featured-800.webp 800w, /assets/blog/otp-best-practices/featured.webp 1600w" sizes="(max-width:760px) 100vw, 360px" alt="" width="800" height="450" loading="lazy" decoding="async"></span><span class="post-cat">Guide</span><p class="post-card-t">9 OTP Best Practices for Code Length, Expiry &amp; Resend Limits</p><p class="post-card-d">Recommended OTP length, expiry, attempt and resend limits, message templates, and the metrics to track.</p></a>
+      <a class="post-card" href="/blog/sms-pumping-fraud/"><span class="post-card-media"><img src="/assets/blog/sms-pumping-fraud/featured-800.webp" srcset="/assets/blog/sms-pumping-fraud/featured-800.webp 800w, /assets/blog/sms-pumping-fraud/featured.webp 1600w" sizes="(max-width:760px) 100vw, 360px" alt="" width="800" height="450" loading="lazy" decoding="async"></span><span class="post-cat">Guide</span><p class="post-card-t">What Is SMS Pumping Fraud? (And 7 Ways to Prevent It)</p><p class="post-card-d">How SMS pumping works, the signs to watch for, what to do during an attack, and seven ways to prevent it.</p></a>
+    </div>
+  </aside>
+
+</div>
+</main>
+<footer class="band">
+  <div class="ft">
+    <div class="ft-brand">
+      <a href="/" class="brand" aria-label="SecondFactor home"><img class="brand-logo brand-logo-ft" src="/assets/logo/secondFactor-full.png" alt="SecondFactor" width="2924" height="772"></a>
+      <p>Send and verify OTPs across SMS, WhatsApp, Viber and RCS through one API.</p>
+      <a href="mailto:support@secondfactor.ai" class="ft-contact">support@secondfactor.ai</a>
+      <a href="https://wa.me/15799985605" class="ft-contact" target="_blank" rel="noopener" aria-label="WhatsApp +1 (579) 998-5605">WhatsApp +1 (579) 998-5605</a>
+    </div>
+    <nav class="ft-nav" aria-label="Footer">
+      <div class="ft-col">
+        <h2>Product</h2>
+        <ul>
+          <li><a href="/features/" class="nav-a">Features</a></li>
+          <li><a href="/pricing/" class="nav-a">Pricing</a></li>
+          <li><a href="/compare/" class="nav-a">Compare providers</a></li>
+          <li><a href="https://docs.secondfactor.ai" target="_blank" rel="noopener" class="nav-a">API documentation</a></li>
+          <li><a href="/features/pie-playground/" class="nav-a">PIE Playground</a></li>
+          <li><a href="/llms.txt" class="nav-a">llms.txt</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h2>Channels</h2>
+        <ul>
+          <li><a href="/channels/sms/" class="nav-a">SMS</a></li>
+          <li><a href="/channels/whatsapp/" class="nav-a">WhatsApp</a></li>
+          <li><a href="/channels/viber/" class="nav-a">Viber</a></li>
+          <li><a href="/channels/rcs/" class="nav-a">RCS</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="/tools/carrier-check/" class="nav-a">Carrier checker</a></li>
+          <li><a href="/tools/phone-type-check/" class="nav-a">Phone type checker</a></li>
+          <li><a href="/tools/phone-number-validation/" class="nav-a">Number validation</a></li>
+          <li><a href="/tools/savings-calculator/" class="nav-a">Savings calculator</a></li>
+          <li><a href="/otp-price-index/" class="nav-a">OTP price index</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about/" class="nav-a">About us</a></li>
+          <li><a href="/blog/" class="nav-a">Blog</a></li>
+          <li><a href="/customers/lambda-payments/" class="nav-a">Customer story</a></li>
+          <li><a href="/support/" class="nav-a">Contact us</a></li>
+          <li><a href="https://www.linkedin.com/company/secondfactorai/home" target="_blank" rel="noopener" class="nav-a">LinkedIn <span aria-hidden="true">&nearr;</span></a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="ftb">
+    <span>&copy; 2026 SecondFactor.ai. All rights reserved.</span>
+    <nav class="ft-legal" aria-label="Legal"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms and Conditions</a></nav>
+  </div>
+</footer>
+</div>
+<script src="/js/data.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

@@ -225,6 +225,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p>If you’re building a Node.js app that requires users to verify their phone numbers during signup, login, or account recovery, you’ll need to send a one-time password (OTP) and confirm that the user entered the correct code.</p>
       <p>A phone verification API can handle much of this work, including OTP generation, expiration, delivery, retries, and failed verification attempts, without requiring you to build and maintain the entire verification system yourself.</p>
       <p>In this tutorial, we’ll walk through how to add phone number verification to a Node.js app using Express and SecondFactor’s API.</p>
+      <p>The samples below are a standalone Express server. For the Next.js App Router, follow <a href="/blog/nextjs-phone-verification/">Next.js phone authentication</a>: the API calls are the same, and the key stays in a server-only environment variable.</p>
       <h2 id="add-phone-verification">How to Add Phone Verification to a Node.js App</h2>
       <p>We’ll use Express.js to create a Node.js backend and SecondFactor’s API to send and verify one-time passwords.</p>
       <p>You’ll need Node.js 18 or later and a SecondFactor account to get started.</p>
