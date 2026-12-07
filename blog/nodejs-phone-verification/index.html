@@ -484,6 +484,7 @@ app.listen(process.env.PORT || 3000, () =&gt; {
       <h2 id="add-phone-verification-with-secondfactor">Add Phone Verification to Your Node.js App with SecondFactor</h2>
       <p>With SecondFactor’s API, you can add phone number verification to your Node.js application without building your own OTP generation, delivery, and verification system.</p>
       <p>SecondFactor supports OTP delivery across <a href="/channels/sms/">SMS</a>, <a href="/channels/whatsapp/">WhatsApp</a>, <a href="/channels/viber/">Viber</a>, and <a href="/channels/rcs/">RCS</a>, with automatic channel selection and fallback to help improve delivery rates while keeping verification costs down.</p>
+      <p>If the app is a Supabase project, including one built in Lovable, Supabase creates the code and the session. <a href="/blog/supabase-phone-auth-without-twilio/">Supabase phone auth without Twilio</a> shows how to deliver that code from a Send SMS hook.</p>
       <p><a href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener">Sign up for SecondFactor</a> to start sending and verifying OTPs in your Node.js application, or explore our <a href="https://docs.secondfactor.ai" target="_blank" rel="noopener">API documentation</a> to learn more.</p>
 
       <div class="post-author">
