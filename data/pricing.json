@@ -1,11 +1,11 @@
 {
  "source": "https://api.secondfactor.ai/v2/Pricing",
- "fetched_at": "2026-11-05T09:54:36Z",
+ "fetched_at": "2026-12-08T11:59:24Z",
  "prices": [
   {
    "country": "AE",
    "name": "United Arab Emirates",
-   "price": "0.044050",
+   "price": "0.111950",
    "currency": "USD"
   },
   {
@@ -47,7 +47,7 @@
   {
    "country": "AU",
    "name": "Australia",
-   "price": "0.026528",
+   "price": "0.040028",
    "currency": "USD"
   },
   {
@@ -401,7 +401,7 @@
   {
    "country": "KR",
    "name": "Korea, Republic of",
-   "price": "0.012263",
+   "price": "0.039963",
    "currency": "USD"
   },
   {
@@ -647,7 +647,7 @@
   {
    "country": "QA",
    "name": "Qatar",
-   "price": "0.070640",
+   "price": "0.172540",
    "currency": "USD"
   },
   {
@@ -677,7 +677,7 @@
   {
    "country": "SA",
    "name": "Saudi Arabia",
-   "price": "0.057553",
+   "price": "0.179953",
    "currency": "USD"
   },
   {
@@ -815,7 +815,7 @@
   {
    "country": "US",
    "name": "United States",
-   "price": "0.007685",
+   "price": "0.008185",
    "currency": "USD"
   },
   {

@@ -219,7 +219,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p style="font:300 17px/1.7 Sora,system-ui,sans-serif;color:var(--mut);margin:0 0 16px">WhatsApp, Viber and RCS do not use 10DLC. They have their own sender approvals, and WhatsApp needs a WhatsApp Business Account plus an approved authentication template. SecondFactor still sends with one Verifications request, picks the lowest-cost eligible channel, and after eight seconds without delivery confirmation tries the next channel on the account. On a US number, &ldquo;eligible&rdquo; for SMS includes whatever sender registration that route requires. A channel that is enabled in the dashboard but not registered for the US will not be a useful fallback.</p>
     <h2 id="us-numbers" style="font:300 clamp(26px,3vw,36px)/1.14 Sora,system-ui,sans-serif;letter-spacing:-.025em;margin:28px 0 16px">Number format and the list price</h2>
     <p style="font:300 17px/1.7 Sora,system-ui,sans-serif;color:var(--mut);margin:0 0 16px">US numbers in the API are E.164: <code>+1</code> and the 10-digit number, area code included, with no spaces or punctuation. <code>+12015550123</code> shows the shape. The 555 numbers in examples are not live destinations. Typical OTP use is login, password reset, a payment step-up and new-account signup. None of that changes the rate.</p>
-    <p style="font:300 17px/1.7 Sora,system-ui,sans-serif;color:var(--mut);margin:0">The published SecondFactor price for an OTP sent to the United States is $0.0077, from the list dated 5 November 2026, rounded up to four decimals. That is per OTP sent, with delivery and verification included, on whichever channel actually delivers. Carrier pass-through fees, 10DLC campaign fees and toll-free verification fees are not inside that number. The comparison table below uses other providers&rsquo; published US SMS prices plus, where they charge one, their verification fee. If your negotiated rate differs, the table is a list-price comparison only.</p>
+    <p style="font:300 17px/1.7 Sora,system-ui,sans-serif;color:var(--mut);margin:0">The published SecondFactor price for an OTP sent to the United States is $0.0082, from the list dated 8 December 2026, rounded up to four decimals. That is per OTP sent, with delivery and verification included, on whichever channel actually delivers. Carrier pass-through fees, 10DLC campaign fees and toll-free verification fees are not inside that number. The comparison table below uses other providers&rsquo; published US SMS prices plus, where they charge one, their verification fee. If your negotiated rate differs, the table is a list-price comparison only.</p>
   </div>
 </section>
 
@@ -246,22 +246,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="country-content country-prices" aria-labelledby="country-prices-title" style="padding:0 40px 76px">
     <div style="max-width:1120px;margin:0 auto">
       <h2 id="country-prices-title" style="font:300 clamp(26px,3vw,36px)/1.14 Sora,system-ui,sans-serif;letter-spacing:-.025em;margin:0 0 16px;max-width:26ch">What One OTP Costs in the United States, by Provider</h2>
-      <p class="cp-lead">SecondFactor charges $0.0077 per OTP sent to the United States. At 100,000 OTPs a month that is $769, against $5,830 with Twilio Verify (87% less).</p>
+      <p class="cp-lead">SecondFactor charges $0.0082 per OTP sent to the United States. At 100,000 OTPs a month that is $819, against $5,830 with Twilio Verify (86% less).</p>
       <div class="cp-wrap"><table class="cp-table">
         <thead><tr><th scope="col">Provider</th><th scope="col" class="num">Price per OTP</th><th scope="col" class="num">100,000 OTPs a month</th><th scope="col" class="num">Against SecondFactor</th></tr></thead>
         <tbody>
-          <tr><td>Bird<small>SMS</small></td><td class="num">$0.0035</td><td class="num">$350</td><td class="num">$0.0042 less</td></tr>
-          <tr><td>Sent<small>message rate</small></td><td class="num">$0.0047</td><td class="num">$470</td><td class="num">$0.0030 less</td></tr>
-          <tr class="cp-us"><td>SecondFactor<small>per OTP sent, verification included</small></td><td class="num">$0.0077</td><td class="num">$769</td><td class="num">&mdash;</td></tr>
-          <tr><td>Plivo<small>SMS</small></td><td class="num">$0.0077</td><td class="num">$770</td><td class="num">$0.0001 more</td></tr>
-          <tr><td>Message Central<small>SMS OTP</small></td><td class="num">$0.0087</td><td class="num">$870</td><td class="num">$0.0011 more</td></tr>
-          <tr><td>Firebase Auth<small>SMS</small></td><td class="num">$0.0100</td><td class="num">$1,000</td><td class="num">$0.0024 more</td></tr>
-          <tr><td>AWS SNS<small>SMS</small></td><td class="num">$0.0120</td><td class="num">$1,191</td><td class="num">$0.0043 more</td></tr>
-          <tr><td>Twilio Verify<small>SMS + $0.05 fee</small></td><td class="num">$0.0583</td><td class="num">$5,830</td><td class="num">$0.0507 more</td></tr>
-          <tr><td>Vonage Verify<small>SMS + $0.06084 fee</small></td><td class="num">$0.0695</td><td class="num">$6,944</td><td class="num">$0.0618 more</td></tr>
+          <tr><td>Bird<small>SMS</small></td><td class="num">$0.0035</td><td class="num">$350</td><td class="num">$0.0047 less</td></tr>
+          <tr><td>Sent<small>message rate</small></td><td class="num">$0.0047</td><td class="num">$470</td><td class="num">$0.0035 less</td></tr>
+          <tr><td>Plivo<small>SMS</small></td><td class="num">$0.0077</td><td class="num">$770</td><td class="num">$0.0005 less</td></tr>
+          <tr class="cp-us"><td>SecondFactor<small>per OTP sent, verification included</small></td><td class="num">$0.0082</td><td class="num">$819</td><td class="num">&mdash;</td></tr>
+          <tr><td>Message Central<small>SMS OTP</small></td><td class="num">$0.0087</td><td class="num">$870</td><td class="num">$0.0006 more</td></tr>
+          <tr><td>Firebase Auth<small>SMS</small></td><td class="num">$0.0100</td><td class="num">$1,000</td><td class="num">$0.0019 more</td></tr>
+          <tr><td>AWS SNS<small>SMS</small></td><td class="num">$0.0120</td><td class="num">$1,191</td><td class="num">$0.0038 more</td></tr>
+          <tr><td>Twilio Verify<small>SMS + $0.05 fee</small></td><td class="num">$0.0583</td><td class="num">$5,830</td><td class="num">$0.0502 more</td></tr>
+          <tr><td>Vonage Verify<small>SMS + $0.06084 fee</small></td><td class="num">$0.0695</td><td class="num">$6,944</td><td class="num">$0.0613 more</td></tr>
         </tbody>
       </table></div>
-      <p class="cp-note">Published US-dollar list prices, cheapest first. SecondFactor&rsquo;s is from 5 November 2026; the others were read from each provider&rsquo;s public price list between 13 October 2026 and 7 December 2026. Twilio Verify and Vonage Verify are the SMS price plus their fee for each successful verification. Volume discounts, retries, sender registration and monthly fees are not included for any provider. Sending high volume to the United States? <a href="/support/">Tell us your current rate</a> and ask for a custom quote. See every country in the <a href="/otp-price-index/">OTP price index</a>.</p>
+      <p class="cp-note">Published US-dollar list prices, cheapest first. SecondFactor&rsquo;s is from 8 December 2026; the others were read from each provider&rsquo;s public price list between 13 October 2026 and 7 December 2026. Twilio Verify and Vonage Verify are the SMS price plus their fee for each successful verification. Volume discounts, retries, sender registration and monthly fees are not included for any provider. Sending high volume to the United States? <a href="/support/">Tell us your current rate</a> and ask for a custom quote. See every country in the <a href="/otp-price-index/">OTP price index</a>.</p>
     </div>
   </section>
 <!-- PRICE-COMPARISON:END -->
@@ -276,7 +276,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <details><summary><span>Do I have to register a 10DLC brand to send a US OTP?</span><i aria-hidden="true">+</i></summary><p>If the SMS route uses a 10-digit long code, US carriers expect a registered brand and campaign through <a href="https://www.campaignregistry.com/" target="_blank" rel="noopener">The Campaign Registry</a>, via a campaign service provider rather than a direct brand signup. Toll-free numbers and short codes are different programs. Ask which sender type your SecondFactor US route uses before you assume a previous provider&rsquo;s registration carries over.</p></details>
 <details><summary><span>Will the SMS show my app name as the sender?</span><i aria-hidden="true">+</i></summary><p>A US long code shows a phone number, not an alphanumeric brand name. A branded sender is a different product (for example a short code) and has to be provisioned as such.</p></details>
 <details><summary><span>How do I format a US phone number?</span><i aria-hidden="true">+</i></summary><p>E.164: <code>+1</code> plus the 10-digit number, including the area code, with no spaces. Example shape: <code>+12015550123</code>.</p></details>
-<details><summary><span>What does an OTP to a US number cost?</span><i aria-hidden="true">+</i></summary><p>$0.0077 per OTP sent on the list dated 5 November 2026. Delivery and verification are included. 10DLC, toll-free and short-code program fees are not. The table on this page compares list prices, not your negotiated contract.</p></details>
+<details><summary><span>What does an OTP to a US number cost?</span><i aria-hidden="true">+</i></summary><p>$0.0082 per OTP sent on the list dated 8 December 2026. Delivery and verification are included. 10DLC, toll-free and short-code program fees are not. The table on this page compares list prices, not your negotiated contract.</p></details>
 <details><summary><span>Does WhatsApp avoid 10DLC?</span><i aria-hidden="true">+</i></summary><p>WhatsApp does not use the 10DLC registry. It still needs your WhatsApp Business Account and an approved authentication template. If SMS is the fallback, the SMS sender still has to be registered for the US.</p></details>
 <!-- LOCAL-FAQ:END -->
     </div>
