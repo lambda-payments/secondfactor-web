@@ -17,6 +17,7 @@ Key facts:
 - [How to add phone verification to a Node.js app](https://secondfactor.ai/blog/nodejs-phone-verification/): Express walkthrough using the OTP API.
 - [Next.js phone authentication in the App Router](https://secondfactor.ai/blog/nextjs-phone-verification/): Route Handlers or a Server Action, a server-only API key, and marking the phone verified.
 - [Supabase phone auth without Twilio](https://secondfactor.ai/blog/supabase-phone-auth-without-twilio/): send a Supabase OTP from a Lovable or Supabase app using the Send SMS hook.
+- [Add phone login to a Lovable app](https://secondfactor.ai/blog/lovable-phone-authentication/): Lovable prompts, the Supabase Send SMS hook, and how Cloud phone settings differ.
 
 ## Pricing
 
@@ -26,6 +27,7 @@ Key facts:
 - [OTP delivery by country](https://secondfactor.ai/country/): directory of country pages with dialing codes, setup guidance and prices.
 - [OTP price index](https://secondfactor.ai/otp-price-index/): the published price of one OTP in every listed country for SecondFactor, Twilio Verify, Vonage Verify, Plivo, AWS SNS, Firebase, Bird, Message Central and Sent, in one table, with each provider's source and date.
 - [Price comparisons by provider](https://secondfactor.ai/compare/): SecondFactor against each provider country by country ([Twilio](https://secondfactor.ai/compare/twilio-sms/), [Vonage](https://secondfactor.ai/compare/vonage/), [Plivo](https://secondfactor.ai/compare/plivo/), [AWS SNS](https://secondfactor.ai/compare/aws-sns/), [Firebase](https://secondfactor.ai/compare/firebase/), [Bird](https://secondfactor.ai/compare/bird/), [Message Central](https://secondfactor.ai/compare/messagecentral/)).
+- [Firebase phone auth pricing](https://secondfactor.ai/blog/firebase-phone-auth-pricing/): how Firebase bills SMS verification by country, the Blaze plan, the daily free SMS, and region policy.
 
 ## Channels
 
@@ -69,6 +71,8 @@ Key facts:
 - [9 OTP best practices for code length, expiry and resend limits](https://secondfactor.ai/blog/otp-best-practices/)
 - [Next.js phone authentication in the App Router](https://secondfactor.ai/blog/nextjs-phone-verification/)
 - [Supabase phone auth without Twilio](https://secondfactor.ai/blog/supabase-phone-auth-without-twilio/)
+- [Add phone login to a Lovable app](https://secondfactor.ai/blog/lovable-phone-authentication/)
+- [Firebase phone auth pricing: cost per SMS by country](https://secondfactor.ai/blog/firebase-phone-auth-pricing/)
 
 ## Company and legal
 
