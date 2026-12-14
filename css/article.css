@@ -27,6 +27,12 @@ main:has(> .post-wrap > .post-head){overflow-x:clip} /* 100vw hero must not add 
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
 .post-crumbs a{color:var(--mut2)}
 .post-crumbs a:hover,.post-crumbs [aria-current]{color:var(--ac)}
+/* one line: a long current-page title is cut with an ellipsis instead of wrapping under a dangling chevron */
+.post-crumbs{flex-wrap:nowrap;min-width:0;max-width:100%}
+.post-head-copy > nav,nav:has(> .post-crumbs){min-width:0;max-width:100%}
+.post-crumbs li{flex:none}
+.post-crumbs li:last-child{flex:0 1 auto;min-width:0}
+.post-crumbs li:last-child > *{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .post-cat{display:inline-block;font:500 11px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#2461c9;background:#f2f6fe;border:1px solid #d9e6fb;border-radius:999px;padding:5px 12px;align-self:flex-start}
 .post-head h1{font:300 clamp(32px,3.9vw,50px)/1.1 Sora,system-ui,sans-serif!important;letter-spacing:-.025em;color:var(--fg);margin:0 0 22px;max-width:24ch}
 .post-dek{font:300 clamp(17px,1.5vw,19.5px)/1.65 Sora,system-ui,sans-serif;color:var(--post-ink);max-width:66ch;margin:0 0 28px}
