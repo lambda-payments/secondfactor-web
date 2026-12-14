@@ -1,6 +1,6 @@
 {
  "source": "https://api.secondfactor.ai/v2/Pricing",
- "fetched_at": "2026-12-11T03:16:18Z",
+ "fetched_at": "2026-12-14T05:57:10Z",
  "prices": [
   {
    "country": "AE",
@@ -653,7 +653,7 @@
   {
    "country": "QA",
    "name": "Qatar",
-   "price": "0.172540",
+   "price": "0.165382",
    "currency": "USD"
   },
   {
