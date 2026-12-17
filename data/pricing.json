@@ -1,6 +1,6 @@
 {
  "source": "https://api.secondfactor.ai/v2/Pricing",
- "fetched_at": "2026-12-15T00:04:10Z",
+ "fetched_at": "2026-12-17T13:49:19Z",
  "prices": [
   {
    "country": "AE",
@@ -353,7 +353,7 @@
   {
    "country": "IN",
    "name": "India",
-   "price": "0.022410",
+   "price": "0.022405",
    "currency": "USD"
   },
   {
@@ -509,7 +509,7 @@
   {
    "country": "MU",
    "name": "Mauritius",
-   "price": "0.044493",
+   "price": "0.068621",
    "currency": "USD"
   },
   {
@@ -683,7 +683,7 @@
   {
    "country": "SA",
    "name": "Saudi Arabia",
-   "price": "0.207903",
+   "price": "0.181006",
    "currency": "USD"
   },
   {
