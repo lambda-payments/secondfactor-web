@@ -119,14 +119,16 @@ every other page declares `BreadcrumbList` + `WebPage`. When you add a page, cop
 of the closest sibling and update the URL, title, description and breadcrumb name.
 
 The old channel URLs (`/sms.html`, `/whatsapp.html`, `/viber.html`, `/rcs.html`) are kept as
-tiny redirect stubs (meta refresh + canonical + noindex) so existing links still resolve.
+tiny redirect stubs (instant meta refresh + canonical, no `noindex`, so search engines read
+them as a plain permanent redirect) so existing links still resolve.
 GitHub Pages cannot issue custom server-side 301s; if the site moves to a host that can
 (Netlify `_redirects`, Cloudflare Pages, Nginx), replace the stubs with real 301s.
 
 Do not add a root `name.html` next to a `name/` folder. GitHub Pages serves `name.html` at
 `/name`, which replaces its automatic 301 from `/name` to `/name/`. The stubs for `/pricing`,
 `/channels`, `/docs`, `/support`, `/privacy` and `/terms` were removed for this reason, so
-`/pricing.html` and the other five old `.html` addresses now return 404.
+`/pricing.html` and the other five old `.html` addresses now return 404; a short script at
+the top of `404.html` forwards visitors from those six addresses to the current page.
 
 ## Assets
 
