@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5KHCJLB6');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is RCS Messaging Safe for Banking and OTP Verification?</title>
+<meta name="description" content="Learn how secure RCS messaging is for banking and OTP verification, how it compares with SMS, and what security risks banks and fintech companies should consider.">
+<link rel="canonical" href="https://secondfactor.ai/blog/is-rcs-messaging-safe-for-banking-otps/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#3078e8">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SecondFactor.ai">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://secondfactor.ai/blog/is-rcs-messaging-safe-for-banking-otps/">
+<meta property="og:title" content="Is RCS Messaging Safe for Banking and OTP Verification?">
+<meta property="og:description" content="Learn how secure RCS messaging is for banking and OTP verification, how it compares with SMS, and what security risks banks and fintech companies should consider.">
+<meta property="og:image" content="https://secondfactor.ai/assets/blog/is-rcs-messaging-safe-for-banking-otps/featured.webp">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="A bank sends an OTP from a verified RCS sender profile">
+<meta property="article:published_time" content="2026-12-13T09:00:00+00:00">
+<meta property="article:modified_time" content="2026-12-13T09:00:00+00:00">
+<meta property="article:section" content="Guide">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Is RCS Messaging Safe for Banking and OTP Verification?">
+<meta name="twitter:description" content="Learn how secure RCS messaging is for banking and OTP verification, how it compares with SMS, and what security risks banks and fintech companies should consider.">
+<meta name="twitter:image" content="https://secondfactor.ai/assets/blog/is-rcs-messaging-safe-for-banking-otps/featured.webp">
+<link rel="apple-touch-icon" href="/assets/logo/secondfactor-icon.png">
+<link rel="icon" type="image/png" href="/assets/logo/secondfactor-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+<link rel="stylesheet" href="/css/motion.css">
+<link rel="stylesheet" href="/css/article.css">
+<link rel="stylesheet" href="/css/chrome.css">
+<link rel="stylesheet" href="/css/surface.css">
+<link rel="stylesheet" href="/css/dark.css">
+<script src="/js/theme.js"></script>
+<script src="/js/analytics.js" defer></script>
+<script src="/js/offer.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://secondfactor.ai/blog/is-rcs-messaging-safe-for-banking-otps/#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://secondfactor.ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://secondfactor.ai/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Is RCS Messaging Safe for Banking and OTP Verification?",
+     "item": "https://secondfactor.ai/blog/is-rcs-messaging-safe-for-banking-otps/"
+    }
+   ]
+  },
+  {
+   "@type": "BlogPosting",
+   "@id": "https://secondfactor.ai/blog/is-rcs-messaging-safe-for-banking-otps/#article",
+   "mainEntityOfPage": {
+    "@id": "https://secondfactor.ai/blog/is-rcs-messaging-safe-for-banking-otps/#webpage"
+   },
+   "headline": "Is RCS Messaging Safe for Banking and OTP Verification?",
+   "description": "Learn how secure RCS messaging is for banking and OTP verification, how it compares with SMS, and what security risks banks and fintech companies should consider.",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://secondfactor.ai/assets/blog/is-rcs-messaging-safe-for-banking-otps/featured.webp",
+    "width": 1600,
+    "height": 900
+   },
+   "datePublished": "2026-12-13T09:00:00+00:00",
+   "dateModified": "2026-12-13T09:00:00+00:00",
+   "author": {
+    "@type": "Person",
+    "name": "Diwash Agrawal",
+    "url": "https://secondfactor.ai/author/diwash-agrawal/",
+    "image": "https://secondfactor.ai/assets/authors/diwash-agrawal.webp",
+    "jobTitle": "Marketing Intern"
+   },
+   "publisher": {
+    "@id": "https://secondfactor.ai/#organization"
+   },
+   "articleSection": "Guide",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://secondfactor.ai/blog/is-rcs-messaging-safe-for-banking-otps/#webpage",
+   "url": "https://secondfactor.ai/blog/is-rcs-messaging-safe-for-banking-otps/",
+   "name": "Is RCS Messaging Safe for Banking and OTP Verification?",
+   "description": "Learn how secure RCS messaging is for banking and OTP verification, how it compares with SMS, and what security risks banks and fintech companies should consider.",
+   "isPartOf": {
+    "@id": "https://secondfactor.ai/#website"
+   },
+   "breadcrumb": {
+    "@id": "https://secondfactor.ai/blog/is-rcs-messaging-safe-for-banking-otps/#breadcrumb"
+   },
+   "inLanguage": "en",
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://secondfactor.ai/assets/blog/is-rcs-messaging-safe-for-banking-otps/featured.webp",
+    "width": 1600,
+    "height": 900
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5KHCJLB6"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div style="min-height:100vh;display:flex;flex-direction:column">
+
+<header class="band">
+  <div class="hd">
+    <a href="/" class="brand"><img class="brand-logo" src="/assets/logo/secondFactor-full.png" alt="SecondFactor" width="2924" height="772"></a>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="navlinks" aria-label="Main">
+      <a href="/" class="nav-a">Home</a>
+      <span class="chdd">
+        <a class="nav-a chdd-a" tabindex="0">Channels<span class="caret">&#9662;</span></a>
+        <span class="chmenu">
+          <a href="/channels/sms/" class="chitem">SMS</a>
+          <a href="/channels/whatsapp/" class="chitem">WhatsApp</a>
+          <a href="/channels/viber/" class="chitem">Viber</a>
+          <a href="/channels/rcs/" class="chitem">RCS</a>
+        </span>
+      </span>
+      <span class="chdd">
+        <a class="nav-a chdd-a" tabindex="0">Features<span class="caret">&#9662;</span></a>
+        <span class="chmenu">
+          <a href="/features/otp-routing-fallback/" class="chitem">OTP Routing and Fallback</a>
+          <a href="/features/otp-delivery-logs/" class="chitem">Delivery Logs and Costs</a>
+          <a href="/features/otp-template-management/" class="chitem">Template Management</a>
+          <a href="/features/pie-playground/" class="chitem">PIE Playground</a>
+        </span>
+      </span>
+      <a href="/pricing/" class="nav-a">Pricing</a>
+      <a href="https://docs.secondfactor.ai" target="_blank" rel="noopener" class="nav-a">Docs</a>
+      <a href="/support/" class="nav-a">Support</a>
+      <a href="/blog/" class="nav-a on">Blog</a>
+    </nav>
+    <a href="https://app.secondfactor.ai/login" target="_blank" rel="noopener" class="nav-a signin">Sign in</a>
+    <a href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener" class="hdcta">Get started</a>
+  </div>
+</header>
+<main style="flex:1">
+<div class="post-wrap">
+
+  <header class="post-head">
+    <div class="post-head-copy">
+      <nav aria-label="Breadcrumb">
+        <ol class="post-crumbs">
+          <li><a href="/">Home</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><span aria-current="page">Is RCS Messaging Safe for Banking and OTP Verification?</span></li>
+        </ol>
+      </nav>
+      <h1>Is RCS Messaging Safe for Banking and OTP Verification?</h1>
+      <div class="post-meta">
+        <span class="post-avatar" aria-hidden="true"><img src="/assets/authors/diwash-agrawal.webp" alt="" width="36" height="36" loading="lazy" decoding="async"></span>
+        <span>By <a href="/author/diwash-agrawal/" rel="author"><b>Diwash Agrawal</b></a></span>
+        <span class="dotsep" aria-hidden="true"></span>
+        <span>Last updated <time datetime="2026-12-13">13 December 2026</time></span>
+      </div>
+    </div>
+    <figure class="post-hero">
+      <img src="/assets/blog/is-rcs-messaging-safe-for-banking-otps/featured.webp" srcset="/assets/blog/is-rcs-messaging-safe-for-banking-otps/featured-800.webp 800w, /assets/blog/is-rcs-messaging-safe-for-banking-otps/featured.webp 1600w" sizes="(max-width:960px) 100vw, 50vw" alt="Illustration of an RCS one-time password from a verified bank sender" width="1600" height="900" fetchpriority="high" decoding="async">
+    </figure>
+  </header>
+
+  <div class="post-grid">
+
+    <aside class="post-side">
+      <nav class="post-toc-box" aria-label="On this page">
+        <p class="post-side-lbl">On this page</p>
+        <div class="post-toc">
+          <a href="#how-does-rcs-messaging-work-for-otp-verification">How RCS OTP verification works</a>
+          <a href="#how-secure-is-rcs-messaging-for-banking">How secure is RCS for banking?</a>
+          <a href="#is-rcs-more-secure-than-sms-for-otp-verification">RCS vs SMS for OTPs</a>
+          <a href="#what-security-risks-still-exist-with-rcs-otps">Risks that remain</a>
+          <a href="#send-and-verify-rcs-otps-with-secondfactor">RCS OTPs with SecondFactor</a>
+        </div>
+      </nav>
+      <div class="post-sidecta">
+        <p class="post-side-lbl">Try SecondFactor</p>
+        <p>Send and verify OTPs across SMS, WhatsApp, Viber and RCS through one API.</p>
+        <a href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener">Start with $5 of free credit &rarr;</a>
+      </div>
+    </aside>
+
+    <article class="post-body">
+
+      <p>If you’re looking for a more secure alternative to SMS for sending one-time passwords (OTPs) to users of your banking or fintech application, Rich Communication Services (RCS) offers several advantages.</p>
+      <p>With <a href="/channels/rcs/">RCS Business Messaging</a>, you can send OTPs from a verified business profile that displays your company’s name and logo, which makes it easier for customers to identify legitimate verification messages.</p>
+      <p>RCS also encrypts messages in transit, providing additional protection against interception. However, RCS Business Messaging doesn’t currently support end-to-end encryption, and switching from SMS to RCS alone won’t eliminate security risks such as OTP phishing, SIM swapping, and account takeovers.</p>
+      <p>In this article, we’ll explain why secure RCS messaging is suitable for banking and OTP verification, how it compares with SMS, and what additional security measures to consider when implementing RCS in your application.</p>
+      <h2 id="how-does-rcs-messaging-work-for-otp-verification">How Does RCS Messaging Work for OTP Verification?</h2>
+      <p>If you already use <a href="/channels/sms/">SMS</a> to verify users in your application, the verification process is largely the same with RCS. The main difference is how the OTP is delivered and displayed on the recipient’s device.</p>
+      <p>For example, when a customer logs in to your banking application from a new device, you may require them to enter an OTP in addition to their username and password.</p>
+      <p>Here’s how the verification process works with RCS.</p>
+      <ul>
+        <li><strong>OTP generation:</strong> Your application sends a verification request to your OTP provider, which generates a unique, time-sensitive code.</li>
+        <li><strong>RCS eligibility check:</strong> Your provider checks whether the customer’s device and mobile carrier support RCS Business Messaging.</li>
+        <li><strong>OTP delivery:</strong> If the customer is eligible, the provider sends the verification code through your verified RCS business profile to their default messaging app.</li>
+        <li><strong>OTP verification:</strong> The customer enters the code in your application, and your server verifies it with the OTP provider before granting access.</li>
+      </ul>
+      <p>Unlike SMS, RCS requires an active internet connection through mobile data or Wi-Fi. If the recipient’s device doesn’t support RCS or delivery fails, you can use another channel, such as SMS or <a href="/channels/whatsapp/">WhatsApp</a>, to deliver the verification code.</p>
+      <p>At SecondFactor.ai, we automatically check the recipient’s eligibility for each connected channel and select the lowest-cost available option.</p>
+      <p>If delivery isn’t confirmed within eight seconds, we attempt the next eligible channel <a href="/features/otp-routing-fallback/">without requiring the user to request another OTP</a>.</p>
+      <h2 id="how-secure-is-rcs-messaging-for-banking">How Secure Is RCS Messaging for Banking?</h2>
+      <p>RCS Business Messaging offers several security features that help banks and fintech companies protect verification codes during delivery and make it easier for customers to distinguish legitimate messages from fraudulent ones.</p>
+      <h3 id="verified-business-senders">1. Verified Business Senders</h3>
+      <p>Before you can send OTPs through RCS, you need to register your business as an RCS sender (also known as an agent) and complete a verification process through Google or the participating mobile carriers.</p>
+      <p>Once approved, your verification messages can display your registered business name, logo, and verification badge in the recipient’s messaging app.</p>
+      <p>For banks and financial institutions, this helps reduce the risk of impersonation scams, where fraudsters send messages using a sender name similar to a legitimate bank’s.</p>
+      <p>Customers can also view your verified business profile, including your website and contact information, directly from their messaging app.</p>
+      <h3 id="encryption-in-transit-and-at-rest">2. Encryption in Transit and at Rest</h3>
+      <p>One of the main security advantages of RCS over traditional SMS is that messages are encrypted during transmission.</p>
+      <p>According to <a href="https://developers.google.com/business-communications/rcs-business-messaging/terms-and-policies/data-security" target="_blank" rel="noopener">Google’s RCS Business Messaging security documentation</a>, messages are encrypted between your messaging provider and Google’s servers, as well as between Google’s servers and the recipient’s device. Messages stored on Google’s servers are also encrypted at rest.</p>
+      <figure>
+        <img src="/assets/blog/is-rcs-messaging-safe-for-banking-otps/rcs-message-encryption.svg" alt="An RCS OTP travels over two encrypted connections, first to Google’s servers and then to the customer’s phone. Google can process the message between those connections." width="780" height="440" loading="lazy" decoding="async" style="display:block;width:100%;height:auto">
+      </figure>
+      <p>However, there’s an important difference between personal RCS conversations and RCS Business Messaging.</p>
+      <p>While personal RCS conversations can support end-to-end encryption on compatible devices, RCS Business Messaging doesn’t currently offer this level of protection. Google and the messaging providers involved in delivering your messages can access their content.</p>
+      <p>For this reason, banks should limit the information included in OTP messages and avoid sending sensitive financial details such as full account numbers, card numbers, PINs, or account balances.</p>
+      <h3 id="message-delivery-and-read-receipts">3. Message Delivery and Read Receipts</h3>
+      <p>RCS supports delivery and read receipts, giving businesses greater visibility into whether a verification message reached the recipient’s device and, where supported, whether it was opened.</p>
+      <p>For example, if a customer requests an OTP to authorize a fund transfer but the message remains undelivered, your application can try delivering it through another supported channel.</p>
+      <p>You can also use <a href="/features/otp-delivery-logs/">delivery data</a> to investigate repeated OTP requests, identify delivery issues across mobile carriers, and determine when to trigger a fallback.</p>
+      <p>However, a delivery or read receipt alone doesn’t confirm the customer’s identity. Your application should still validate the OTP against the original verification request and ensure that the code is valid only for the specific action the customer initiated.</p>
+      <h2 id="is-rcs-more-secure-than-sms-for-otp-verification">Is RCS More Secure Than SMS for OTP Verification?</h2>
+      <p>Yes, RCS Business Messaging offers better protection against message interception and sender impersonation than traditional SMS. However, both channels rely on the recipient’s phone number to deliver verification codes, making them susceptible to some of the same security risks.</p>
+      <p>Here’s how RCS and SMS compare for OTP verification.</p>
+      <div class="post-table">
+        <table>
+          <thead><tr><th>Feature</th><th>RCS OTP</th><th>SMS OTP</th></tr></thead>
+          <tbody>
+            <tr><td>Verified business identity</td><td>Supported</td><td>Depends on the country and carrier</td></tr>
+            <tr><td>Business name and logo</td><td>Supported</td><td>Limited to sender ID where available</td></tr>
+            <tr><td>Encryption in transit</td><td>Yes</td><td>No equivalent built-in protection</td></tr>
+            <tr><td>End-to-end encryption</td><td>No</td><td>No</td></tr>
+            <tr><td>Delivery receipts</td><td>Supported</td><td>Supported, depending on the provider</td></tr>
+            <tr><td>Read receipts</td><td>Supported where available</td><td>No</td></tr>
+            <tr><td>Protection against sender impersonation</td><td>Stronger</td><td>Limited</td></tr>
+            <tr><td>Resistance to OTP phishing</td><td>No</td><td>No</td></tr>
+            <tr><td>Internet connection required</td><td>Yes</td><td>No</td></tr>
+            <tr><td>Device and carrier compatibility</td><td>Limited to supported devices and networks</td><td>Widely supported</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Despite the security advantages of RCS, SMS remains one of the most widely accessible channels for delivering OTPs, particularly in markets where RCS adoption is limited or mobile internet connectivity is unreliable.</p>
+      <p>For example, a customer traveling internationally may have access to Wi-Fi but limited cellular coverage, allowing them to receive an RCS OTP. Similarly, a customer with mobile data turned off and no Wi-Fi connection may still receive an SMS OTP.</p>
+      <p>For banking applications serving customers across multiple countries, supporting both channels can improve OTP delivery rates while letting you take advantage of RCS security features wherever available.</p>
+      <h2 id="what-security-risks-still-exist-with-rcs-otps">What Security Risks Still Exist With RCS OTPs?</h2>
+      <p>While RCS improves OTP delivery security, fraudsters can still gain unauthorized access to a customer’s account by exploiting weaknesses in the verification process or tricking customers into sharing their codes.</p>
+      <h3 id="otp-phishing-and-social-engineering">1. OTP Phishing and Social Engineering</h3>
+      <p>Suppose a fraudster obtains a customer’s online banking credentials through a phishing website and attempts to log in to their account.</p>
+      <p>The bank sends a legitimate OTP to the customer through its verified RCS business profile. The fraudster then calls the customer, pretending to be a bank representative, and asks them to share the code to cancel a suspicious transaction.</p>
+      <p>If the customer shares the OTP, the fraudster may be able to complete the login.</p>
+      <p>To reduce this risk, your OTP messages should clearly state what the verification code is intended for and remind customers never to share it with anyone, including bank employees.</p>
+      <p>For example, a login verification message could read:</p>
+      <figure>
+        <img src="/assets/blog/is-rcs-messaging-safe-for-banking-otps/verified-bank-message.webp" srcset="/assets/blog/is-rcs-messaging-safe-for-banking-otps/verified-bank-message-800.webp 800w, /assets/blog/is-rcs-messaging-safe-for-banking-otps/verified-bank-message.webp 1600w" sizes="(max-width:860px) 100vw, 820px" alt="Example verified sender ABC Bank. Your verification code for signing in to ABC Bank is 482916. This code expires in 5 minutes. Never share this code with anyone. We’ll never call you to ask for it." width="1600" height="900" loading="lazy" decoding="async" style="display:block;width:100%;height:auto">
+      </figure>
+      <h3 id="sim-swapping-and-phone-number-takeovers">2. SIM Swapping and Phone Number Takeovers</h3>
+      <p>SIM swapping occurs when a fraudster convinces a mobile carrier to transfer a customer’s phone number to a SIM card or eSIM under their control.</p>
+      <p>Since RCS also relies on phone number verification, a fraudster who gains control of the number may be able to register it for RCS on another device and receive subsequent verification codes.</p>
+      <p>Banks can reduce this risk by checking for recent SIM changes, unfamiliar devices, and unusual login activity before allowing customers to reset passwords, register new devices, or transfer funds.</p>
+      <p>For higher-risk transactions, you can also require additional verification through a previously registered banking app.</p>
+      <h3 id="compromised-devices">3. Compromised Devices</h3>
+      <p>Even when an OTP is encrypted during delivery, it can still be exposed once it reaches the recipient’s device.</p>
+      <p>For example, malicious applications with access to notifications may be able to read incoming verification codes. Similarly, someone with physical access to a customer’s phone may be able to view OTPs displayed in lock screen notifications.</p>
+      <p>For sensitive transactions, such as adding a new beneficiary or authorizing a large withdrawal, banks can require customers to confirm the transaction details within their banking app using an additional authentication method, such as biometric verification.</p>
+      <h3 id="otp-brute-force-attacks-and-abuse">4. OTP Brute-Force Attacks and Abuse</h3>
+      <p>Switching to RCS won’t stop fraudsters from repeatedly requesting verification codes or guessing them through your application’s verification endpoint.</p>
+      <p>Excessive OTP requests can also increase your messaging costs, particularly if your application automatically retries delivery across multiple channels.</p>
+      <p>Implement <a href="/blog/otp-best-practices/">OTP security best practices</a> such as limiting verification attempts, setting short expiration periods, enforcing resend cooldowns, and restricting repeated requests from the same phone number, IP address, or device.</p>
+      <p>These limits should apply across all your verification channels so users can’t bypass them by switching between RCS, SMS, and other delivery methods.</p>
+      <h2 id="send-and-verify-rcs-otps-with-secondfactor">Send and Verify RCS OTPs With SecondFactor.ai</h2>
+      <p>If you’re considering adding RCS to your banking or fintech application, you’ll need to account for differences in device compatibility, carrier support, and delivery costs across the markets you serve.</p>
+      <p>You’ll also need a reliable way to deliver verification codes when RCS is unavailable or a message fails to reach the recipient.</p>
+      <p>With SecondFactor.ai, you can send and verify OTPs through <a href="/channels/rcs/">RCS</a>, <a href="/channels/sms/">SMS</a>, <a href="/channels/whatsapp/">WhatsApp</a>, and <a href="/channels/viber/">Viber</a> using a single API.</p>
+      <p>We <a href="/features/otp-routing-fallback/">automatically check which channels are available</a> for each recipient and select the lowest-cost eligible option. If delivery isn’t confirmed within eight seconds, we attempt the next eligible channel within the same verification request.</p>
+      <p>You can also <a href="/features/otp-template-management/">manage your authentication templates</a>, monitor delivery and verification status, and review the cost of each OTP request from your dashboard.</p>
+      <p>To get started, <a href="/support/">contact our team</a> to check RCS availability and pricing for your target markets and complete the business sender registration process.</p>
+
+
+      <div class="post-author">
+        <span class="post-avatar" aria-hidden="true"><img src="/assets/authors/diwash-agrawal.webp" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
+        <div>
+          <p class="post-author-n"><a href="/author/diwash-agrawal/" rel="author">Diwash Agrawal</a></p>
+          <p class="post-author-r">Marketing Intern</p>
+        </div>
+      </div>
+
+    </article>
+  </div>
+
+
+  <aside class="post-related" aria-label="Related articles">
+    <p class="post-related-t">Keep reading</p>
+    <div class="post-cards">
+      <a class="post-card" href="/blog/otp-authentication/"><span class="post-card-media"><img src="/assets/blog/otp-authentication/featured-800.webp" srcset="/assets/blog/otp-authentication/featured-800.webp 800w, /assets/blog/otp-authentication/featured.webp 1600w" sizes="(max-width:760px) 100vw, 360px" alt="" width="800" height="450" loading="lazy" decoding="async"></span><span class="post-cat">Guide</span><p class="post-card-t">What Is OTP Authentication and How Does It Work?</p><p class="post-card-d">How one-time passwords are generated, delivered and verified, the main OTP methods, use cases and security risks.</p></a>
+      <a class="post-card" href="/blog/sms-pumping-fraud/"><span class="post-card-media"><img src="/assets/blog/sms-pumping-fraud/featured-800.webp" srcset="/assets/blog/sms-pumping-fraud/featured-800.webp 800w, /assets/blog/sms-pumping-fraud/featured.webp 1600w" sizes="(max-width:760px) 100vw, 360px" alt="" width="800" height="450" loading="lazy" decoding="async"></span><span class="post-cat">Guide</span><p class="post-card-t">What Is SMS Pumping Fraud? (And 7 Ways to Prevent It)</p><p class="post-card-d">How SMS pumping works, the signs to watch for, what to do during an attack, and seven ways to prevent it.</p></a>
+      <a class="post-card" href="/blog/whatsapp-otp-vs-sms-otp/"><span class="post-card-media"><img src="/assets/blog/whatsapp-otp-vs-sms-otp/featured-800.webp" srcset="/assets/blog/whatsapp-otp-vs-sms-otp/featured-800.webp 800w, /assets/blog/whatsapp-otp-vs-sms-otp/featured.webp 1600w" sizes="(max-width:760px) 100vw, 360px" alt="" width="800" height="450" loading="lazy" decoding="async"></span><span class="post-cat">Comparison</span><p class="post-card-t">WhatsApp OTP vs SMS OTP: Cost, Security &amp; Delivery</p><p class="post-card-d">How WhatsApp and SMS OTPs compare on pricing, setup, delivery and security, and when to use each.</p></a>
+    </div>
+  </aside>
+
+</div>
+</main>
+<footer class="band">
+  <div class="ft">
+    <div class="ft-brand">
+      <a href="/" class="brand" aria-label="SecondFactor home"><img class="brand-logo brand-logo-ft" src="/assets/logo/secondFactor-full.png" alt="SecondFactor" width="2924" height="772"></a>
+      <p>Send and verify OTPs across SMS, WhatsApp, Viber and RCS through one API.</p>
+      <a href="mailto:support@secondfactor.ai" class="ft-contact">support@secondfactor.ai</a>
+      <a href="https://wa.me/15799985605" class="ft-contact" target="_blank" rel="noopener" aria-label="WhatsApp +1 (579) 998-5605">WhatsApp +1 (579) 998-5605</a>
+    </div>
+    <nav class="ft-nav" aria-label="Footer">
+      <div class="ft-col">
+        <h2>Product</h2>
+        <ul>
+          <li><a href="/pricing/" class="nav-a">Pricing</a></li>
+          <li><a href="/compare/" class="nav-a">Compare providers</a></li>
+          <li><a href="https://docs.secondfactor.ai" target="_blank" rel="noopener" class="nav-a">API documentation</a></li>
+          <li><a href="/features/pie-playground/" class="nav-a">PIE Playground</a></li>
+          <li><a href="/llms.txt" class="nav-a">llms.txt</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h2>Channels</h2>
+        <ul>
+          <li><a href="/channels/sms/" class="nav-a">SMS</a></li>
+          <li><a href="/channels/whatsapp/" class="nav-a">WhatsApp</a></li>
+          <li><a href="/channels/viber/" class="nav-a">Viber</a></li>
+          <li><a href="/channels/rcs/" class="nav-a">RCS</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="/tools/carrier-check/" class="nav-a">Carrier checker</a></li>
+          <li><a href="/tools/phone-type-check/" class="nav-a">Phone type checker</a></li>
+          <li><a href="/tools/phone-number-validation/" class="nav-a">Number validation</a></li>
+          <li><a href="/tools/savings-calculator/" class="nav-a">Savings calculator</a></li>
+          <li><a href="/otp-price-index/" class="nav-a">OTP price index</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about/" class="nav-a">About us</a></li>
+          <li><a href="/blog/" class="nav-a">Blog</a></li>
+          <li><a href="/customers/lambda-payments/" class="nav-a">Customer story</a></li>
+          <li><a href="/support/" class="nav-a">Contact us</a></li>
+          <li><a href="https://www.linkedin.com/company/secondfactorai/home" target="_blank" rel="noopener" class="nav-a">LinkedIn <span aria-hidden="true">&nearr;</span></a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="ftb">
+    <span>&copy; 2026 SecondFactor.ai. All rights reserved.</span>
+    <nav class="ft-legal" aria-label="Legal"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms and Conditions</a></nav>
+  </div>
+</footer>
+</div>
+<script src="/js/data.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

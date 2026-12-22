@@ -15,8 +15,11 @@ Key facts:
 - [Full API reference for coding agents](https://api.secondfactor.ai/llms-full.txt): every endpoint, request and response body, error code, rate limit and a step-by-step integration guide. Fetch it with a plain HTTP client; summarising tools drop the limits and status codes.
 - [API summary](https://api.secondfactor.ai/llms.txt): short index of the API reference.
 - [How to add phone verification to a Node.js app](https://secondfactor.ai/blog/nodejs-phone-verification/): Express walkthrough using the OTP API.
-- [Next.js phone authentication in the App Router](https://secondfactor.ai/blog/nextjs-phone-verification/): Route Handlers or a Server Action, a server-only API key, and marking the phone verified.
-- [Supabase phone auth without Twilio](https://secondfactor.ai/blog/supabase-phone-auth-without-twilio/): send a Supabase OTP from a Lovable or Supabase app using the Send SMS hook.
+- [How to add phone verification to a Next.js app](https://secondfactor.ai/blog/nextjs-phone-verification/): App Router Route Handlers that send and verify OTPs, handle wrong codes and resends, and keep the API key on the server.
+- [How to build OTP verification into your app with an SMS API](https://secondfactor.ai/blog/sms-otp-verification-api-integration/): six steps with cURL requests to send and verify SMS OTPs, plus resends and failed verifications.
+- [How to set up Supabase phone authentication without Twilio](https://secondfactor.ai/blog/supabase-phone-auth-without-twilio/): deliver Supabase OTPs through SecondFactor with the Send SMS Hook, plus troubleshooting and a Lovable prompt.
+- [Add phone login to a Lovable app](https://secondfactor.ai/blog/lovable-phone-authentication/): Lovable prompts, the Supabase Send SMS hook, and how Cloud phone settings differ.
+- [Bolt.new phone authentication](https://secondfactor.ai/blog/bolt-new-phone-authentication/): add SMS OTP to a Bolt.new app that uses Supabase, with the API key in a server secret.
 
 ## Pricing
 
@@ -26,10 +29,10 @@ Key facts:
 - [OTP delivery by country](https://secondfactor.ai/country/): directory of country pages with dialing codes, setup guidance and prices.
 - [OTP price index](https://secondfactor.ai/otp-price-index/): the published price of one OTP in every listed country for SecondFactor, Twilio Verify, Vonage Verify, Plivo, AWS SNS, Firebase, Bird, Message Central and Sent, in one table, with each provider's source and date.
 - [Price comparisons by provider](https://secondfactor.ai/compare/): SecondFactor against each provider country by country ([Twilio](https://secondfactor.ai/compare/twilio-sms/), [Vonage](https://secondfactor.ai/compare/vonage/), [Plivo](https://secondfactor.ai/compare/plivo/), [AWS SNS](https://secondfactor.ai/compare/aws-sns/), [Firebase](https://secondfactor.ai/compare/firebase/), [Bird](https://secondfactor.ai/compare/bird/), [Message Central](https://secondfactor.ai/compare/messagecentral/)).
+- [Firebase phone auth pricing](https://secondfactor.ai/blog/firebase-phone-auth-pricing/): how Firebase bills SMS verification by country, the Blaze plan, the daily free SMS, and region policy.
 
 ## Channels
 
-- [Channels overview](https://secondfactor.ai/channels/): how the four channels combine behind one API.
 - [SMS OTP](https://secondfactor.ai/channels/sms/): reach any mobile number; sender setup by destination.
 - [WhatsApp OTP](https://secondfactor.ai/channels/whatsapp/): authentication templates through a connected WhatsApp Business Account.
 - [Viber OTP](https://secondfactor.ai/channels/viber/): approved business sender, supported markets.
@@ -37,7 +40,6 @@ Key facts:
 
 ## Features
 
-- [Features overview](https://secondfactor.ai/features/)
 - [Automatic OTP routing and fallback](https://secondfactor.ai/features/otp-routing-fallback/): cost-based channel selection, eight-second fallback window.
 - [Delivery logs and costs](https://secondfactor.ai/features/otp-delivery-logs/): per-request channel, status and cost; delivery and verification webhooks.
 - [Template management](https://secondfactor.ai/features/otp-template-management/): templates per channel, approval tracking, default template.
@@ -64,11 +66,17 @@ Key facts:
 - [Best WhatsApp OTP providers](https://secondfactor.ai/blog/best-whatsapp-otp-providers/)
 - [WhatsApp OTP vs SMS OTP: cost, security and delivery](https://secondfactor.ai/blog/whatsapp-otp-vs-sms-otp/)
 - [What is OTP authentication and how one-time passwords work](https://secondfactor.ai/blog/otp-authentication/)
+- [How much SMS OTP costs in 2026](https://secondfactor.ai/blog/how-much-does-sms-otp-cost/): published price per verification by country, platform fees, retries, and channel routing.
 - [8 ways to reduce OTP verification costs](https://secondfactor.ai/blog/reduce-otp-verification-costs/)
 - [What is SMS pumping fraud and 7 ways to prevent it](https://secondfactor.ai/blog/sms-pumping-fraud/)
+- [Is RCS messaging safe for banking and OTP verification?](https://secondfactor.ai/blog/is-rcs-messaging-safe-for-banking-otps/)
+- [How to build OTP verification into your app with an SMS API](https://secondfactor.ai/blog/sms-otp-verification-api-integration/)
 - [9 OTP best practices for code length, expiry and resend limits](https://secondfactor.ai/blog/otp-best-practices/)
-- [Next.js phone authentication in the App Router](https://secondfactor.ai/blog/nextjs-phone-verification/)
-- [Supabase phone auth without Twilio](https://secondfactor.ai/blog/supabase-phone-auth-without-twilio/)
+- [How to add phone verification to a Next.js app](https://secondfactor.ai/blog/nextjs-phone-verification/)
+- [How to set up Supabase phone authentication without Twilio](https://secondfactor.ai/blog/supabase-phone-auth-without-twilio/)
+- [Add phone login to a Lovable app](https://secondfactor.ai/blog/lovable-phone-authentication/)
+- [Firebase phone auth pricing: cost per SMS by country](https://secondfactor.ai/blog/firebase-phone-auth-pricing/)
+- [Bolt.new phone authentication with Supabase](https://secondfactor.ai/blog/bolt-new-phone-authentication/)
 
 ## Company and legal
 

@@ -64,12 +64,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "Features",
-     "item": "https://secondfactor.ai/features/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 3,
      "name": "PIE Playground",
      "item": "https://secondfactor.ai/features/pie-playground/"
     }
@@ -115,7 +109,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <nav class="navlinks" style="display:flex;gap:26px;font:300 14.5px Sora,system-ui,sans-serif">
       <a href="/" class="nav-a">Home</a>
       <span class="chdd">
-        <a href="/channels/" class="nav-a chdd-a">Channels<span class="caret">&#9662;</span></a>
+        <a class="nav-a chdd-a" tabindex="0">Channels<span class="caret">&#9662;</span></a>
         <span class="chmenu">
           <a href="/channels/sms/" class="chitem">SMS</a>
           <a href="/channels/whatsapp/" class="chitem">WhatsApp</a>
@@ -124,7 +118,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </span>
       </span>
       <span class="chdd">
-        <a href="/features/" class="nav-a chdd-a on">Features<span class="caret">&#9662;</span></a>
+        <a class="nav-a chdd-a on" tabindex="0">Features<span class="caret">&#9662;</span></a>
         <span class="chmenu">
           <a href="/features/otp-routing-fallback/" class="chitem">OTP Routing and Fallback</a>
           <a href="/features/otp-delivery-logs/" class="chitem">Delivery Logs and Costs</a>
@@ -148,7 +142,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="arcw"></span>
     <span class="orb wide"><b></b></span>
     <span class="motes"><i></i><i></i><i></i><i></i></span>
-    <div style="font:300 13px Sora,system-ui,sans-serif;color:var(--mut2);margin-bottom:26px"><a href="/features/" style="color:var(--mut2)">Features</a> / <span style="color:var(--ac)">PIE Playground</span></div>
+    <div style="font:300 13px Sora,system-ui,sans-serif;color:var(--mut2);margin-bottom:26px"><a href="/" style="color:var(--mut2)">Home</a> / <span style="color:var(--ac)">PIE Playground</span></div>
     <h1 style="font:300 clamp(36px,4.4vw,56px)/1.08 Sora,system-ui,sans-serif;letter-spacing:-.025em;margin:0 auto 18px;max-width:22ch">PIE Playground: Test OTP Delivery Before You Integrate</h1>
     <p style="font:300 17.5px/1.7 Sora,system-ui,sans-serif;color:var(--mut);margin:0 auto 32px;max-width:64ch">Use your $5 of free credit to send an OTP to your phone, inspect the selected route and verify the code. Test from your dashboard before adding the API to your app.</p>
     <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener" class="pill pill-p">Get Started</a><a href="/support/" class="pill pill-s">Talk to Sales</a></div>
@@ -300,7 +294,6 @@ curl -X POST "https://api.secondfactor.ai/v2/Services/$SERVICE_SID/VerificationC
       <div class="ft-col">
         <h2>Product</h2>
         <ul>
-          <li><a href="/features/" class="nav-a">Features</a></li>
           <li><a href="/pricing/" class="nav-a">Pricing</a></li>
           <li><a href="/compare/" class="nav-a">Compare providers</a></li>
           <li><a href="https://docs.secondfactor.ai" target="_blank" rel="noopener" class="nav-a">API documentation</a></li>

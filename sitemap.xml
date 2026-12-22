@@ -6,6 +6,8 @@
   <url><loc>https://secondfactor.ai/blog/best-whatsapp-otp-providers/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://secondfactor.ai/blog/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://secondfactor.ai/blog/nextjs-phone-verification/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://secondfactor.ai/blog/is-rcs-messaging-safe-for-banking-otps/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://secondfactor.ai/blog/sms-otp-verification-api-integration/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://secondfactor.ai/blog/nodejs-phone-verification/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://secondfactor.ai/blog/otp-authentication/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://secondfactor.ai/blog/otp-best-practices/</loc><lastmod>2026-12-07</lastmod></url>
@@ -16,7 +18,6 @@
   <url><loc>https://secondfactor.ai/blog/twilio-verify-alternatives/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://secondfactor.ai/blog/vonage-verify-alternatives/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://secondfactor.ai/blog/whatsapp-otp-vs-sms-otp/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://secondfactor.ai/channels/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://secondfactor.ai/channels/rcs/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://secondfactor.ai/channels/sms/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://secondfactor.ai/channels/viber/</loc><lastmod>2026-12-07</lastmod></url>
@@ -38,7 +39,6 @@
   <url><loc>https://secondfactor.ai/country/united-kingdom/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://secondfactor.ai/country/united-states/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://secondfactor.ai/customers/lambda-payments/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://secondfactor.ai/features/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://secondfactor.ai/features/otp-delivery-logs/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://secondfactor.ai/features/otp-routing-fallback/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://secondfactor.ai/features/otp-template-management/</loc><lastmod>2026-12-06</lastmod></url>
@@ -53,4 +53,8 @@
   <url><loc>https://secondfactor.ai/tools/phone-number-validation/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://secondfactor.ai/tools/phone-type-check/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://secondfactor.ai/tools/savings-calculator/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://secondfactor.ai/blog/firebase-phone-auth-pricing/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://secondfactor.ai/blog/lovable-phone-authentication/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://secondfactor.ai/blog/bolt-new-phone-authentication/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://secondfactor.ai/blog/how-much-does-sms-otp-cost/</loc><lastmod>2026-12-21</lastmod></url>
 </urlset>

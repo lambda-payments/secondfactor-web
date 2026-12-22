@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" role="img" aria-labelledby="title desc">
+  <title id="title">Retrying a request or sending a new code</title>
+  <desc id="desc">When the response is lost, retry the original request with the same idempotency key. A user-initiated resend after cooldown starts a new request with a new key. Store the new verification SID in the session.</desc>
+  <rect width="760" height="420" rx="18" fill="#f7f8fc"/>
+  <g font-family="Helvetica,Arial,sans-serif" fill="#192747">
+    <text x="32" y="49" font-size="29" font-weight="bold">Retrying a request or sending a new code</text>
+    <rect x="28" y="78" width="704" height="143" rx="14" fill="#e8edff"/>
+    <text x="50" y="117" font-size="25" font-weight="bold" fill="#263e83">The backend missed the API response</text>
+    <text x="50" y="155" font-size="22">Retry with the original idempotency key.</text>
+    <text x="50" y="190" font-size="22">If already accepted, the API returns the same verification SID.</text>
+    <rect x="28" y="239" width="704" height="150" rx="14" fill="#e2f4f0"/>
+    <text x="50" y="278" font-size="25" font-weight="bold" fill="#155447">The user requests another code</text>
+    <text x="50" y="316" font-size="22">After the cooldown, send with a new idempotency key.</text>
+    <text x="50" y="351" font-size="22">Store the new verification SID for the next code check.</text>
+  </g>
+</svg>

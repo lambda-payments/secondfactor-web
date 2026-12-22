@@ -104,7 +104,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <nav class="navlinks" aria-label="Main">
       <a href="/" class="nav-a">Home</a>
       <span class="chdd">
-        <a href="/channels/" class="nav-a chdd-a">Channels<span class="caret">&#9662;</span></a>
+        <a class="nav-a chdd-a" tabindex="0">Channels<span class="caret">&#9662;</span></a>
         <span class="chmenu">
           <a href="/channels/sms/" class="chitem">SMS</a>
           <a href="/channels/whatsapp/" class="chitem">WhatsApp</a>
@@ -113,7 +113,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </span>
       </span>
       <span class="chdd">
-        <a href="/features/" class="nav-a chdd-a">Features<span class="caret">&#9662;</span></a>
+        <a class="nav-a chdd-a" tabindex="0">Features<span class="caret">&#9662;</span></a>
         <span class="chmenu">
           <a href="/features/otp-routing-fallback/" class="chitem">OTP Routing and Fallback</a>
           <a href="/features/otp-delivery-logs/" class="chitem">Delivery Logs and Costs</a>
@@ -141,20 +141,68 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="blog-list" aria-label="Articles">
     <div class="blog-wrap">
       <div class="blog-grid">
-        <a href="/blog/nextjs-phone-verification/" class="blog-card">
-          <span class="blog-card-media"><img src="/assets/blog/nextjs-phone-verification/featured-800.webp" srcset="/assets/blog/nextjs-phone-verification/featured-800.webp 800w, /assets/blog/nextjs-phone-verification/featured.webp 1600w" sizes="(max-width:760px) 100vw, (max-width:1024px) 50vw, 360px" alt="" width="800" height="450" loading="lazy" decoding="async"></span>
+        <a href="/blog/how-much-does-sms-otp-cost/" class="blog-card">
+          <span class="blog-card-media"><img src="/assets/blog/how-much-does-sms-otp-cost/featured-800.webp" srcset="/assets/blog/how-much-does-sms-otp-cost/featured-800.webp 800w, /assets/blog/how-much-does-sms-otp-cost/featured.webp 1600w" sizes="(max-width:760px) 100vw, (max-width:1024px) 50vw, 360px" alt="" width="800" height="450" loading="lazy" decoding="async"></span>
+          <span class="blog-card-cat">Guide</span>
+          <h2 class="blog-card-t">How Much Does SMS OTP Cost? Price per Verification in 2026</h2>
+          <p class="blog-card-d">What one SMS OTP costs per verification in 2026, and how country rates, fees, and retries add up.</p>
+          <span class="blog-card-by"><img src="/assets/authors/naman-nepal.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="blog-card-au">Naman Nepal</span><span class="blog-card-dt"><time datetime="2026-12-21">21 Dec 2026</time></span></span>
+          </span>
+        </a>
+        <a href="/blog/bolt-new-phone-authentication/" class="blog-card">
+          <span class="blog-card-media"><img src="/assets/blog/bolt-new-phone-authentication/featured-800.webp" srcset="/assets/blog/bolt-new-phone-authentication/featured-800.webp 800w, /assets/blog/bolt-new-phone-authentication/featured.webp 1600w" sizes="(max-width:760px) 100vw, (max-width:1024px) 50vw, 360px" alt="" width="800" height="450" loading="lazy" decoding="async"></span>
           <span class="blog-card-cat">Tutorial</span>
-          <h2 class="blog-card-t">Next.js Phone Authentication in the App Router</h2>
-          <p class="blog-card-d">Send and check an OTP from Route Handlers, keep the API key on the server, and mark the phone verified.</p>
-          <span class="blog-card-by"><img src="/assets/authors/naman-nepal.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="blog-card-au">Naman Nepal</span><span class="blog-card-dt"><time datetime="2026-12-07">7 Dec 2026</time></span></span>
+          <h2 class="blog-card-t">Bolt.new Phone Authentication: Add SMS OTP with Supabase</h2>
+          <p class="blog-card-d">Send and check an SMS OTP from a Bolt.new app that uses Supabase, without storing the code.</p>
+          <span class="blog-card-by"><img src="/assets/authors/naman-nepal.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="blog-card-au">Naman Nepal</span><span class="blog-card-dt"><time datetime="2026-12-21">21 Dec 2026</time></span></span>
+          </span>
+        </a>
+        <a href="/blog/sms-otp-verification-api-integration/" class="blog-card">
+          <span class="blog-card-media"><img src="/assets/blog/sms-otp-verification-api-integration/featured-800.webp" srcset="/assets/blog/sms-otp-verification-api-integration/featured-800.webp 800w, /assets/blog/sms-otp-verification-api-integration/featured.webp 1600w" sizes="(max-width:760px) 100vw, (max-width:1024px) 50vw, 360px" alt="" width="800" height="450" loading="lazy" decoding="async"></span>
+          <span class="blog-card-cat">Tutorial</span>
+          <h2 class="blog-card-t">How to Build OTP Verification Into Your App With an SMS API</h2>
+          <p class="blog-card-d">Send and verify SMS OTPs with two API requests, with cURL examples, resend handling and failed-verification responses.</p>
+          <span class="blog-card-by"><img src="/assets/authors/naman-nepal.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="blog-card-au">Naman Nepal</span><span class="blog-card-dt"><time datetime="2026-12-19">19 Dec 2026</time></span></span>
+          </span>
+        </a>
+        <a href="/blog/lovable-phone-authentication/" class="blog-card">
+          <span class="blog-card-media"><img src="/assets/blog/lovable-phone-authentication/featured-800.webp" srcset="/assets/blog/lovable-phone-authentication/featured-800.webp 800w, /assets/blog/lovable-phone-authentication/featured.webp 1600w" sizes="(max-width:760px) 100vw, (max-width:1024px) 50vw, 360px" alt="" width="800" height="450" loading="lazy" decoding="async"></span>
+          <span class="blog-card-cat">Guide</span>
+          <h2 class="blog-card-t">Add Phone Login to a Lovable App</h2>
+          <p class="blog-card-d">Prompts, a Supabase Send SMS hook, and how Lovable Cloud phone settings differ from a connected project.</p>
+          <span class="blog-card-by"><img src="/assets/authors/naman-nepal.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="blog-card-au">Naman Nepal</span><span class="blog-card-dt"><time datetime="2026-12-14">14 Dec 2026</time></span></span>
+          </span>
+        </a>
+        <a href="/blog/firebase-phone-auth-pricing/" class="blog-card">
+          <span class="blog-card-media"><img src="/assets/blog/firebase-phone-auth-pricing/featured-800.webp" srcset="/assets/blog/firebase-phone-auth-pricing/featured-800.webp 800w, /assets/blog/firebase-phone-auth-pricing/featured.webp 1600w" sizes="(max-width:760px) 100vw, (max-width:1024px) 50vw, 360px" alt="" width="800" height="450" loading="lazy" decoding="async"></span>
+          <span class="blog-card-cat">Comparison</span>
+          <h2 class="blog-card-t">Firebase Phone Auth Pricing: Cost per SMS by Country</h2>
+          <p class="blog-card-d">How Firebase bills phone sign-in by country, the Blaze plan, the daily free SMS, and SecondFactor’s rates.</p>
+          <span class="blog-card-by"><img src="/assets/authors/naman-nepal.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="blog-card-au">Naman Nepal</span><span class="blog-card-dt"><time datetime="2026-12-21">21 Dec 2026</time></span></span>
+          </span>
+        </a>
+        <a href="/blog/is-rcs-messaging-safe-for-banking-otps/" class="blog-card">
+          <span class="blog-card-media"><img src="/assets/blog/is-rcs-messaging-safe-for-banking-otps/featured-800.webp" srcset="/assets/blog/is-rcs-messaging-safe-for-banking-otps/featured-800.webp 800w, /assets/blog/is-rcs-messaging-safe-for-banking-otps/featured.webp 1600w" sizes="(max-width:760px) 100vw, (max-width:1024px) 50vw, 360px" alt="" width="800" height="450" loading="lazy" decoding="async"></span>
+          <span class="blog-card-cat">Guide</span>
+          <h2 class="blog-card-t">Is RCS Messaging Safe for Banking and OTP Verification?</h2>
+          <p class="blog-card-d">How RCS protects OTPs for banks and fintech apps, how it compares with SMS, and the risks it does not remove.</p>
+          <span class="blog-card-by"><img src="/assets/authors/diwash-agrawal.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="blog-card-au">Diwash Agrawal</span><span class="blog-card-dt"><time datetime="2026-12-13">13 Dec 2026</time></span></span>
           </span>
         </a>
         <a href="/blog/supabase-phone-auth-without-twilio/" class="blog-card">
           <span class="blog-card-media"><img src="/assets/blog/supabase-phone-auth-without-twilio/featured-800.webp" srcset="/assets/blog/supabase-phone-auth-without-twilio/featured-800.webp 800w, /assets/blog/supabase-phone-auth-without-twilio/featured.webp 1600w" sizes="(max-width:760px) 100vw, (max-width:1024px) 50vw, 360px" alt="" width="800" height="450" loading="lazy" decoding="async"></span>
           <span class="blog-card-cat">Guide</span>
-          <h2 class="blog-card-t">Supabase Phone Auth Without Twilio</h2>
-          <p class="blog-card-d">How Supabase phone sign-in works, and how to send the OTP with SecondFactor instead of Twilio.</p>
-          <span class="blog-card-by"><img src="/assets/authors/naman-nepal.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="blog-card-au">Naman Nepal</span><span class="blog-card-dt"><time datetime="2026-12-07">7 Dec 2026</time></span></span>
+          <h2 class="blog-card-t">How to Set Up Supabase Phone Authentication Without Twilio</h2>
+          <p class="blog-card-d">Send Supabase phone sign-in codes through SecondFactor with the Send SMS Hook, keeping signInWithOtp and verifyOtp.</p>
+          <span class="blog-card-by"><img src="/assets/authors/diwash-agrawal.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="blog-card-au">Diwash Agrawal</span><span class="blog-card-dt"><time datetime="2026-12-21">21 Dec 2026</time></span></span>
+          </span>
+        </a>
+        <a href="/blog/nextjs-phone-verification/" class="blog-card">
+          <span class="blog-card-media"><img src="/assets/blog/nextjs-phone-verification/featured-800.webp" srcset="/assets/blog/nextjs-phone-verification/featured-800.webp 800w, /assets/blog/nextjs-phone-verification/featured.webp 1600w" sizes="(max-width:760px) 100vw, (max-width:1024px) 50vw, 360px" alt="" width="800" height="450" loading="lazy" decoding="async"></span>
+          <span class="blog-card-cat">Tutorial</span>
+          <h2 class="blog-card-t">How to Add Phone Verification to a Next.js App</h2>
+          <p class="blog-card-d">Send and verify OTPs from App Router Route Handlers, handle wrong codes and resends, and keep the API key on the server.</p>
+          <span class="blog-card-by"><img src="/assets/authors/aayushi-agrawal.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span><span class="blog-card-au">Aayushi Agrawal</span><span class="blog-card-dt"><time datetime="2026-12-21">21 Dec 2026</time></span></span>
           </span>
         </a>
         <a href="/blog/otp-authentication/" class="blog-card">
@@ -281,7 +329,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="ft-col">
         <h2>Product</h2>
         <ul>
-          <li><a href="/features/" class="nav-a">Features</a></li>
           <li><a href="/pricing/" class="nav-a">Pricing</a></li>
           <li><a href="/compare/" class="nav-a">Compare providers</a></li>
           <li><a href="https://docs.secondfactor.ai" target="_blank" rel="noopener" class="nav-a">API documentation</a></li>
