@@ -8,6 +8,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-5KHCJLB6');</script>
 <!-- End Google Tag Manager -->
+<script>
+/* Old flat .html addresses: send visitors to the current page. */
+(function () {
+  var moved = { '/pricing.html': '/pricing/', '/channels.html': '/channels/', '/docs.html': '/docs/', '/support.html': '/support/', '/privacy.html': '/privacy/', '/terms.html': '/terms/' };
+  var to = moved[location.pathname.toLowerCase()];
+  if (to) location.replace(to + location.search + location.hash);
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found | SecondFactor.ai</title>
