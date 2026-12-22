@@ -466,7 +466,7 @@ async function verifyCode(phone, code) {
       <p>In that case, you can use SecondFactor.ai to generate and verify a separate OTP. Omit <code>Code</code> when you request the OTP and save the returned <code>sid</code> against the customer’s pending phone number on your server. Submit that ID and the code the customer enters to our <a href="https://docs.secondfactor.ai/check-otp" target="_blank" rel="noopener">Verify OTP endpoint</a>.</p>
       <p>Once you receive HTTP 200 with a status of <code>VERIFIED</code>, save the phone number returned in <code>to</code>. Your customer keeps their existing Supabase session. Our <a href="/blog/nodejs-phone-verification/">Node.js phone verification tutorial</a> shows how to implement both requests.</p>
       <h2 id="supabase-phone-authentication-in-lovable">How to Set Up Supabase Phone Authentication in Lovable</h2>
-      <p>If your Lovable app is connected to a Supabase project, you can use the following prompt to add phone sign-in to your existing app.</p>
+      <p>If your <a href="/blog/lovable-phone-authentication/">Lovable app</a> is connected to a Supabase project, you can use the following prompt to add phone sign-in to your existing app.</p>
       <figure class="post-code">
         <figcaption><span class="post-code-n">Prompt</span><button type="button" class="post-code-copy" aria-label="Copy code">Copy</button></figcaption>
         <pre><code>Add passwordless phone sign-in to my connected Supabase project.
