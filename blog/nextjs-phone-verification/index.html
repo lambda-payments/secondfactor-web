@@ -10,8 +10,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Next.js Phone Authentication in the App Router</title>
-<meta name="description" content="Add Next.js phone authentication in the App Router. Send and check an OTP on the server, keep the API key private, and mark the phone verified.">
+<title>How to Add Phone Verification to a Next.js App</title>
+<meta name="description" content="Add phone number verification to a Next.js App Router app: send and verify OTPs from Route Handlers, handle wrong codes and resends, and keep your API key on the server.">
 <link rel="canonical" href="https://secondfactor.ai/blog/nextjs-phone-verification/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#3078e8">
@@ -19,18 +19,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:site_name" content="SecondFactor.ai">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://secondfactor.ai/blog/nextjs-phone-verification/">
-<meta property="og:title" content="Next.js Phone Authentication in the App Router">
-<meta property="og:description" content="Add Next.js phone authentication in the App Router. Send and check an OTP on the server, keep the API key private, and mark the phone verified.">
+<meta property="og:title" content="How to Add Phone Verification to a Next.js App">
+<meta property="og:description" content="Add phone number verification to a Next.js App Router app: send and verify OTPs from Route Handlers, handle wrong codes and resends, and keep your API key on the server.">
 <meta property="og:image" content="https://secondfactor.ai/assets/og-default.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SecondFactor.ai — OTP delivery and verification API across SMS, WhatsApp, Viber and RCS">
 <meta property="article:published_time" content="2026-12-07T09:00:00+00:00">
-<meta property="article:modified_time" content="2026-12-07T09:00:00+00:00">
+<meta property="article:modified_time" content="2026-12-21T09:00:00+00:00">
 <meta property="article:section" content="Tutorial">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Next.js Phone Authentication in the App Router">
-<meta name="twitter:description" content="Add Next.js phone authentication in the App Router. Send and check an OTP on the server, keep the API key private, and mark the phone verified.">
+<meta name="twitter:title" content="How to Add Phone Verification to a Next.js App">
+<meta name="twitter:description" content="Add phone number verification to a Next.js App Router app: send and verify OTPs from Route Handlers, handle wrong codes and resends, and keep your API key on the server.">
 <meta name="twitter:image" content="https://secondfactor.ai/assets/og-default.png">
 <link rel="apple-touch-icon" href="/assets/logo/secondfactor-icon.png">
 <link rel="icon" type="image/png" href="/assets/logo/secondfactor-icon.png">
@@ -70,7 +70,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "Next.js Phone Authentication in the App Router",
+     "name": "How to Add Phone Verification to a Next.js App",
      "item": "https://secondfactor.ai/blog/nextjs-phone-verification/"
     }
    ]
@@ -81,8 +81,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
    "mainEntityOfPage": {
     "@id": "https://secondfactor.ai/blog/nextjs-phone-verification/#webpage"
    },
-   "headline": "Next.js Phone Authentication in the App Router",
-   "description": "Add Next.js phone authentication in the App Router. Send and check an OTP on the server, keep the API key private, and mark the phone verified.",
+   "headline": "How to Add Phone Verification to a Next.js App",
+   "description": "Add phone number verification to a Next.js App Router app: send and verify OTPs from Route Handlers, handle wrong codes and resends, and keep your API key on the server.",
    "image": {
     "@type": "ImageObject",
     "url": "https://secondfactor.ai/assets/og-default.png",
@@ -90,7 +90,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     "height": 630
    },
    "datePublished": "2026-12-07T09:00:00+00:00",
-   "dateModified": "2026-12-07T09:00:00+00:00",
+   "dateModified": "2026-12-21T09:00:00+00:00",
    "author": {
     "@type": "Person",
     "name": "Aayushi Agrawal",
@@ -107,89 +107,43 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   {
    "@type": "HowTo",
    "@id": "https://secondfactor.ai/blog/nextjs-phone-verification/#howto",
-   "name": "Add Next.js phone authentication in the App Router",
-   "description": "Send and check a one-time code from Next.js Route Handlers, keep the API key on the server, and mark the phone verified in your own session.",
+   "name": "How to Add Phone Verification to a Next.js App",
+   "description": "Add phone number verification to a Next.js App Router app: send and verify OTPs from Route Handlers, handle wrong codes and resends, and keep your API key on the server.",
    "step": [
     {
      "@type": "HowToStep",
      "position": 1,
-     "name": "Keep the API key on the server",
-     "text": "Put SF_API_KEY and SERVICE_SID in .env.local with no NEXT_PUBLIC_ prefix, and read them only from a Route Handler or Server Action.",
-     "url": "https://secondfactor.ai/blog/nextjs-phone-verification/#keep-the-api-key-on-the-server"
+     "name": "Set Up Your SecondFactor.ai API Credentials",
+     "text": "Create an API key, copy your Service SID, and add SF_API_KEY and SERVICE_SID to .env.local without a NEXT_PUBLIC_ prefix so they stay on the server.",
+     "url": "https://secondfactor.ai/blog/nextjs-phone-verification/#set-up-your-api-credentials"
     },
     {
      "@type": "HowToStep",
      "position": 2,
-     "name": "Send a code from a Route Handler",
-     "text": "POST the phone number to /v2/Services/{ServiceSid}/Verifications with an X-API-Key header, then store the returned sid in an httpOnly cookie.",
-     "url": "https://secondfactor.ai/blog/nextjs-phone-verification/#send-a-code-from-a-route-handler"
+     "name": "Create an Endpoint to Send an OTP",
+     "text": "Add a shared helper and an app/api/otp/send Route Handler that validates the E.164 number, limits repeat requests, calls the Verifications endpoint and stores the returned sid in an HTTP-only cookie.",
+     "url": "https://secondfactor.ai/blog/nextjs-phone-verification/#create-an-endpoint-to-send-an-otp"
     },
     {
      "@type": "HowToStep",
      "position": 3,
-     "name": "Verify the code",
-     "text": "POST the cookie's sid and the code the user typed to /v2/Services/{ServiceSid}/VerificationCheck, and treat only HTTP 200 as success.",
-     "url": "https://secondfactor.ai/blog/nextjs-phone-verification/#verify-the-code"
+     "name": "Verify the Code the User Enters",
+     "text": "Add an app/api/otp/check Route Handler that sends the sid and the six-digit code to VerificationCheck and treats only HTTP 200 with status VERIFIED as success.",
+     "url": "https://secondfactor.ai/blog/nextjs-phone-verification/#verify-the-code-the-user-enters"
     },
     {
      "@type": "HowToStep",
      "position": 4,
-     "name": "Add a client form",
-     "text": "A Client Component collects the phone number and the code and calls your two Route Handlers. It never sees the API key.",
-     "url": "https://secondfactor.ai/blog/nextjs-phone-verification/#add-a-client-form"
+     "name": "Add the Phone Verification Form",
+     "text": "Create app/verify/page.js, a client form that requests a code, shows the number, and offers Verify code, Resend code and Change number.",
+     "url": "https://secondfactor.ai/blog/nextjs-phone-verification/#add-the-phone-verification-form"
     },
     {
      "@type": "HowToStep",
      "position": 5,
-     "name": "Mark the phone verified in your session",
-     "text": "On HTTP 200, save the to field from the response on your user or session. Do not start a session from any other status.",
-     "url": "https://secondfactor.ai/blog/nextjs-phone-verification/#mark-the-phone-verified"
-    }
-   ]
-  },
-  {
-   "@type": "FAQPage",
-   "@id": "https://secondfactor.ai/blog/nextjs-phone-verification/#faqpage",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "Can the browser call the SecondFactor API directly?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "No. The API key in the X-API-Key header bills your account, and SecondFactor's docs say not to put that key in a browser bundle. Next.js keeps environment variables off the client unless the name starts with NEXT_PUBLIC_, so the send and check calls belong in a Route Handler or a Server Action."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Which response means the code was correct?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Only HTTP 200, with status VERIFIED. HTTP 422 means the code was wrong, and attempts_remaining says how many checks are left. HTTP 409 means the code can no longer be used, including when status is already VERIFIED. Do not log the user in on a 409."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "How do resends work?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "There is no resend endpoint. Calling send again creates a new verification, with a new sid and a new code, and HTTP 201 is charged again. The previous code stays valid until it expires, so check the sid from the latest send. SecondFactor refuses the fourth send to the same number within five minutes with error code burst, and more than ten sends to that number in an hour with rate_limited."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Does this replace the session or auth library I already use?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "No. SecondFactor proves the phone number. Your app still creates the session. On HTTP 200, save the to field from the response on your user, then start the session your app already issues. The Node.js guide on this site is the same API from a standalone Express server. This guide is the App Router version."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Do I have to use Route Handlers?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "No. A Server Action, an async function marked with the use server directive, can make the same two requests and set the same httpOnly cookies. Route Handlers are easy to call with fetch or curl. Server Actions fit a React form's action prop. Either way the API key stays on the server. A Server Action can also be posted to directly, so the validation has to live inside the function."
-     }
+     "name": "Test Phone Verification in Your Next.js App",
+     "text": "Run npm run dev, open /verify, and test a wrong code, a resend after the cooldown, and a corrected phone number.",
+     "url": "https://secondfactor.ai/blog/nextjs-phone-verification/#test-phone-verification"
     }
    ]
   },
@@ -197,8 +151,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
    "@type": "WebPage",
    "@id": "https://secondfactor.ai/blog/nextjs-phone-verification/#webpage",
    "url": "https://secondfactor.ai/blog/nextjs-phone-verification/",
-   "name": "Next.js Phone Authentication in the App Router",
-   "description": "Add Next.js phone authentication in the App Router. Send and check an OTP on the server, keep the API key private, and mark the phone verified.",
+   "name": "How to Add Phone Verification to a Next.js App",
+   "description": "Add phone number verification to a Next.js App Router app: send and verify OTPs from Route Handlers, handle wrong codes and resends, and keep your API key on the server.",
    "isPartOf": {
     "@id": "https://secondfactor.ai/#website"
    },
@@ -266,15 +220,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <ol class="post-crumbs">
           <li><a href="/">Home</a></li>
           <li><a href="/blog/">Blog</a></li>
-          <li><span aria-current="page">Next.js Phone Authentication in the App Router</span></li>
+          <li><span aria-current="page">How to Add Phone Verification to a Next.js App</span></li>
         </ol>
       </nav>
-      <h1>Next.js Phone Authentication in the App Router</h1>
+      <h1>How to Add Phone Verification to a Next.js App</h1>
       <div class="post-meta">
         <span class="post-avatar" aria-hidden="true"><img src="/assets/authors/aayushi-agrawal.webp" alt="" width="36" height="36" loading="lazy" decoding="async"></span>
         <span>By <a href="/author/aayushi-agrawal/" rel="author"><b>Aayushi Agrawal</b></a></span>
         <span class="dotsep" aria-hidden="true"></span>
-        <span>Last updated <time datetime="2026-12-07">7 December 2026</time></span>
+        <span>Last updated <time datetime="2026-12-21">21 December 2026</time></span>
       </div>
     </div>
     <figure class="post-hero">
@@ -288,15 +242,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <nav class="post-toc-box" aria-label="On this page">
         <p class="post-side-lbl">On this page</p>
         <div class="post-toc">
-          <a href="#keep-the-api-key-on-the-server">Keep the API key on the server</a>
-          <a href="#send-a-code-from-a-route-handler">Send a code from a Route Handler</a>
-          <a href="#verify-the-code">Verify the code</a>
-          <a href="#add-a-client-form">Add a client form</a>
-          <a href="#use-a-server-action-instead">Use a Server Action instead</a>
-          <a href="#errors-resends-and-rate-limits">Errors, resends and rate limits</a>
-          <a href="#mark-the-phone-verified">Mark the phone verified</a>
-          <a href="#cursor-prompt">A Cursor prompt</a>
-          <a href="#faq">FAQ</a>
+          <a href="#set-up-your-api-credentials">Set up your API credentials</a>
+          <a href="#create-an-endpoint-to-send-an-otp">Send an OTP</a>
+          <a href="#verify-the-code-the-user-enters">Verify the code</a>
+          <a href="#add-the-phone-verification-form">Add the verification form</a>
+          <a href="#test-phone-verification">Test phone verification</a>
+          <a href="#add-phone-verification-with-secondfactor">Next.js phone verification with SecondFactor</a>
         </div>
       </nav>
       <div class="post-sidecta">
@@ -308,418 +259,263 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <article class="post-body">
 
-      <div class="post-tldr">
-        <p class="post-tldr-t">Key takeaways</p>
-        <ul>
-          <li>The API key stays in server-only environment variables. A Client Component never sees it.</li>
-          <li>Two calls do the work: send a code, then check it. Only HTTP 200 means the code was right.</li>
-          <li>Store the verification sid in an httpOnly cookie. On that 200, save <code>to</code> on your own user.</li>
-          <li>There is no resend endpoint. Each accepted send is charged, and the fourth send to a number within five minutes is refused.</li>
-        </ul>
-      </div>
-
-      <p>Phone verification in Next.js (App Router) is two server calls and a small form. A Route Handler asks SecondFactor to send the code, then a second handler checks what the user typed. Next.js phone authentication fails when the API key, or that check, is compiled into a Client Component.</p>
-      <p>This guide is for an app you are building in Cursor, v0 or Bolt. <a href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener">Sign up</a>, create an API key, and copy the Service SID from Settings. Set a default OTP template first, or the send returns <code>no_default_template</code>. A standalone Express server should follow <a href="/blog/nodejs-phone-verification/">phone verification in a Node.js app</a> instead. If the project signs in with Supabase, follow <a href="/blog/supabase-phone-auth-without-twilio/">Supabase phone auth without Twilio</a>: Supabase creates the code and the session, and the hook only delivers it. If you were going to use <a href="https://firebase.google.com/docs/auth/web/phone-auth" target="_blank" rel="noopener">Firebase phone sign-in</a>, compare <a href="/compare/firebase/">Firebase phone authentication prices by country</a>.</p>
-
-      <h2 id="keep-the-api-key-on-the-server">Keep the API key on the server</h2>
-      <p>Put SF_API_KEY and SERVICE_SID in .env.local with no NEXT_PUBLIC_ prefix, and read them only from a Route Handler or Server Action.</p>
-      <p>Every request sends the key in the <code>X-API-Key</code> header. The <a href="https://docs.secondfactor.ai/authentication" target="_blank" rel="noopener">authentication docs</a> say not to put that key in a browser bundle. Next.js copies a variable into the client only when the name starts with <code>NEXT_PUBLIC_</code>. The <a href="https://nextjs.org/docs/app/guides/environment-variables" target="_blank" rel="noopener">environment variable guide</a> covers load order. The default <code>create-next-app</code> template gitignores <code>.env</code> files.</p>
-
+      <p>If you’re building a Next.js application that requires users to verify their phone numbers during signup, login, or account recovery, you’ll need a way to generate, deliver, and verify one-time passwords (OTPs).</p>
+      <p>You’ll also need to account for situations where users don’t receive their codes, enter an incorrect OTP, or request a new one after the original code expires.</p>
+      <p>A phone verification API can handle much of this work for you. And with the Next.js App Router, you can integrate the API directly into your existing application without setting up a separate backend.</p>
+      <p>In this tutorial, we’ll walk you through how to add phone number verification to a Next.js application using SecondFactor.ai’s API, including how to send and verify OTPs, handle failed verification attempts, and manage resend requests.</p>
+      <h2 id="set-up-your-api-credentials">1. Set Up Your SecondFactor.ai API Credentials</h2>
+      <p>You’ll need a SecondFactor.ai account and an existing Next.js project that uses the App Router. We’ll use JavaScript for this example. If your project has a <code>src/app</code> directory, add the files below there instead of <code>app</code>.</p>
+      <p>In your SecondFactor.ai dashboard, create an API key and copy your Service SID from Settings. You’ll also need to select a default OTP template since we’ll use the same template for each request.</p>
+      <p>Add both credentials to <code>.env.local</code> in the root of your project.</p>
       <figure class="post-code" data-lang="env">
         <figcaption><span class="post-code-n">.env.local</span><button type="button" class="post-code-copy" aria-label="Copy code">Copy</button></figcaption>
         <pre><code>SF_API_KEY=your_api_key
 SERVICE_SID=your_service_sid</code></pre>
       </figure>
+      <p>Replace the placeholders with your credentials and restart your development server. Keep this file out of version control.</p>
+      <p>By default, Next.js makes environment variables prefixed with <code>NEXT_PUBLIC_</code> available to browser code. We’ll keep both credentials on the server and use two Route Handlers to call our API.</p>
+      <h2 id="create-an-endpoint-to-send-an-otp">2. Create an Endpoint to Send an OTP</h2>
+      <p>When a user submits their phone number, your app will send it to <code>/api/otp/send</code>. We’ll generate a six-digit OTP and deliver it through the lowest-cost channel enabled on your account that can reach the number.</p>
+      <p>For example, if WhatsApp is the least expensive option for a particular number and we don’t receive delivery confirmation within eight seconds, we’ll try the next eligible channel <a href="/features/otp-routing-fallback/">automatically</a>. Your app only needs to make one request.</p>
+      <p>First, create <code>app/api/otp/secondfactor.js</code>. Both endpoints will use this helper to send requests to SecondFactor.ai and return error messages to the form.</p>
+      <figure class="post-code" data-lang="js">
+        <figcaption><span class="post-code-n">app/api/otp/secondfactor.js</span><button type="button" class="post-code-copy" aria-label="Copy code">Copy</button></figcaption>
+        <pre><code>const { SF_API_KEY, SERVICE_SID } = process.env
+const base = 'https://api.secondfactor.ai/v2/Services'
 
-      <p>The Service SID starts with <code>VA</code> and is on the Settings page. The full API key is shown once, on the API keys page. Reject any edit that renames the key to <code>NEXT_PUBLIC_SF_API_KEY</code>.</p>
+export async function postOTP(endpoint, body, headers = {}) {
+  if (!SF_API_KEY || !SERVICE_SID) {
+    throw new Error('Missing SecondFactor.ai credentials')
+  }
 
-      <h2 id="send-a-code-from-a-route-handler">Send a code from a Route Handler</h2>
-      <p>POST the phone number to /v2/Services/{ServiceSid}/Verifications with an X-API-Key header, then store the returned sid in an httpOnly cookie.</p>
-      <p>Create <code>app/api/otp/send/route.js</code>. A <code>route.js</code> file cannot share a folder with <code>page.js</code>, so the handler lives under <code>app/api/</code>. <a href="https://nextjs.org/docs/app/getting-started/route-handlers" target="_blank" rel="noopener">POST handlers are not cached</a>. The handler requires E.164, such as <code>+14155552671</code>, and refuses another send to that number for 30 seconds. That pause is the cooldown from <a href="/blog/otp-best-practices/">OTP resend limits and cooldowns</a>, not an API setting.</p>
+  const response = await fetch(`${base}/${SERVICE_SID}/${endpoint}`, {
+    method: 'POST',
+    headers: {
+      'X-API-Key': SF_API_KEY,
+      'Content-Type': 'application/json',
+      ...headers
+    },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(15000)
+  })
 
+  return { status: response.status, data: await response.json() }
+}
+
+export function fail(error, status, restart = false) {
+  return Response.json({ error, restart }, { status })
+}</code></pre>
+      </figure>
+      <p>Next, create <code>app/api/otp/send/route.js</code>. The handler checks that the number includes a country code, limits repeat requests to the same number, and calls the <a href="https://docs.secondfactor.ai/send-otp" target="_blank" rel="noopener">Send OTP endpoint</a>.</p>
       <figure class="post-code" data-lang="js">
         <figcaption><span class="post-code-n">app/api/otp/send/route.js</span><button type="button" class="post-code-copy" aria-label="Copy code">Copy</button></figcaption>
         <pre><code>import { cookies } from 'next/headers'
+import { postOTP, fail } from '../secondfactor'
 
-const recentSends = new Map()
+const recent = new Set()
 
 export async function POST(request) {
-  let body
-  try {
-    body = await request.json()
-  } catch (error) {
-    return Response.json({ error: 'Expected a JSON body.' }, { status: 400 })
+  const body = await request.json().catch(() =&gt; null)
+  const phone = body?.phone
+  if (typeof phone !== 'string' || !/^\+[1-9]\d{1,14}$/.test(phone)) {
+    return fail('Include the country code, e.g. +14155550123.', 400)
   }
 
-  const phoneNumber = body.phoneNumber
-  if (typeof phoneNumber !== 'string' ||
-      !/^\+[1-9]\d{1,14}$/.test(phoneNumber)) {
-    return Response.json(
-      { error: 'Enter a phone number in E.164 format.' },
-      { status: 400 }
-    )
+  if (recent.has(phone)) {
+    return fail('Wait 30 seconds between requests.', 429)
   }
-
-  const lastSentAt = recentSends.get(phoneNumber) || 0
-  if (Date.now() - lastSentAt &lt; 30_000) {
-    return Response.json(
-      { error: 'Wait a few seconds before requesting another code.' },
-      { status: 429 }
-    )
-  }
-
-  if (!process.env.SERVICE_SID || !process.env.SF_API_KEY) {
-    return Response.json(
-      { error: 'Verification is not configured.' },
-      { status: 500 }
-    )
-  }
+  recent.add(phone)
+  setTimeout(() =&gt; recent.delete(phone), 30000)
 
   try {
-    const response = await fetch(
-      `https://api.secondfactor.ai/v2/Services/${process.env.SERVICE_SID}/Verifications`,
-      {
-        method: 'POST',
-        headers: {
-          'X-API-Key': process.env.SF_API_KEY,
-          'Idempotency-Key': crypto.randomUUID(),
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ To: phoneNumber })
-      }
+    const { status, data } = await postOTP('Verifications',
+      { To: phone }, { 'Idempotency-Key': crypto.randomUUID() }
     )
-    const data = await response.json()
 
-    if (response.status !== 201 || !data.sid) {
-      console.error('secondfactor send', response.status, data.code)
-      const status = response.status === 429 ? 429 : 502
-      return Response.json(
-        { error: 'Could not send a verification code.' },
-        { status }
-      )
+    if (status === 429) return fail('Try again later.', 429)
+    if (data.code === 'unroutable') {
+      return fail('Check the phone number and country code.', 400)
+    }
+    if (status !== 201 || !data.sid) {
+      console.error('OTP send failed', status, data.code)
+      return fail('Unable to send a code. Try again later.', 502)
     }
 
-    recentSends.set(phoneNumber, Date.now())
-    const cookieStore = await cookies()
-    const expiresMs = Date.parse(data.expires_at)
-    const maxAge = Number.isFinite(expiresMs)
-      ? Math.max(60, Math.floor((expiresMs - Date.now()) / 1000))
-      : 600
-
-    cookieStore.set('sf_verification_sid', data.sid, {
+    const jar = await cookies()
+    jar.set('pending_otp', data.sid, {
       httpOnly: true,
       sameSite: 'lax',
       secure: process.env.NODE_ENV === 'production',
       path: '/',
-      maxAge
+      expires: new Date(data.expires_at)
     })
-
-    return Response.json({ message: 'Verification code requested.' })
-  } catch (error) {
-    return Response.json(
-      { error: 'Verification service unavailable.' },
-      { status: 502 }
-    )
+    return Response.json({ accepted: true })
+  } catch {
+    return fail('Unable to confirm the request. Try again later.', 502)
   }
 }</code></pre>
       </figure>
-
-      <p><code>cookies()</code> is async. Await it, and set <code>httpOnly</code>, <code>sameSite</code> and <code>secure</code> as in the <a href="https://nextjs.org/docs/app/api-reference/functions/cookies" target="_blank" rel="noopener">cookies reference</a>. Do not return the verification object. <code>price</code> and <code>channel</code> belong in server logs.</p>
-      <p>HTTP 201 means accepted, not delivered. You get <code>sid</code> (<code>VE</code>…), <code>to</code> (normalized E.164), <code>status</code> <code>PENDING</code>, <code>attempts_remaining</code> and <code>expires_at</code>. Omit <code>Code</code> and the API generates six digits. There is no channel argument. The cheapest enabled channel is used, switching if delivery is not confirmed within eight seconds. <code>channel</code> can be <code>sms</code>, <code>whatsapp</code>, <code>viber</code>, <code>rcs</code> or <code>sna</code>. A 201 is charged. See <a href="/pricing/">pricing per OTP sent</a>. A refused send is not.</p>
-      <p><code>Idempotency-Key</code> is a new random string for each code you mean to send. Reuse it only to retry a timeout. Never use the phone number as the key, or later sends return the first verification. The <code>Map</code> is one process, so store the timestamp in your database before you run more than one instance. The <a href="https://docs.secondfactor.ai/sdk-node" target="_blank" rel="noopener"><code>secondfactor</code> package</a> can make these calls from this handler, and it must stay on the server.</p>
-
-      <h2 id="verify-the-code">Verify the code</h2>
-      <p>POST the cookie's sid and the code the user typed to /v2/Services/{ServiceSid}/VerificationCheck, and treat only HTTP 200 as success.</p>
-      <p>Add <code>app/api/otp/check/route.js</code>. Read the sid from the cookie, not from the JSON body. Sids are not secret. The number that was proved is <code>to</code> on HTTP 200. Strip spaces and dashes before you send <code>Code</code>. The API compares it exactly. Six digits matches the code generated when you do not pass your own.</p>
-
+      <p>When we accept the request, our API returns <code>201</code> along with a verification ID (<code>sid</code>). Your app can now display the code entry form, even if the message is still on its way.</p>
+      <p>We’ll store the ID in an HTTP-only cookie that expires with the OTP. If the user requests another code, the new ID replaces the previous one. The earlier code can remain valid for its original request, but the form will check the code against the latest ID.</p>
+      <p>This example supports one pending verification per browser. If users can start multiple verifications in different tabs, store each ID against its signup record on the server.</p>
+      <p>For local testing, we’ve added a 30-second wait between requests using a <code>Set</code>. Before deploying, enforce the resend limit in a shared store such as Redis so it applies across all instances of your app. Limit requests by IP address and signup session as well to help prevent <a href="/blog/sms-pumping-fraud/">SMS pumping fraud</a>.</p>
+      <h2 id="verify-the-code-the-user-enters">3. Verify the Code the User Enters</h2>
+      <p>Create <code>app/api/otp/check/route.js</code>. When the user submits the form, this handler reads the verification ID from the cookie and sends it along with the code to the <a href="https://docs.secondfactor.ai/check-otp" target="_blank" rel="noopener">Verify OTP endpoint</a>.</p>
+      <p>We’ll keep the code as a string so users can enter an OTP that starts with zero.</p>
       <figure class="post-code" data-lang="js">
         <figcaption><span class="post-code-n">app/api/otp/check/route.js</span><button type="button" class="post-code-copy" aria-label="Copy code">Copy</button></figcaption>
         <pre><code>import { cookies } from 'next/headers'
+import { postOTP, fail } from '../secondfactor'
 
 export async function POST(request) {
-  let body
-  try {
-    body = await request.json()
-  } catch (error) {
-    return Response.json({ error: 'Expected a JSON body.' }, { status: 400 })
-  }
+  const jar = await cookies()
+  const sid = jar.get('pending_otp')?.value
+  if (!sid) return fail('Request a new code.', 400, true)
 
-  const cookieStore = await cookies()
-  const verificationSid = cookieStore.get('sf_verification_sid')?.value
-  if (!verificationSid) {
-    return Response.json(
-      { error: 'Request a new code first.' },
-      { status: 400 }
-    )
-  }
-
-  const normalized = typeof body.code === 'string'
-    ? body.code.replace(/\D/g, '')
+  const body = await request.json().catch(() =&gt; null)
+  const code = typeof body?.code === 'string'
+    ? body.code.replace(/[\s-]/g, '')
     : ''
-  if (!/^\d{6}$/.test(normalized)) {
-    return Response.json(
-      { error: 'Enter the six-digit code.' },
-      { status: 400 }
-    )
-  }
+  if (!/^\d{6}$/.test(code)) return fail('Enter six digits.', 400)
 
   try {
-    const response = await fetch(
-      `https://api.secondfactor.ai/v2/Services/${process.env.SERVICE_SID}/VerificationCheck`,
-      {
-        method: 'POST',
-        headers: {
-          'X-API-Key': process.env.SF_API_KEY,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          VerificationSid: verificationSid,
-          Code: normalized
-        })
-      }
-    )
-    const data = await response.json()
+    const { status, data } = await postOTP('VerificationCheck', {
+      VerificationSid: sid,
+      Code: code
+    })
 
-    if (response.status === 200 &amp;&amp; data.status === 'VERIFIED') {
-      cookieStore.set('sf_verified_phone', data.to, {
-        httpOnly: true,
-        sameSite: 'lax',
-        secure: process.env.NODE_ENV === 'production',
-        path: '/',
-        maxAge: 60 * 60 * 24 * 7
-      })
-      cookieStore.delete('sf_verification_sid')
-      return Response.json({ verified: true })
+    if (status === 200 &amp;&amp; data.status === 'VERIFIED' &amp;&amp; data.to) {
+      // Save data.to on the current signup here.
+      jar.delete('pending_otp')
+      return Response.json({ verified: true, phone: data.to })
     }
 
-    if (response.status === 422 &amp;&amp; data.status === 'PENDING') {
-      return Response.json(
-        {
-          error: 'That code is incorrect.',
-          attemptsRemaining: data.attempts_remaining
-        },
-        { status: 422 }
-      )
+    if (status === 422 &amp;&amp; data.status === 'PENDING') {
+      const left = data.attempts_remaining
+      return fail(`Incorrect code. Attempts left: ${left}.`, 422)
     }
-
-    if (response.status === 409) {
-      cookieStore.delete('sf_verification_sid')
-      return Response.json(
-        { error: 'This code can no longer be used. Request a new one.' },
-        { status: 409 }
-      )
+    if (status === 409 || status === 404) {
+      jar.delete('pending_otp')
+      return fail('Request a new code to continue.', 409, true)
     }
-
-    console.error('secondfactor check', response.status, data.code)
-    return Response.json(
-      { error: 'Could not verify that code.' },
-      { status: 502 }
-    )
-  } catch (error) {
-    return Response.json(
-      { error: 'Verification service unavailable.' },
-      { status: 502 }
-    )
+    if (status === 429) return fail('Try again later.', 429)
+    return fail('Unable to verify the code. Try again later.', 502)
+  } catch {
+    return fail('Unable to confirm the result. Try again later.', 502)
   }
 }</code></pre>
       </figure>
-
-      <p>Checking a code is free. Branch on the HTTP status. A body with a <code>code</code> field is an error. Log <code>code</code>, and do not show <code>message</code> to the user. Its wording can change.</p>
-      <div class="post-table">
-        <table>
-          <thead><tr><th>HTTP</th><th><code>status</code></th><th>What to do</th></tr></thead>
-          <tbody>
-            <tr><td>200</td><td><code>VERIFIED</code></td><td>The code is correct. Save <code>to</code>. This is the only success.</td></tr>
-            <tr><td>422</td><td><code>PENDING</code></td><td>Wrong code, tries left. Show <code>attempts_remaining</code>.</td></tr>
-            <tr><td>409</td><td><code>LOCKED</code> or <code>EXPIRED</code></td><td>Send a new code.</td></tr>
-            <tr><td>409</td><td><code>VERIFIED</code></td><td>Already verified. Do not log the user in on this response.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>A code accepts five checks. Each HTTP 200 or 422 uses one. A 409 uses none. <code>LOCKED</code>, or HTTP 404 <code>not_found</code>, means clear the cookie and send again. The seven-day <code>maxAge</code> is this sample's choice, not an API limit. The code stops at <code>expires_at</code>. <code>sf_verified_phone</code> is not a signed login.</p>
-
-      <h2 id="add-a-client-form">Add a client form</h2>
-      <p>A Client Component collects the phone number and the code and calls your two Route Handlers. It never sees the API key.</p>
-      <p>Put the form in <code>app/verify/phone-form.js</code> and render it from <code>app/verify/page.js</code>. Same-origin <code>fetch</code> sends the httpOnly cookie, so the check does not include the sid. A 201 does not mean the handset already has the message.</p>
-
+      <p>If the user enters an incorrect code and still has attempts left, we return the number of remaining attempts. They can correct a typo without requesting another OTP.</p>
+      <p>After five incorrect attempts, the code is locked. The form will prompt the user to request a new code, just as it would if the OTP had expired.</p>
+      <h3 id="when-to-mark-the-phone-number-verified">When Should You Mark the Phone Number as Verified?</h3>
+      <p>Only mark a number as verified when the API returns <code>200</code> and <code>VERIFIED</code> together. If the user submits a correct code twice, the second request can return <code>409</code> with the same <code>VERIFIED</code> status. Your app should only complete signup once.</p>
+      <p>The example displays the verified number. To save it during signup, use your server-side session to identify the pending registration. Where indicated in the handler, save <code>data.to</code> and the verification time on that record before returning success.</p>
+      <p>For example, if the user corrected their number after requesting the first code, <code>data.to</code> contains the number they actually verified. Using the number from the original signup form could leave you with the wrong phone number on their account.</p>
+      <h2 id="add-the-phone-verification-form">4. Add the Phone Verification Form</h2>
+      <p>Create <code>app/verify/page.js</code>. This gives you a page at <code>/verify</code> where users can enter their phone number, request a code, and verify it.</p>
+      <p>We’ll display the number on the second screen so users can spot a typo. If they entered the wrong number, they can select <strong>Change number</strong>. If the number is correct and the message hasn’t arrived, they can select <strong>Resend code</strong>.</p>
       <figure class="post-code" data-lang="js">
-        <figcaption><span class="post-code-n">app/verify/phone-form.js</span><button type="button" class="post-code-copy" aria-label="Copy code">Copy</button></figcaption>
+        <figcaption><span class="post-code-n">app/verify/page.js</span><button type="button" class="post-code-copy" aria-label="Copy code">Copy</button></figcaption>
         <pre><code>'use client'
 
 import { useState } from 'react'
 
-export function PhoneForm() {
-  const [phoneNumber, setPhoneNumber] = useState('')
+export default function VerifyPhone() {
+  const [phone, setPhone] = useState('')
   const [code, setCode] = useState('')
+  const [step, setStep] = useState('phone')
   const [message, setMessage] = useState('')
-  const [sent, setSent] = useState(false)
   const [busy, setBusy] = useState(false)
 
-  async function onSend(event) {
-    event.preventDefault()
+  async function submit(action) {
     setBusy(true)
     setMessage('')
-    const response = await fetch('/api/otp/send', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ phoneNumber })
-    })
-    const data = await response.json()
-    setBusy(false)
-    if (!response.ok) {
-      setMessage(data.error || 'Could not send a code.')
-      return
+    try {
+      const response = await fetch('/api/otp/' + action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(action === 'send' ? { phone } : { code })
+      })
+      const data = await response.json()
+      if (!response.ok) {
+        if (data.restart) setStep('phone')
+        setMessage(data.error || 'Please try again.')
+      } else if (action === 'send' &amp;&amp; data.accepted) {
+        setCode('')
+        setStep('code')
+        setMessage('Enter the most recent code you requested.')
+      } else if (data.verified) {
+        setStep('done')
+        setMessage(`Phone number ${data.phone} verified.`)
+      }
+    } catch {
+      setMessage('Check your connection and try again.')
+    } finally {
+      setBusy(false)
     }
-    setSent(true)
-    setMessage('Code requested. It can take a few seconds to arrive.')
   }
 
-  async function onCheck(event) {
-    event.preventDefault()
-    setBusy(true)
-    setMessage('')
-    const response = await fetch('/api/otp/check', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ code })
-    })
-    const data = await response.json()
-    setBusy(false)
-    if (!response.ok) {
-      const left = data.attemptsRemaining
-      setMessage(left === undefined ? data.error : `${data.error} ${left} left.`)
-      return
-    }
-    setMessage('Phone number verified.')
-  }
-
-  if (!sent) {
-    return (
-      &lt;form onSubmit={onSend}&gt;
-        &lt;label htmlFor="phone"&gt;Mobile number&lt;/label&gt;
-        &lt;input id="phone" value={phoneNumber} onChange={(event) =&gt; setPhoneNumber(event.target.value)} placeholder="+14155552671" autoComplete="tel" required /&gt;
-        &lt;button type="submit" disabled={busy}&gt;Send code&lt;/button&gt;
-        &lt;p role="status"&gt;{message}&lt;/p&gt;
-      &lt;/form&gt;
-    )
-  }
+  if (step === 'done') return &lt;p role="status"&gt;{message}&lt;/p&gt;
+  const checking = step === 'code'
 
   return (
-    &lt;form onSubmit={onCheck}&gt;
-      &lt;label htmlFor="code"&gt;Verification code&lt;/label&gt;
-      &lt;input id="code" value={code} onChange={(event) =&gt; setCode(event.target.value)} inputMode="numeric" autoComplete="one-time-code" required /&gt;
-      &lt;button type="submit" disabled={busy}&gt;Verify&lt;/button&gt;
+    &lt;form onSubmit={event =&gt; {
+      event.preventDefault()
+      submit(checking ? 'check' : 'send')
+    }}&gt;
+      &lt;fieldset disabled={busy}&gt;
+        {checking ? (
+          &lt;&gt;
+            &lt;p&gt;Code requested for {phone}&lt;/p&gt;
+            &lt;label&gt;Verification code
+              &lt;input value={code} inputMode="numeric" required
+                autoComplete="one-time-code"
+                onChange={e =&gt; setCode(e.target.value)} /&gt;
+            &lt;/label&gt;
+            &lt;button type="submit"&gt;Verify code&lt;/button&gt;
+            &lt;button type="button" onClick={() =&gt; submit('send')}&gt;
+              Resend code
+            &lt;/button&gt;
+            &lt;button type="button" onClick={() =&gt; {
+              setStep('phone')
+              setMessage('')
+            }}&gt;Change number&lt;/button&gt;
+          &lt;/&gt;
+        ) : (
+          &lt;&gt;
+            &lt;label&gt;Mobile number
+              &lt;input type="tel" value={phone} autoComplete="tel"
+                placeholder="+14155550123" required
+                onChange={e =&gt; setPhone(e.target.value)} /&gt;
+            &lt;/label&gt;
+            &lt;button type="submit"&gt;Send code&lt;/button&gt;
+          &lt;/&gt;
+        )}
+      &lt;/fieldset&gt;
       &lt;p role="status"&gt;{message}&lt;/p&gt;
     &lt;/form&gt;
   )
 }</code></pre>
       </figure>
+      <p>Both <strong>Send code</strong> and <strong>Resend code</strong> call the same endpoint. We charge per accepted OTP request, so requesting a second code adds to your delivery costs. Checking the code is free.</p>
+      <p>If you add retries for timeouts, save the <code>Idempotency-Key</code> before calling our API and reuse it for each retry of that request. This lets you retrieve the original verification if we already accepted the request. The example generates a new key for each deliberate send and leaves automatic retries off.</p>
+      <h2 id="test-phone-verification">5. Test Phone Verification in Your Next.js App</h2>
+      <p>Start the development server with <code>npm run dev</code> and open <code>http://localhost:3000/verify</code>. Enter a mobile number you can access, including the plus sign and country code, without spaces or dashes.</p>
+      <p>If you run all three tests with the same number, space them out. We allow up to three sends to a number in five minutes and up to ten in an hour.</p>
+      <ul>
+        <li><strong>Enter an incorrect code first.</strong> Change one digit of the OTP you received. After the first incorrect attempt, the form should show four attempts remaining. Enter the correct code and confirm that the page displays the number you verified.</li>
+        <li><strong>Request a second code.</strong> Wait at least 30 seconds after the initial send, then refresh the page and request a code. Select Resend code right away. The form should ask you to wait. After the cooldown, request another OTP and enter the code from the second request.</li>
+        <li><strong>Correct a phone number.</strong> Once the five-minute window has passed, start a new verification. On the code entry screen, select Change number and enter another number you control. Complete verification and confirm that the page shows the second number. If you’ve connected your database, check that the same number appears on the signup record.</li>
+      </ul>
+      <p>If a message doesn’t arrive, check the <a href="/features/otp-delivery-logs/">OTP delivery logs</a> in your dashboard. You can see which channel handled the request, whether delivery was confirmed, and how much the request cost.</p>
+      <h2 id="add-phone-verification-with-secondfactor">Add Phone Verification to Your Next.js App With SecondFactor.ai</h2>
+      <p>If your application serves users across multiple countries, OTP delivery costs and reliability can vary significantly depending on the destination, mobile carrier, and delivery channel.</p>
+      <p>With SecondFactor.ai, you can send and verify OTPs across <a href="/channels/sms/">SMS</a>, <a href="/channels/whatsapp/">WhatsApp</a>, <a href="/channels/viber/">Viber</a>, and <a href="/channels/rcs/">RCS</a> through a single API.</p>
+      <p>For each verification request, we automatically select the lowest-cost eligible channel for the destination. If delivery isn’t confirmed within eight seconds, we’ll automatically switch to the next available channel without requiring the user to request another code.</p>
+      <p>You can also monitor delivery performance, review individual verification requests, and track OTP costs directly from your dashboard.</p>
+      <p>This allows you to expand phone verification into new markets without integrating additional messaging providers or maintaining separate routing and fallback logic in your Next.js application.</p>
+      <p><a href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener">Sign up for SecondFactor.ai</a> to get $5 in free credits and start testing phone verification in your Next.js app.</p>
 
-      <p><code>data.error</code> is a sentence you wrote, not the API <code>message</code>. <code>autoComplete="one-time-code"</code> lets the browser offer the code when the platform supports it. A send-again button calls the same send route. Tell the user to enter the newest code, because the previous one stays valid until it expires.</p>
-
-      <div class="post-cta">
-        <p class="post-cta-t">See what an OTP costs before you send one</p>
-        <p>One rate per destination country, for each OTP accepted, whichever channel delivers it.</p>
-        <div class="post-cta-btns"><a href="/pricing/" class="pill pill-p">View pricing</a><a href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener" class="pill pill-s">Start free</a></div>
-      </div>
-
-      <h2 id="use-a-server-action-instead">Use a Server Action instead</h2>
-      <p>A <a href="https://nextjs.org/docs/app/getting-started/mutating-data" target="_blank" rel="noopener">Server Action</a> is an async function with <code>'use server'</code>, defined outside any Client Component and passed to a form <code>action</code>. It receives <code>FormData</code>. The call is the same: <code>X-API-Key</code>, a new <code>Idempotency-Key</code> and <code>To</code>, then <code>await cookies()</code> to store the sid.</p>
-
-      <figure class="post-code" data-lang="js">
-        <figcaption><span class="post-code-n">app/verify/actions.js</span><button type="button" class="post-code-copy" aria-label="Copy code">Copy</button></figcaption>
-        <pre><code>'use server'
-
-import { cookies } from 'next/headers'
-
-export async function sendCode(formData) {
-  const phoneNumber = String(formData.get('phoneNumber') || '')
-  if (!/^\+[1-9]\d{1,14}$/.test(phoneNumber)) {
-    return { error: 'Enter a phone number in E.164 format.' }
-  }
-
-  const response = await fetch(
-    `https://api.secondfactor.ai/v2/Services/${process.env.SERVICE_SID}/Verifications`,
-    {
-      method: 'POST',
-      headers: {
-        'X-API-Key': process.env.SF_API_KEY,
-        'Idempotency-Key': crypto.randomUUID(),
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ To: phoneNumber })
-    }
-  )
-  const data = await response.json()
-  if (response.status !== 201 || !data.sid) {
-    return { error: 'Could not send a verification code.' }
-  }
-
-  const cookieStore = await cookies()
-  cookieStore.set('sf_verification_sid', data.sid, {
-    httpOnly: true,
-    sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
-    path: '/'
-  })
-  return { ok: true }
-}</code></pre>
-      </figure>
-
-      <p>The check action reads <code>code</code> from <code>FormData</code> and the sid from the cookie, then POSTs <code>/VerificationCheck</code> with the same status handling. Keep the cooldown inside the function. A Server Action can be posted to directly, so the button is not the boundary. Use handlers or actions for both steps, not one of each.</p>
-
-      <h2 id="errors-resends-and-rate-limits">Errors, resends and rate limits</h2>
-      <p>There is no resend endpoint. Calling send again creates a new <code>sid</code> and a new code, and HTTP 201 is charged again. The previous code stays valid until it expires, so check the latest sid. The sample overwrites the cookie.</p>
-      <p>The fourth send to a number within five minutes is refused with <code>burst</code>. More than ten sends to that number in an hour is <code>rate_limited</code> with no <code>Retry-After</code>. A key is also limited to 120 requests a minute, and that response does include <code>Retry-After</code>. Keep the 30 second cooldown in shared storage, not only in the <code>Map</code>. <a href="/blog/otp-best-practices/">OTP resend limits</a> cover the button. <a href="/blog/sms-pumping-fraud/">SMS pumping</a> is why the cap sits in front of the send: you pay whether or not the code is entered.</p>
-      <p>Other uncharged refusals: <code>unroutable</code>, <code>no_default_template</code>, <code>no_eligible_channel</code>, <code>insufficient_funds</code>, and <code>unauthorized</code> (HTTP 401) for a bad key or an IP outside the allowlist. Branch on <code>code</code>. Retry a timeout only with the same <code>Idempotency-Key</code>. Do not auto-send a new code on <code>LOCKED</code>. <code>attempts_remaining</code> on a 422 is the tries left for this code. The fields are on the <a href="https://docs.secondfactor.ai/send-otp" target="_blank" rel="noopener">send</a> and <a href="https://docs.secondfactor.ai/check-otp" target="_blank" rel="noopener">verify</a> pages.</p>
-
-      <h2 id="mark-the-phone-verified">Mark the phone verified in your session</h2>
-      <p>On HTTP 200, save the to field from the response on your user or session. Do not start a session from any other status.</p>
-      <p>SecondFactor does not issue a Next.js session. On HTTP 200, write <code>data.to</code> onto the user and create the session your app already uses. On signup, create the user with that phone first. Ignore a phone posted with the code. Replace <code>sf_verified_phone</code>: an unsigned cookie can be replayed.</p>
-      <p>HTTP 422 changes nothing. A 409 with <code>VERIFIED</code> must not create another session. If the earlier 200 already logged them in, stop. If that response was lost, send a new code. Store the pending sid on your server session if you have one, as the Express guide does with <code>req.session</code>. Do not call VerificationCheck again after success.</p>
-
-      <h2 id="cursor-prompt">A Cursor prompt for this flow</h2>
-      <p>Paste this into an existing App Router app. Read the diff before you run it: no key in a <code>'use client'</code> file, success only on HTTP 200, and the stored phone is <code>to</code>. Then try a real code, a wrong code, and a resend inside 30 seconds.</p>
-
-      <figure class="post-code">
-        <figcaption><span class="post-code-n">Prompt</span><button type="button" class="post-code-copy" aria-label="Copy code">Copy</button></figcaption>
-        <pre><code>Add phone verification to this Next.js App Router app.
-
-Keep SF_API_KEY and SERVICE_SID in server-only env vars. Do not prefix them with NEXT_PUBLIC_ and do not import them from a Client Component.
-
-Add POST app/api/otp/send/route.js. Validate the phone as E.164. POST https://api.secondfactor.ai/v2/Services/{SERVICE_SID}/Verifications with header X-API-Key, a new Idempotency-Key from crypto.randomUUID(), and JSON body { To }. On HTTP 201, store data.sid in an httpOnly cookie. Do not return the sid, the price, or the API key.
-
-Add POST app/api/otp/check/route.js. Read the sid from that cookie. POST .../VerificationCheck with VerificationSid and Code. Treat only HTTP 200 and status VERIFIED as success, and save the phone from the response field "to" on my user, then issue my existing session. HTTP 422 is a wrong code: show attempts_remaining. Any HTTP 409 means the code can no longer be used, including status VERIFIED: do not start a session on 409.
-
-Add a client form with a phone step and a code step that calls those routes. No secrets in the form. Disable the submit button while the request is in flight. Before calling send, refuse a repeat for the same number inside 30 seconds.
-
-Follow https://docs.secondfactor.ai/send-otp and https://docs.secondfactor.ai/check-otp. Do not invent endpoints or response fields.</code></pre>
-      </figure>
-
-
-      <h2 id="faq">Frequently asked questions</h2>
-      <div class="post-faq">
-        <details>
-          <summary>Can the browser call the SecondFactor API directly?</summary>
-          <p>No. The API key in the X-API-Key header bills your account, and SecondFactor's docs say not to put that key in a browser bundle. Next.js keeps environment variables off the client unless the name starts with NEXT_PUBLIC_, so the send and check calls belong in a Route Handler or a Server Action.</p>
-        </details>
-        <details>
-          <summary>Which response means the code was correct?</summary>
-          <p>Only HTTP 200, with status VERIFIED. HTTP 422 means the code was wrong, and attempts_remaining says how many checks are left. HTTP 409 means the code can no longer be used, including when status is already VERIFIED. Do not log the user in on a 409.</p>
-        </details>
-        <details>
-          <summary>How do resends work?</summary>
-          <p>There is no resend endpoint. Calling send again creates a new verification, with a new sid and a new code, and HTTP 201 is charged again. The previous code stays valid until it expires, so check the sid from the latest send. SecondFactor refuses the fourth send to the same number within five minutes with error code burst, and more than ten sends to that number in an hour with rate_limited.</p>
-        </details>
-        <details>
-          <summary>Does this replace the session or auth library I already use?</summary>
-          <p>No. SecondFactor proves the phone number. Your app still creates the session. On HTTP 200, save the to field from the response on your user, then start the session your app already issues. The Node.js guide on this site is the same API from a standalone Express server. This guide is the App Router version.</p>
-        </details>
-        <details>
-          <summary>Do I have to use Route Handlers?</summary>
-          <p>No. A Server Action, an async function marked with the use server directive, can make the same two requests and set the same httpOnly cookies. Route Handlers are easy to call with fetch or curl. Server Actions fit a React form's action prop. Either way the API key stays on the server. A Server Action can also be posted to directly, so the validation has to live inside the function.</p>
-        </details>
-      </div>
 
       <div class="post-author">
         <span class="post-avatar" aria-hidden="true"><img src="/assets/authors/aayushi-agrawal.webp" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
