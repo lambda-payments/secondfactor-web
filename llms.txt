@@ -16,6 +16,7 @@ Key facts:
 - [API summary](https://api.secondfactor.ai/llms.txt): short index of the API reference.
 - [How to add phone verification to a Node.js app](https://secondfactor.ai/blog/nodejs-phone-verification/): Express walkthrough using the OTP API.
 - [How to add phone verification to a Next.js app](https://secondfactor.ai/blog/nextjs-phone-verification/): App Router Route Handlers that send and verify OTPs, handle wrong codes and resends, and keep the API key on the server.
+- [Is RCS messaging safe for banking and OTP verification?](https://secondfactor.ai/blog/sms-otp-verification-api-integration/)
 - [How to set up Supabase phone authentication without Twilio](https://secondfactor.ai/blog/supabase-phone-auth-without-twilio/): deliver Supabase OTPs through SecondFactor with the Send SMS Hook, plus troubleshooting and a Lovable prompt.
 
 ## Pricing
