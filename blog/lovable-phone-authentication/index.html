@@ -417,9 +417,6 @@ Content-Type: application/json
       <h2 id="testing">Testing</h2>
       <p>Supabase <a href="https://supabase.com/docs/guides/auth/testing-auth-flows#test-phone-sign-in-with-test-numbers" target="_blank" rel="noopener">test numbers</a> (updated 20 November 2026) accept a fixed code and send no SMS. Enable the phone provider first. Add pairs such as <code>14155552671=123456</code> (no plus, no spaces) and a <strong>Test OTPs Valid Until</strong> date. They skip the hourly SMS limit and do not cover phone MFA, which always sends a real SMS. Remove them before launch. <code>supabase config push</code> copies them with a 10-year expiry, so delete that block before a production push.</p>
       <p>A test login does not prove delivery. Send one code to a phone you control and look for HTTP 201 from SecondFactor, HTTP 200 to Supabase, and a session from <code>verifyOtp</code>. Retry a timeout with the same <code>webhook-id</code>.</p>
-      <div class="post-note">
-        <p><strong>Disclosure.</strong> SecondFactor is our product. Lovable and Supabase details are from their public docs, checked in December 2026.</p>
-      </div>
 
       <h2 id="faq">Frequently asked questions</h2>
       <div class="post-faq">
