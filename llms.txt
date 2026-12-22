@@ -19,6 +19,7 @@ Key facts:
 - [How to build OTP verification into your app with an SMS API](https://secondfactor.ai/blog/sms-otp-verification-api-integration/): six steps with cURL requests to send and verify SMS OTPs, plus resends and failed verifications.
 - [How to set up Supabase phone authentication without Twilio](https://secondfactor.ai/blog/supabase-phone-auth-without-twilio/): deliver Supabase OTPs through SecondFactor with the Send SMS Hook, plus troubleshooting and a Lovable prompt.
 - [Add phone login to a Lovable app](https://secondfactor.ai/blog/lovable-phone-authentication/): Lovable prompts, the Supabase Send SMS hook, and how Cloud phone settings differ.
+- [Bolt.new phone authentication](https://secondfactor.ai/blog/bolt-new-phone-authentication/): add SMS OTP to a Bolt.new app that uses Supabase, with the API key in a server secret.
 
 ## Pricing
 
@@ -65,6 +66,7 @@ Key facts:
 - [Best WhatsApp OTP providers](https://secondfactor.ai/blog/best-whatsapp-otp-providers/)
 - [WhatsApp OTP vs SMS OTP: cost, security and delivery](https://secondfactor.ai/blog/whatsapp-otp-vs-sms-otp/)
 - [What is OTP authentication and how one-time passwords work](https://secondfactor.ai/blog/otp-authentication/)
+- [How much SMS OTP costs in 2026](https://secondfactor.ai/blog/how-much-does-sms-otp-cost/): published price per verification by country, platform fees, retries, and channel routing.
 - [8 ways to reduce OTP verification costs](https://secondfactor.ai/blog/reduce-otp-verification-costs/)
 - [What is SMS pumping fraud and 7 ways to prevent it](https://secondfactor.ai/blog/sms-pumping-fraud/)
 - [Is RCS messaging safe for banking and OTP verification?](https://secondfactor.ai/blog/is-rcs-messaging-safe-for-banking-otps/)
@@ -74,6 +76,7 @@ Key facts:
 - [How to set up Supabase phone authentication without Twilio](https://secondfactor.ai/blog/supabase-phone-auth-without-twilio/)
 - [Add phone login to a Lovable app](https://secondfactor.ai/blog/lovable-phone-authentication/)
 - [Firebase phone auth pricing: cost per SMS by country](https://secondfactor.ai/blog/firebase-phone-auth-pricing/)
+- [Bolt.new phone authentication with Supabase](https://secondfactor.ai/blog/bolt-new-phone-authentication/)
 
 ## Company and legal
 
