@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="440" viewBox="0 0 780 440" role="img" aria-labelledby="title desc">
+<title id="title">How a bank’s RCS message reaches a phone</title>
+<desc id="desc">The messaging partner sends the OTP to Google over an encrypted connection. Google processes it, then delivers it to the customer’s phone over a second encrypted connection. Messages stored on Google’s servers are encrypted at rest.</desc>
+<rect width="780" height="440" rx="18" fill="#F5F6FC"/>
+<g font-family="Helvetica,Arial,sans-serif" fill="#15264B">
+<text x="34" y="52" font-size="31" font-weight="700">How a bank’s RCS message reaches a phone</text>
+<rect x="35" y="80" width="710" height="72" rx="12" fill="white" stroke="#CCD4E7"/>
+<circle cx="72" cy="116" r="12" fill="#5665B7"/>
+<text x="102" y="110" font-size="24" font-weight="700">Messaging partner</text>
+<text x="102" y="136" font-size="21">Submits the bank’s verification message</text>
+<path d="M72 157v40 m-6 -7 6 7 6 -7" fill="none" stroke="#3268B7" stroke-width="3"/>
+<text x="102" y="186" font-size="21" fill="#28599D">Encrypted in transit</text>
+<rect x="35" y="206" width="710" height="72" rx="12" fill="white" stroke="#CCD4E7"/>
+<circle cx="72" cy="242" r="12" fill="#3268B7"/>
+<text x="102" y="236" font-size="24" font-weight="700">Google’s RCS servers</text>
+<text x="102" y="262" font-size="21">Process the message and encrypt stored copies</text>
+<path d="M72 283v40 m-6 -7 6 7 6 -7" fill="none" stroke="#3268B7" stroke-width="3"/>
+<text x="102" y="312" font-size="21" fill="#28599D">Encrypted in transit</text>
+<rect x="35" y="332" width="710" height="72" rx="12" fill="white" stroke="#CCD4E7"/>
+<circle cx="72" cy="368" r="12" fill="#208771"/>
+<text x="102" y="362" font-size="24" font-weight="700">Customer’s phone</text>
+<text x="102" y="388" font-size="21">Receives the code in the messaging app</text>
+</g></svg>

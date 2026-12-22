@@ -21,17 +21,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:url" content="https://secondfactor.ai/blog/is-rcs-messaging-safe-for-banking-otps/">
 <meta property="og:title" content="Is RCS Messaging Safe for Banking and OTP Verification?">
 <meta property="og:description" content="Learn how secure RCS messaging is for banking and OTP verification, how it compares with SMS, and what security risks banks and fintech companies should consider.">
-<meta property="og:image" content="https://secondfactor.ai/assets/og-default.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SecondFactor.ai — OTP delivery and verification API across SMS, WhatsApp, Viber and RCS">
+<meta property="og:image" content="https://secondfactor.ai/assets/blog/is-rcs-messaging-safe-for-banking-otps/featured.webp">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="A bank sends an OTP from a verified RCS sender profile">
 <meta property="article:published_time" content="2026-12-13T09:00:00+00:00">
 <meta property="article:modified_time" content="2026-12-13T09:00:00+00:00">
 <meta property="article:section" content="Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Is RCS Messaging Safe for Banking and OTP Verification?">
 <meta name="twitter:description" content="Learn how secure RCS messaging is for banking and OTP verification, how it compares with SMS, and what security risks banks and fintech companies should consider.">
-<meta name="twitter:image" content="https://secondfactor.ai/assets/og-default.png">
+<meta name="twitter:image" content="https://secondfactor.ai/assets/blog/is-rcs-messaging-safe-for-banking-otps/featured.webp">
 <link rel="apple-touch-icon" href="/assets/logo/secondfactor-icon.png">
 <link rel="icon" type="image/png" href="/assets/logo/secondfactor-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -85,9 +85,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
    "description": "Learn how secure RCS messaging is for banking and OTP verification, how it compares with SMS, and what security risks banks and fintech companies should consider.",
    "image": {
     "@type": "ImageObject",
-    "url": "https://secondfactor.ai/assets/og-default.png",
-    "width": 1200,
-    "height": 630
+    "url": "https://secondfactor.ai/assets/blog/is-rcs-messaging-safe-for-banking-otps/featured.webp",
+    "width": 1600,
+    "height": 900
    },
    "datePublished": "2026-12-13T09:00:00+00:00",
    "dateModified": "2026-12-13T09:00:00+00:00",
@@ -119,9 +119,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
    "inLanguage": "en",
    "primaryImageOfPage": {
     "@type": "ImageObject",
-    "url": "https://secondfactor.ai/assets/og-default.png",
-    "width": 1200,
-    "height": 630
+    "url": "https://secondfactor.ai/assets/blog/is-rcs-messaging-safe-for-banking-otps/featured.webp",
+    "width": 1600,
+    "height": 900
    }
   }
  ]
@@ -242,6 +242,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3 id="encryption-in-transit-and-at-rest">2. Encryption in Transit and at Rest</h3>
       <p>One of the main security advantages of RCS over traditional SMS is that messages are encrypted during transmission.</p>
       <p>According to <a href="https://developers.google.com/business-communications/rcs-business-messaging/terms-and-policies/data-security" target="_blank" rel="noopener">Google’s RCS Business Messaging security documentation</a>, messages are encrypted between your messaging provider and Google’s servers, as well as between Google’s servers and the recipient’s device. Messages stored on Google’s servers are also encrypted at rest.</p>
+      <figure>
+        <img src="/assets/blog/is-rcs-messaging-safe-for-banking-otps/rcs-message-encryption.svg" alt="An RCS OTP travels over two encrypted connections, first to Google’s servers and then to the customer’s phone. Google can process the message between those connections." width="780" height="440" loading="lazy" decoding="async" style="display:block;width:100%;height:auto">
+      </figure>
       <p>However, there’s an important difference between personal RCS conversations and RCS Business Messaging.</p>
       <p>While personal RCS conversations can support end-to-end encryption on compatible devices, RCS Business Messaging doesn’t currently offer this level of protection. Google and the messaging providers involved in delivering your messages can access their content.</p>
       <p>For this reason, banks should limit the information included in OTP messages and avoid sending sensitive financial details such as full account numbers, card numbers, PINs, or account balances.</p>
@@ -281,7 +284,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p>If the customer shares the OTP, the fraudster may be able to complete the login.</p>
       <p>To reduce this risk, your OTP messages should clearly state what the verification code is intended for and remind customers never to share it with anyone, including bank employees.</p>
       <p>For example, a login verification message could read:</p>
-      <blockquote>Your verification code for signing in to ABC Bank is 482916. This code expires in 5 minutes. Never share this code with anyone. We’ll never call you to ask for it.</blockquote>
+      <figure>
+        <img src="/assets/blog/is-rcs-messaging-safe-for-banking-otps/verified-bank-message.webp" srcset="/assets/blog/is-rcs-messaging-safe-for-banking-otps/verified-bank-message-800.webp 800w, /assets/blog/is-rcs-messaging-safe-for-banking-otps/verified-bank-message.webp 1600w" sizes="(max-width:860px) 100vw, 820px" alt="Example verified sender ABC Bank. Your verification code for signing in to ABC Bank is 482916. This code expires in 5 minutes. Never share this code with anyone. We’ll never call you to ask for it." width="1600" height="900" loading="lazy" decoding="async" style="display:block;width:100%;height:auto">
+      </figure>
       <h3 id="sim-swapping-and-phone-number-takeovers">2. SIM Swapping and Phone Number Takeovers</h3>
       <p>SIM swapping occurs when a fraudster convinces a mobile carrier to transfer a customer’s phone number to a SIM card or eSIM under their control.</p>
       <p>Since RCS also relies on phone number verification, a fraudster who gains control of the number may be able to register it for RCS on another device and receive subsequent verification codes.</p>
