@@ -29,7 +29,6 @@ Key facts:
 
 ## Channels
 
-- [Channels overview](https://secondfactor.ai/channels/): how the four channels combine behind one API.
 - [SMS OTP](https://secondfactor.ai/channels/sms/): reach any mobile number; sender setup by destination.
 - [WhatsApp OTP](https://secondfactor.ai/channels/whatsapp/): authentication templates through a connected WhatsApp Business Account.
 - [Viber OTP](https://secondfactor.ai/channels/viber/): approved business sender, supported markets.
@@ -37,7 +36,6 @@ Key facts:
 
 ## Features
 
-- [Features overview](https://secondfactor.ai/features/)
 - [Automatic OTP routing and fallback](https://secondfactor.ai/features/otp-routing-fallback/): cost-based channel selection, eight-second fallback window.
 - [Delivery logs and costs](https://secondfactor.ai/features/otp-delivery-logs/): per-request channel, status and cost; delivery and verification webhooks.
 - [Template management](https://secondfactor.ai/features/otp-template-management/): templates per channel, approval tracking, default template.

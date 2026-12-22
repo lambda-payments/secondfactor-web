@@ -105,7 +105,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <nav class="navlinks" style="display:flex;gap:26px;font:300 14.5px Sora,system-ui,sans-serif">
       <a href="/" class="nav-a">Home</a>
       <span class="chdd">
-        <a href="/channels/" class="nav-a chdd-a">Channels<span class="caret">&#9662;</span></a>
+        <a class="nav-a chdd-a" tabindex="0">Channels<span class="caret">&#9662;</span></a>
         <span class="chmenu">
           <a href="/channels/sms/" class="chitem">SMS</a>
           <a href="/channels/whatsapp/" class="chitem">WhatsApp</a>
@@ -114,7 +114,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </span>
       </span>
       <span class="chdd">
-        <a href="/features/" class="nav-a chdd-a">Features<span class="caret">&#9662;</span></a>
+        <a class="nav-a chdd-a" tabindex="0">Features<span class="caret">&#9662;</span></a>
         <span class="chmenu">
           <a href="/features/otp-routing-fallback/" class="chitem">OTP Routing and Fallback</a>
           <a href="/features/otp-delivery-logs/" class="chitem">Delivery Logs and Costs</a>
@@ -176,7 +176,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="crd" style="padding:28px">
           <h3 style="font:300 21px Sora,system-ui,sans-serif;margin:0 0 10px">Channel setup</h3>
-          <p style="font:300 15px/1.7 Sora,system-ui,sans-serif;color:var(--mut);margin:0">SMS, WhatsApp, Viber and RCS each need their own sender and template approval. WhatsApp uses a WhatsApp Business Account and an approved authentication template. Fallback only runs when at least two channels can reach that recipient, and it waits eight seconds for a delivery confirmation before trying the next one. Channel requirements are on the <a href="/channels/">channels pages</a>.</p>
+          <p style="font:300 15px/1.7 Sora,system-ui,sans-serif;color:var(--mut);margin:0">SMS, WhatsApp, Viber and RCS each need their own sender and template approval. WhatsApp uses a WhatsApp Business Account and an approved authentication template. Fallback only runs when at least two channels can reach that recipient, and it waits eight seconds for a delivery confirmation before trying the next one. Channel requirements are on the <a href="/channels/sms/">SMS</a>, <a href="/channels/whatsapp/">WhatsApp</a>, <a href="/channels/viber/">Viber</a> and <a href="/channels/rcs/">RCS</a> pages.</p>
         </div>
         <div class="crd" style="padding:28px">
           <h3 style="font:300 21px Sora,system-ui,sans-serif;margin:0 0 10px">Pricing and volume</h3>
@@ -201,7 +201,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="ft-col">
         <h2>Product</h2>
         <ul>
-          <li><a href="/features/" class="nav-a">Features</a></li>
           <li><a href="/pricing/" class="nav-a">Pricing</a></li>
           <li><a href="/compare/" class="nav-a">Compare providers</a></li>
           <li><a href="https://docs.secondfactor.ai" target="_blank" rel="noopener" class="nav-a">API documentation</a></li>
