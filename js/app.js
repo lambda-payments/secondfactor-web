@@ -426,7 +426,24 @@
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
     navlinks.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') { navlinks.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
+      var label = e.target.closest ? e.target.closest('.chdd-a') : null;
+      if (label) {
+        /* Channels / Features: an accordion in the mobile menu (desktop opens on hover/focus) */
+        if (getComputedStyle(burger).display !== 'none') {
+          e.preventDefault();
+          var dd = label.parentElement, isOpen = dd.classList.toggle('open');
+          label.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+        return;
+      }
+      if (e.target.closest && e.target.closest('a')) { navlinks.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
+    });
+    Array.prototype.forEach.call(navlinks.querySelectorAll('.chdd-a'), function (label) {
+      label.setAttribute('role', 'button');
+      label.setAttribute('aria-expanded', 'false');
+      label.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); label.click(); }
+      });
     });
   }
 })();

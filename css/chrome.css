@@ -146,3 +146,13 @@ footer.band .ft-contact+.ft-contact{display:table;margin-top:4px}
 html[data-theme="dark"] .sf-offer{background:var(--pap2);border-color:rgba(232,235,244,.16);box-shadow:0 18px 44px rgba(0,0,0,.55)}
 @media (prefers-reduced-motion:reduce){.sf-offer{animation:none}}
 @media (max-width:600px){.sf-offer{left:16px;right:16px;bottom:16px;width:auto;padding:16px}.sf-offer-big b{font-size:30px}}
+
+/* ---- mobile menu: Channels / Features collapse into an accordion; the open menu scrolls and sits above the offer card ---- */
+@media (max-width:860px){
+  header.band .navlinks .chdd:not(.open) > .chmenu{display:none!important}
+  header.band .navlinks .chdd-a{cursor:pointer}
+  header.band .navlinks .chdd-a .caret{transition:transform .2s ease}
+  header.band .navlinks .chdd.open > .chdd-a .caret{transform:rotate(180deg)}
+  header.band .navlinks.open{max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain}
+  body:has(header.band .navlinks.open) .sf-offer{display:none!important}
+}
