@@ -497,7 +497,7 @@ before deploying.</code></pre>
       <p>If your application serves users in multiple countries, the most cost-effective way to deliver an OTP can vary by destination.</p>
       <p>For example, WhatsApp may be the lowest-cost option for a user in one country, while SMS may be the only channel available to a user in another.</p>
       <p>With SecondFactor.ai, we <a href="/features/otp-routing-fallback/">automatically select the lowest-cost eligible channel</a> for each phone number. If we don’t receive delivery confirmation within eight seconds, we try the next available channel without requiring the user to request a new code.</p>
-      <p>You can use the same Supabase integration across SMS, WhatsApp, Viber, and RCS and check the <a href="/pricing/">cost per OTP</a> for each country you serve.</p>
+      <p>You can use the same Supabase integration across SMS, WhatsApp, Viber, and RCS and check the <a href="/pricing/">cost per OTP</a> for each country you serve. If you are comparing that rate with Twilio Verify’s success fee plus channel charges, see <a href="/blog/twilio-verify-pricing/">Twilio Verify pricing</a>.</p>
       <p><a href="https://app.secondfactor.ai/signup" target="_blank" rel="noopener">Sign up for SecondFactor.ai</a> to get $5 in free credits and test OTP delivery in your Supabase app.</p>
 
 
