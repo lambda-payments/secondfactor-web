@@ -330,7 +330,7 @@ app.listen(process.env.PORT || 3000, () =&gt; {
   console.log('Server running on port 3000');
 });</code></pre>
       </figure>
-      <p>The endpoint sends a POST request to SecondFactor with the phone number and your API key. SecondFactor generates the OTP and queues it for delivery through an eligible channel.</p>
+      <p>The endpoint sends a POST request to SecondFactor with the phone number and your API key. SecondFactor generates the OTP and queues it for delivery through an eligible channel. A React Native or Expo client should call this backend rather than the API; see <a href="/blog/react-native-expo-otp-verification/">React Native and Expo OTP verification</a>.</p>
       <p>The response includes a unique verification SID. We store that SID on the server rather than ask the user to submit it, so the next endpoint can check the code against the verification started in the same session.</p>
       <p>For this tutorial, Express uses its default in-memory session store. A production application should use a persistent session store, such as Redis, and enforce request limits before sending OTPs.</p>
       <h3 id="step-4-create-an-api-endpoint-to-verify-the-otp">Step 4: Create an API Endpoint to Verify the OTP</h3>

@@ -307,7 +307,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 export SERVICE_SID="your_service_sid"</code></pre>
       </figure>
       <p>Make sure you copy your API key when you create it, as the full key is only displayed once.</p>
-      <p>All requests to the SecondFactor.ai API should originate from your backend. Exposing your API key in frontend JavaScript or mobile application code could allow unauthorized users to send OTPs at your expense.</p>
+      <p>All requests to the SecondFactor.ai API should originate from your backend. Exposing your API key in frontend JavaScript or mobile application code could allow unauthorized users to send OTPs at your expense. For an Expo client, see <a href="/blog/react-native-expo-otp-verification/">React Native and Expo OTP verification</a>.</p>
       <h3 id="step-2-collect-and-validate-the-phone-number">Step 2. Collect and Validate the User’s Phone Number</h3>
       <p>Add a phone number input field to your signup form along with a country code selector if your application serves users across multiple countries.</p>
       <p>SecondFactor.ai accepts phone numbers in E.164 format, an international standard that includes the country calling code followed by the subscriber’s national number.</p>

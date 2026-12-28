@@ -508,6 +508,7 @@ export default function VerifyPhone() {
         <li><strong>Correct a phone number.</strong> Once the five-minute window has passed, start a new verification. On the code entry screen, select Change number and enter another number you control. Complete verification and confirm that the page shows the second number. If you’ve connected your database, check that the same number appears on the signup record.</li>
       </ul>
       <p>If a message doesn’t arrive, check the <a href="/features/otp-delivery-logs/">OTP delivery logs</a> in your dashboard. You can see which channel handled the request, whether delivery was confirmed, and how much the request cost.</p>
+      <p>The same server-side send and check also works from a mobile client. <a href="/blog/react-native-expo-otp-verification/">React Native and Expo OTP verification</a> keeps the API key on your backend and covers E.164 input, SMS autofill and resend timers.</p>
       <h2 id="add-phone-verification-with-secondfactor">Add Phone Verification to Your Next.js App With SecondFactor.ai</h2>
       <p>If your application serves users across multiple countries, OTP delivery costs and reliability can vary significantly depending on the destination, mobile carrier, and delivery channel.</p>
       <p>With SecondFactor.ai, you can send and verify OTPs across <a href="/channels/sms/">SMS</a>, <a href="/channels/whatsapp/">WhatsApp</a>, <a href="/channels/viber/">Viber</a>, and <a href="/channels/rcs/">RCS</a> through a single API.</p>
