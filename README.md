@@ -21,6 +21,11 @@ Clean URLs, one directory per page (each holds an `index.html`):
     /support/             support/index.html            Support / contact
     /about/               about/index.html              About: company, values, team (photos in assets/team/), careers, contact. Styles: css/about.css
     /docs/                docs/index.html               Redirect stub to https://docs.secondfactor.ai (old #anchors map to its pages)
+    /authenticator/       authenticator/index.html      SecondFactor Authenticator, the 2FA app for Android: what it does,
+                                                        setup steps, data handling (from Privacy Policy section 15), FAQ and
+                                                        the Google Play link. JSON-LD adds MobileApplication and FAQPage.
+                                                        Keep the copy in line with the Play Store listing. Linked from the
+                                                        footer's Product column on every page.
     /privacy/             privacy/index.html            Privacy Policy (full text; footer links point here)
     /terms/               terms/index.html              Terms & Conditions (full text; footer links point here)
     /country/             country/index.html            Country directory (linked from /pricing/; noindex)

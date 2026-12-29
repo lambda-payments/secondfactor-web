@@ -52,6 +52,10 @@ Key facts:
 - [Phone type check](https://secondfactor.ai/tools/phone-type-check/): mobile, landline, VoIP or toll-free.
 - [Phone number validation](https://secondfactor.ai/tools/phone-number-validation/): format and numbering-plan check.
 
+## Authenticator app
+
+- [SecondFactor Authenticator](https://secondfactor.ai/authenticator/): a free Android app that generates 2-step verification (TOTP and HOTP) codes for a person's own online accounts, with backup, sync, app lock and import from Google Authenticator, Aegis, 2FAS and Ente Auth. Separate from the OTP API. [Google Play listing](https://play.google.com/store/apps/details?id=ai.secondfactor.authenticator).
+
 ## Guides and comparisons
 
 - [Blog](https://secondfactor.ai/blog/)
