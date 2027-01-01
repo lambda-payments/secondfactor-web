@@ -1,6 +1,6 @@
 {
  "source": "https://api.secondfactor.ai/v2/Pricing",
- "fetched_at": "2026-12-22T07:58:15Z",
+ "fetched_at": "2027-01-01T10:15:38Z",
  "prices": [
   {
    "country": "AE",
@@ -23,7 +23,7 @@
   {
    "country": "AM",
    "name": "Armenia",
-   "price": "0.120184",
+   "price": "0.120837",
    "currency": "USD"
   },
   {
@@ -53,7 +53,7 @@
   {
    "country": "AZ",
    "name": "Azerbaijan",
-   "price": "0.096532",
+   "price": "0.097404",
    "currency": "USD"
   },
   {
@@ -131,7 +131,7 @@
   {
    "country": "CA",
    "name": "Canada",
-   "price": "0.015888",
+   "price": "0.015937",
    "currency": "USD"
   },
   {
@@ -179,7 +179,7 @@
   {
    "country": "CR",
    "name": "Costa Rica",
-   "price": "0.039267",
+   "price": "0.039702",
    "currency": "USD"
   },
   {
@@ -203,7 +203,7 @@
   {
    "country": "DO",
    "name": "Dominican Republic",
-   "price": "0.026349",
+   "price": "0.026894",
    "currency": "USD"
   },
   {
@@ -215,7 +215,7 @@
   {
    "country": "EC",
    "name": "Ecuador",
-   "price": "0.052511",
+   "price": "0.052947",
    "currency": "USD"
   },
   {
@@ -287,13 +287,13 @@
   {
    "country": "GR",
    "name": "Greece",
-   "price": "0.063378",
+   "price": "0.065216",
    "currency": "USD"
   },
   {
    "country": "GT",
    "name": "Guatemala",
-   "price": "0.055839",
+   "price": "0.056275",
    "currency": "USD"
   },
   {
@@ -311,7 +311,7 @@
   {
    "country": "HN",
    "name": "Honduras",
-   "price": "0.055447",
+   "price": "0.055882",
    "currency": "USD"
   },
   {
@@ -329,7 +329,7 @@
   {
    "country": "HU",
    "name": "Hungary",
-   "price": "0.057134",
+   "price": "0.069513",
    "currency": "USD"
   },
   {
@@ -347,19 +347,19 @@
   {
    "country": "IL",
    "name": "Israel",
-   "price": "0.061210",
+   "price": "0.056665",
    "currency": "USD"
   },
   {
    "country": "IN",
    "name": "India",
-   "price": "0.026281",
+   "price": "0.027737",
    "currency": "USD"
   },
   {
    "country": "IQ",
    "name": "Iraq",
-   "price": "0.096267",
+   "price": "0.095190",
    "currency": "USD"
   },
   {
@@ -563,7 +563,7 @@
   {
    "country": "NI",
    "name": "Nicaragua",
-   "price": "0.055250",
+   "price": "0.055686",
    "currency": "USD"
   },
   {
@@ -575,7 +575,7 @@
   {
    "country": "NO",
    "name": "Norway",
-   "price": "0.036127",
+   "price": "0.045576",
    "currency": "USD"
   },
   {
@@ -599,7 +599,7 @@
   {
    "country": "PA",
    "name": "Panama",
-   "price": "0.026349",
+   "price": "0.026894",
    "currency": "USD"
   },
   {
@@ -635,7 +635,7 @@
   {
    "country": "PR",
    "name": "Puerto Rico",
-   "price": "0.015083",
+   "price": "0.026894",
    "currency": "USD"
   },
   {
@@ -743,7 +743,7 @@
   {
    "country": "SV",
    "name": "El Salvador",
-   "price": "0.051434",
+   "price": "0.051869",
    "currency": "USD"
   },
   {
@@ -779,7 +779,7 @@
   {
    "country": "TM",
    "name": "Turkmenistan",
-   "price": "0.026358",
+   "price": "0.026894",
    "currency": "USD"
   },
   {
@@ -821,13 +821,13 @@
   {
    "country": "US",
    "name": "United States",
-   "price": "0.008185",
+   "price": "0.008234",
    "currency": "USD"
   },
   {
    "country": "UY",
    "name": "Uruguay",
-   "price": "0.051172",
+   "price": "0.051608",
    "currency": "USD"
   },
   {
