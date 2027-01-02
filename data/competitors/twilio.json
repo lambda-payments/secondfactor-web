@@ -3,7 +3,7 @@
  "slug": "twilio",
  "source": "https://assets.cdn.prod.twilio.com/pricing-csv/SMSPricing.csv",
  "source_page": "https://www.twilio.com/en-us/sms/pricing",
- "fetched_at": "2026-10-14T08:41:14Z",
+ "fetched_at": "2027-01-02T10:17:25Z",
  "basis": "Published outbound SMS price per message segment in USD, lowest carrier rate per country.",
  "verify_fee": 0.05,
  "verify_fee_note": "Twilio Verify: $0.05 per successful verification, on top of the channel fee (twilio.com/en-us/verify/pricing).",
@@ -178,7 +178,7 @@
   {
    "country": "CA",
    "name": "Canada",
-   "price": "0.00830"
+   "price": "0.00930"
   },
   {
    "country": "CD",
@@ -1043,7 +1043,7 @@
   {
    "country": "US",
    "name": "United States",
-   "price": "0.00830"
+   "price": "0.00930"
   },
   {
    "country": "UY",
